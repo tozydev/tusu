@@ -167,8 +167,6 @@
         <item>T7</item>
         <item>CN</item>
     </string-array>
-    <string name="placeholder_media_title">Thư viện media sắp ra mắt</string>
-    <string name="placeholder_media_description">Ảnh, video và bản ghi âm sẽ được gom lại ở đây, sắp có.</string>
     <string name="composer_placeholder_feeling">Lúc này bạn thấy thế nào?</string>
     <string name="composer_placeholder_learned">Hôm nay học được gì?</string>
     <string name="composer_read_only_notice">Không sửa được entry này ở phiên bản Tusu hiện tại.</string>
@@ -332,4 +330,14 @@
     <string name="search_meta_photo">ảnh</string>
     <string name="search_meta_voice">voice</string>
     <string name="search_load_error">Không tìm được. Thử lại nhé.</string>
+    <!-- Media library -->
+    <string name="media_title">Media</string>
+    <string name="media_filter_all">Tất cả</string>
+    <string name="media_filter_photo">Ảnh</string>
+    <string name="media_filter_voice">Voice</string>
+    <string name="media_empty_title">Chưa có ảnh hay voice nào</string>
+    <string name="media_empty_description">Ảnh và voice bạn thêm vào entry sẽ tụ về đây.</string>
+    <string name="media_load_error">Không tải được thư viện.</string>
+    <string name="media_open_entry">Mở entry</string>
+    <string name="media_tile_open">%1$s, mở</string>
 </resources>

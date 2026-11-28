@@ -169,8 +169,6 @@
         <item>Sat</item>
         <item>Sun</item>
     </string-array>
-    <string name="placeholder_media_title">Your media is on its way</string>
-    <string name="placeholder_media_description">Photos, videos and recordings will gather here, coming soon.</string>
     <string name="composer_placeholder_feeling">How are you feeling right now?</string>
     <string name="composer_placeholder_learned">What did you learn today?</string>
     <string name="composer_read_only_notice">This entry cannot be edited in this version of Tusu.</string>
@@ -334,4 +332,14 @@
     <string name="search_meta_photo">photo</string>
     <string name="search_meta_voice">voice</string>
     <string name="search_load_error">Could not search. Try again.</string>
+    <!-- Media library -->
+    <string name="media_title">Media</string>
+    <string name="media_filter_all">All</string>
+    <string name="media_filter_photo">Photos</string>
+    <string name="media_filter_voice">Voice</string>
+    <string name="media_empty_title">No photos or voice notes yet</string>
+    <string name="media_empty_description">Photos and voice notes you add to entries gather here.</string>
+    <string name="media_load_error">Could not load the library.</string>
+    <string name="media_open_entry">Open entry</string>
+    <string name="media_tile_open">%1$s, open</string>
 </resources>
