@@ -24,6 +24,7 @@ import vn.id.tozydev.tusu.ui.feature.media.MediaRoute
 import vn.id.tozydev.tusu.ui.feature.settings.SettingsPageRoute
 import vn.id.tozydev.tusu.ui.feature.settings.SettingsRoute
 import vn.id.tozydev.tusu.ui.feature.timeline.TimelineRoute
+import vn.id.tozydev.tusu.ui.feature.trash.TrashRoute
 import vn.id.tozydev.tusu.ui.feature.viewer.ViewerRoute
 
 /** The navigation host and app frame. Needs [LocalMessageHostState] to be provided. */
@@ -72,8 +73,13 @@ private fun AppNavDisplay(
                     )
                 }
                 entry<AppRoute.SettingsPage> { route ->
-                    SettingsPageRoute(page = route.page, onBack = { backStack.navigateBack() })
+                    SettingsPageRoute(
+                        page = route.page,
+                        onBack = { backStack.navigateBack() },
+                        onOpenTrash = { backStack.openTrash() },
+                    )
                 }
+                entry<AppRoute.Trash> { TrashRoute(onBack = { backStack.navigateBack() }) }
                 entry<AppRoute.Calendar> {
                     CalendarRoute(
                         contentPadding,

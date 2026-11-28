@@ -287,4 +287,34 @@
     <string name="about_contact_value">Report a problem or share an idea on GitHub</string>
     <string name="about_tagline">A quiet place to keep your moments.</string>
     <string name="action_search">Search</string>
+    <!-- Trash -->
+    <string name="settings_data_trash_summary">Deleted entries are kept for 30 days</string>
+    <string name="settings_data_section_trash">Deleted entries</string>
+    <string name="trash_title">Trash</string>
+    <string name="trash_empty_all">Empty trash</string>
+    <string name="trash_notice">Deleted entries are kept for 30 days, then deleted for good. A restored entry goes back to its place on the timeline.</string>
+    <plurals name="trash_days_left">
+        <item quantity="one">%1$d day left</item>
+        <item quantity="other">%1$d days left</item>
+    </plurals>
+    <plurals name="trash_days_left_soon">
+        <item quantity="one">%1$d day left, deleted soon</item>
+        <item quantity="other">%1$d days left, deleted soon</item>
+    </plurals>
+    <string name="trash_due">Deleted for good today</string>
+    <string name="trash_restore">Restore</string>
+    <string name="trash_delete_forever">Delete forever</string>
+    <string name="trash_empty_title">The trash is empty</string>
+    <string name="trash_empty_description">Entries you delete stay here for 30 days.</string>
+    <string name="trash_confirm_delete_title">Delete forever?</string>
+    <string name="trash_confirm_delete_message">This entry and its photos and voice notes will be deleted for good. This cannot be undone.</string>
+    <string name="trash_confirm_empty_title">Empty the trash?</string>
+    <plurals name="trash_confirm_empty_message">
+        <item quantity="one">The %1$d entry in the trash, with its photos and voice notes, will be deleted for good. This cannot be undone.</item>
+        <item quantity="other">All %1$d entries in the trash, with their photos and voice notes, will be deleted for good. This cannot be undone.</item>
+    </plurals>
+    <string name="trash_restored">Entry restored</string>
+    <string name="trash_deleted">Entry deleted for good</string>
+    <string name="trash_emptied">Trash emptied</string>
+    <string name="trash_no_text">No text</string>
 </resources>

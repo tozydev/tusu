@@ -6,9 +6,9 @@ import kotlinx.datetime.LocalDate
 import vn.id.tozydev.tusu.ui.feature.settings.SettingsPage
 
 // The back stack is [Timeline, <other tab>?, EntryDetail?, Composer? | Viewer?], or
-// [Timeline, <other tab>?, Settings, SettingsPage? | Labels?]: Timeline is always the root so that
-// back from any tab lands there, and the other tabs replace each other instead of piling up. The
-// entry detail sits on a tab, and the composer or the viewer sits on the detail.
+// [Timeline, <other tab>?, Settings, SettingsPage? | Labels?, Trash?]: Timeline is always the root
+// so that back from any tab lands there, and the other tabs replace each other instead of piling
+// up. The entry detail sits on a tab, and the composer or the viewer sits on the detail.
 
 val List<NavKey>.currentRoute: AppRoute?
     get() = lastOrNull() as? AppRoute
@@ -62,6 +62,13 @@ fun MutableList<NavKey>.openLabels(): Boolean {
 fun MutableList<NavKey>.openSettings(): Boolean {
     if (currentTab == null) return false
     add(AppRoute.Settings)
+    return true
+}
+
+/** Opens the trash over Settings → Data; returns false from any other route. */
+fun MutableList<NavKey>.openTrash(): Boolean {
+    if (currentRoute != AppRoute.SettingsPage(SettingsPage.DATA)) return false
+    add(AppRoute.Trash)
     return true
 }
 

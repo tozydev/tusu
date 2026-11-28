@@ -30,6 +30,9 @@ sealed interface AppRoute : NavKey {
     /** The main settings list. */
     @Serializable data object Settings : AppRoute
 
+    /** Trashed entries, opened from Settings → Data. */
+    @Serializable data object Trash : AppRoute
+
     /** One page of settings, opened from the main list. */
     @Serializable
     data class SettingsPage(

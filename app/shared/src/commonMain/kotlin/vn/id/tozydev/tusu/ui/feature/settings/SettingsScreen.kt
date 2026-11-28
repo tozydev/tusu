@@ -13,6 +13,7 @@ import vn.id.tozydev.tusu.domain.model.AppSettings
 import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.accent_custom
 import vn.id.tozydev.tusu.generated.resources.accent_wallpaper
+import vn.id.tozydev.tusu.generated.resources.ic_database_24px
 import vn.id.tozydev.tusu.generated.resources.ic_info_24px
 import vn.id.tozydev.tusu.generated.resources.ic_location_on_24px
 import vn.id.tozydev.tusu.generated.resources.ic_media_24px
@@ -22,6 +23,7 @@ import vn.id.tozydev.tusu.generated.resources.ic_translate_24px
 import vn.id.tozydev.tusu.generated.resources.settings_about
 import vn.id.tozydev.tusu.generated.resources.settings_about_summary
 import vn.id.tozydev.tusu.generated.resources.settings_appearance
+import vn.id.tozydev.tusu.generated.resources.settings_data
 import vn.id.tozydev.tusu.generated.resources.settings_group_display
 import vn.id.tozydev.tusu.generated.resources.settings_group_privacy_data
 import vn.id.tozydev.tusu.generated.resources.settings_group_writing
@@ -31,6 +33,7 @@ import vn.id.tozydev.tusu.generated.resources.settings_language_format
 import vn.id.tozydev.tusu.generated.resources.settings_location
 import vn.id.tozydev.tusu.generated.resources.settings_media
 import vn.id.tozydev.tusu.generated.resources.settings_title
+import vn.id.tozydev.tusu.generated.resources.trash_title
 import vn.id.tozydev.tusu.ui.feature.settings.component.SettingsLinkRow
 import vn.id.tozydev.tusu.ui.feature.settings.component.SettingsScaffold
 import vn.id.tozydev.tusu.ui.feature.settings.component.SettingsSection
@@ -124,6 +127,13 @@ fun SettingsScreen(
             title = stringResource(Res.string.settings_group_privacy_data),
             entries =
                 listOf(
+                    SettingsEntry(
+                        icon = Res.drawable.ic_database_24px,
+                        tone = { primaryTone() },
+                        title = stringResource(Res.string.settings_data),
+                        summary = stringResource(Res.string.trash_title),
+                        onClick = { onOpenPage(SettingsPage.DATA) },
+                    ),
                     SettingsEntry(
                         icon = Res.drawable.ic_info_24px,
                         tone = { secondaryTone() },

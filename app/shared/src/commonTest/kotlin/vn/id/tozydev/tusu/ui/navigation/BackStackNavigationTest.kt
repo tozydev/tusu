@@ -253,6 +253,21 @@ class BackStackNavigationTest :
                 stack shouldBe listOf(AppRoute.Timeline, AppRoute.Settings)
             }
 
+            test("the trash opens from the data page only") {
+                stackOf(AppRoute.Timeline, AppRoute.Settings).openTrash() shouldBe false
+
+                val stack =
+                    stackOf(
+                        AppRoute.Timeline,
+                        AppRoute.Settings,
+                        AppRoute.SettingsPage(SettingsPage.DATA),
+                    )
+                stack.openTrash() shouldBe true
+                stack.openTrash() shouldBe false
+                stack.navigateBack()
+                stack.last() shouldBe AppRoute.SettingsPage(SettingsPage.DATA)
+            }
+
             test("the label screen opens from settings only") {
                 stackOf(AppRoute.Timeline, AppRoute.Composer()).openLabels() shouldBe false
                 stackOf(AppRoute.Timeline).openLabels() shouldBe false

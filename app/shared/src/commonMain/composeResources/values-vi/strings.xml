@@ -285,4 +285,34 @@
     <string name="about_contact_value">Báo lỗi hoặc góp ý trên GitHub</string>
     <string name="about_tagline">Một nơi yên tĩnh để giữ lại khoảnh khắc.</string>
     <string name="action_search">Tìm kiếm</string>
+    <!-- Trash -->
+    <string name="settings_data_trash_summary">Entry đã xoá được giữ 30 ngày</string>
+    <string name="settings_data_section_trash">Entry đã xoá</string>
+    <string name="trash_title">Thùng rác</string>
+    <string name="trash_empty_all">Dọn sạch</string>
+    <string name="trash_notice">Entry đã xoá được giữ 30 ngày, sau đó tự xoá vĩnh viễn. Khôi phục thì entry về đúng chỗ cũ trên Timeline.</string>
+    <plurals name="trash_days_left">
+        <item quantity="one">Còn %1$d ngày</item>
+        <item quantity="other">Còn %1$d ngày</item>
+    </plurals>
+    <plurals name="trash_days_left_soon">
+        <item quantity="one">Còn %1$d ngày, sắp xoá vĩnh viễn</item>
+        <item quantity="other">Còn %1$d ngày, sắp xoá vĩnh viễn</item>
+    </plurals>
+    <string name="trash_due">Sẽ xoá vĩnh viễn hôm nay</string>
+    <string name="trash_restore">Khôi phục</string>
+    <string name="trash_delete_forever">Xoá vĩnh viễn</string>
+    <string name="trash_empty_title">Thùng rác trống</string>
+    <string name="trash_empty_description">Entry bạn xoá sẽ nằm ở đây 30 ngày.</string>
+    <string name="trash_confirm_delete_title">Xoá vĩnh viễn?</string>
+    <string name="trash_confirm_delete_message">Entry này cùng ảnh và voice của nó sẽ bị xoá vĩnh viễn. Không thể hoàn tác.</string>
+    <string name="trash_confirm_empty_title">Dọn sạch thùng rác?</string>
+    <plurals name="trash_confirm_empty_message">
+        <item quantity="one">Tất cả %1$d entry trong thùng rác, kể cả ảnh và voice, sẽ bị xoá vĩnh viễn. Không thể hoàn tác.</item>
+        <item quantity="other">Tất cả %1$d entry trong thùng rác, kể cả ảnh và voice, sẽ bị xoá vĩnh viễn. Không thể hoàn tác.</item>
+    </plurals>
+    <string name="trash_restored">Đã khôi phục entry</string>
+    <string name="trash_deleted">Đã xoá vĩnh viễn</string>
+    <string name="trash_emptied">Đã dọn sạch thùng rác</string>
+    <string name="trash_no_text">Không có chữ</string>
 </resources>

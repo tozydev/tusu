@@ -27,7 +27,12 @@ fun SettingsRoute(
 
 /** One page of settings, all backed by the same view model. */
 @Composable
-fun SettingsPageRoute(page: SettingsPage, onBack: () -> Unit, modifier: Modifier = Modifier) {
+fun SettingsPageRoute(
+    page: SettingsPage,
+    onBack: () -> Unit,
+    onOpenTrash: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val viewModel = metroViewModel<SettingsViewModel>()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val settings = state.settings
@@ -66,6 +71,8 @@ fun SettingsPageRoute(page: SettingsPage, onBack: () -> Unit, modifier: Modifier
                 onMediaQualityChange = viewModel::onMediaQualityChange,
                 modifier = modifier,
             )
+        SettingsPage.DATA ->
+            DataSettingsScreen(onBack = onBack, onOpenTrash = onOpenTrash, modifier = modifier)
         SettingsPage.ABOUT ->
             AboutScreen(versionName = state.versionName, onBack = onBack, modifier = modifier)
     }

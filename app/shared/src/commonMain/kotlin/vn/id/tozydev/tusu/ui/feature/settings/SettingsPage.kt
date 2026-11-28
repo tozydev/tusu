@@ -9,5 +9,6 @@ enum class SettingsPage {
     LANGUAGE_FORMAT,
     LOCATION,
     MEDIA,
+    DATA,
     ABOUT,
 }
