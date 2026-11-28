@@ -621,6 +621,28 @@ class EntryRepositoryImplTest :
                 }
             }
 
+            test("a media type and the location flag match entries with either one") {
+                withRepo { db, _, repo ->
+                    val photo = Uuid.random()
+                    val placed = Uuid.random()
+                    val plain = Uuid.random()
+                    repo.save(draft(photo, at = T0 + 1.hours))
+                    repo.save(
+                        draft(
+                            placed,
+                            at = T0 + 2.hours,
+                            location = EntryLocation(name = "Hồ Gươm", coordinates = null),
+                        ),
+                    )
+                    repo.save(draft(plain))
+                    db.addMedia(photo, MediaType.PHOTO)
+
+                    val filter =
+                        EntryFilter(mediaTypes = setOf(MediaType.PHOTO), hasLocation = true)
+                    repo.search(filter).asSnapshot().map { it.id } shouldBe listOf(placed, photo)
+                }
+            }
+
             test("a query without a letter or digit matches nothing") {
                 withRepo { _, _, repo ->
                     repo.save(draft(text = "Sinh nhật 🎉"))

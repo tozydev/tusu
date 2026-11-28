@@ -25,13 +25,16 @@ internal fun EntryFilter.toEntryFilterSql(): EntryFilterSql {
         // nothing; dropping the clause would list every entry as a result.
         clauses += "0"
     }
+    // Media types and the location flag are chips of one row, so they match when any of them does.
+    val kindClauses = mutableListOf<String>()
     if (mediaTypes.isNotEmpty()) {
-        clauses +=
+        kindClauses +=
             "EXISTS (SELECT 1 FROM media m WHERE m.entry_id = e.id AND m.deleted_at IS NULL " +
                 "AND m.type IN (${placeholders(mediaTypes.size)}))"
         args += mediaTypes.map { it.name }
     }
-    if (hasLocation) clauses += "e.place_name IS NOT NULL"
+    if (hasLocation) kindClauses += "e.place_name IS NOT NULL"
+    if (kindClauses.isNotEmpty()) clauses += kindClauses.joinToString(" OR ", "(", ")")
     if (emojis.isNotEmpty()) {
         clauses += "e.emoji IN (${placeholders(emojis.size)})"
         args += emojis
