@@ -16,6 +16,7 @@ import vn.id.tozydev.tusu.domain.model.AppSettings
 import vn.id.tozydev.tusu.ui.component.LocalMessageHostState
 import vn.id.tozydev.tusu.ui.component.MessageEffect
 import vn.id.tozydev.tusu.ui.component.MessageHostState
+import vn.id.tozydev.tusu.ui.feature.lock.LockGate
 import vn.id.tozydev.tusu.ui.format.ProvideAppDateTimeFormatter
 import vn.id.tozydev.tusu.ui.navigation.AppNavigation
 import vn.id.tozydev.tusu.ui.platform.ProvideAppLanguage
@@ -36,7 +37,9 @@ fun App(appGraph: AppGraph, modifier: Modifier = Modifier) {
                     val messageHostState = remember { MessageHostState() }
                     CompositionLocalProvider(LocalMessageHostState provides messageHostState) {
                         MessageEffect(appGraph.appMessages.messages, messageHostState)
-                        Surface(modifier = modifier.fillMaxSize()) { AppNavigation() }
+                        Surface(modifier = modifier.fillMaxSize()) {
+                            LockGate(appGraph.appLockGate) { AppNavigation() }
+                        }
                     }
                 }
             }

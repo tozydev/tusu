@@ -340,4 +340,30 @@
     <string name="media_load_error">Không tải được thư viện.</string>
     <string name="media_open_entry">Mở entry</string>
     <string name="media_tile_open">%1$s, mở</string>
+    <!-- App lock -->
+    <string name="lock_prompt">Nhập mã PIN hoặc dùng vân tay</string>
+    <string name="lock_prompt_pin">Nhập mã PIN</string>
+    <string name="lock_wrong_pin">Sai mã PIN, thử lại</string>
+    <string name="lock_too_many_attempts">Sai quá nhiều lần. Chờ %1$d giây.</string>
+    <string name="lock_pin_keypad">Bàn phím mã PIN</string>
+    <string name="lock_use_biometrics">Mở bằng vân tay</string>
+    <string name="lock_delete_digit">Xoá số vừa nhập</string>
+    <string name="lock_biometric_title">Mở khoá Tusu</string>
+    <string name="lock_biometric_use_pin">Dùng mã PIN</string>
+    <string name="settings_privacy">Quyền riêng tư</string>
+    <string name="settings_privacy_summary_on">Đang khoá app</string>
+    <string name="settings_privacy_summary_off">Khoá app: tắt</string>
+    <string name="privacy_lock">Khoá app</string>
+    <string name="privacy_lock_description">Hỏi mã PIN khi mở Tusu hoặc quay lại sau 30 giây.</string>
+    <string name="privacy_biometrics">Vân tay hoặc khuôn mặt</string>
+    <string name="privacy_biometrics_description">Mở khoá không cần gõ mã PIN.</string>
+    <string name="privacy_biometrics_unavailable">Hãy cài vân tay hoặc khuôn mặt trong cài đặt hệ thống trước.</string>
+    <string name="privacy_change_pin">Đổi mã PIN</string>
+    <string name="pin_new_title">Chọn mã PIN 4 số</string>
+    <string name="pin_confirm_title">Nhập lại mã PIN</string>
+    <string name="pin_current_title">Nhập mã PIN hiện tại</string>
+    <string name="pin_mismatch">Hai mã PIN không khớp. Làm lại nhé.</string>
+    <string name="pin_set">Đã bật khoá app</string>
+    <string name="pin_changed">Đã đổi mã PIN</string>
+    <string name="pin_lock_off">Đã tắt khoá app</string>
 </resources>

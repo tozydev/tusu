@@ -19,6 +19,7 @@ import vn.id.tozydev.tusu.domain.model.LocationMode
 import vn.id.tozydev.tusu.domain.model.MediaQuality
 import vn.id.tozydev.tusu.domain.model.ThemeMode
 import vn.id.tozydev.tusu.domain.model.TimeFormat
+import vn.id.tozydev.tusu.domain.repository.AppLockRepository
 import vn.id.tozydev.tusu.domain.repository.LabelRepository
 import vn.id.tozydev.tusu.domain.repository.SettingsRepository
 import vn.id.tozydev.tusu.platform.AppInfo
@@ -33,15 +34,21 @@ import vn.id.tozydev.tusu.ui.format.toUiText
 class SettingsViewModel(
     private val settingsRepository: SettingsRepository,
     labelRepository: LabelRepository,
+    appLockRepository: AppLockRepository,
     appInfo: AppInfo,
     private val appMessages: AppMessages,
 ) : ViewModel() {
     val uiState: StateFlow<SettingsUiState> =
-        combine(settingsRepository.settings, labelRepository.observeLabels()) { settings, labels ->
+        combine(
+                settingsRepository.settings,
+                labelRepository.observeLabels(),
+                appLockRepository.config,
+            ) { settings, labels, lock ->
                 SettingsUiState(
                     settings = settings,
                     labelCount = labels.count { it.deletedAt == null },
                     versionName = appInfo.versionName,
+                    isAppLockEnabled = lock.isEnabled,
                 )
             }
             .stateIn(

@@ -7,4 +7,5 @@ data class SettingsUiState(
     /** Live labels, for the summary of the Labels row. */
     val labelCount: Int = 0,
     val versionName: String = "",
+    val isAppLockEnabled: Boolean = false,
 )

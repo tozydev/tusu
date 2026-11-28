@@ -15,6 +15,7 @@ import vn.id.tozydev.tusu.platform.ImageCompressor
 import vn.id.tozydev.tusu.platform.MediaJobQueue
 import vn.id.tozydev.tusu.platform.TrashPurgeScheduler
 import vn.id.tozydev.tusu.ui.component.AppMessages
+import vn.id.tozydev.tusu.ui.feature.lock.AppLockGate
 
 /**
  * The accessors keep every platform graph validating the whole data layer, because Metro only
@@ -35,6 +36,7 @@ interface AppGraph : ViewModelGraph {
     val mediaJobRunner: MediaJobRunner
     val purgeExpiredTrash: PurgeExpiredTrashUseCase
     val trashPurgeScheduler: TrashPurgeScheduler
+    val appLockGate: AppLockGate
     val appMessages: AppMessages
 
     /** Debug builds fill an empty journal with it; release builds never call it. */

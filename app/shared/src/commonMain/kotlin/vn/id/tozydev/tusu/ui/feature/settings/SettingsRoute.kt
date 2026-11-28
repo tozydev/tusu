@@ -71,9 +71,30 @@ fun SettingsPageRoute(
                 onMediaQualityChange = viewModel::onMediaQualityChange,
                 modifier = modifier,
             )
+        SettingsPage.PRIVACY -> PrivacyRoute(onBack = onBack, modifier = modifier)
         SettingsPage.DATA ->
             DataSettingsScreen(onBack = onBack, onOpenTrash = onOpenTrash, modifier = modifier)
         SettingsPage.ABOUT ->
             AboutScreen(versionName = state.versionName, onBack = onBack, modifier = modifier)
     }
+}
+
+@Composable
+private fun PrivacyRoute(onBack: () -> Unit, modifier: Modifier = Modifier) {
+    val viewModel = metroViewModel<PrivacyViewModel>()
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    PrivacySettingsScreen(
+        state = state,
+        actions =
+            PrivacyActions(
+                onBack = onBack,
+                onLockToggle = viewModel::onLockToggle,
+                onBiometricsToggle = viewModel::onBiometricsToggle,
+                onChangePin = viewModel::onChangePin,
+                onPinDigit = viewModel::onPinDigit,
+                onPinDelete = viewModel::onPinDelete,
+                onPinCancel = viewModel::onPinCancel,
+            ),
+        modifier = modifier,
+    )
 }

@@ -16,6 +16,7 @@ import vn.id.tozydev.tusu.generated.resources.accent_wallpaper
 import vn.id.tozydev.tusu.generated.resources.ic_database_24px
 import vn.id.tozydev.tusu.generated.resources.ic_info_24px
 import vn.id.tozydev.tusu.generated.resources.ic_location_on_24px
+import vn.id.tozydev.tusu.generated.resources.ic_lock_24px
 import vn.id.tozydev.tusu.generated.resources.ic_media_24px
 import vn.id.tozydev.tusu.generated.resources.ic_palette_24px
 import vn.id.tozydev.tusu.generated.resources.ic_sell_24px
@@ -32,6 +33,9 @@ import vn.id.tozydev.tusu.generated.resources.settings_labels_summary
 import vn.id.tozydev.tusu.generated.resources.settings_language_format
 import vn.id.tozydev.tusu.generated.resources.settings_location
 import vn.id.tozydev.tusu.generated.resources.settings_media
+import vn.id.tozydev.tusu.generated.resources.settings_privacy
+import vn.id.tozydev.tusu.generated.resources.settings_privacy_summary_off
+import vn.id.tozydev.tusu.generated.resources.settings_privacy_summary_on
 import vn.id.tozydev.tusu.generated.resources.settings_title
 import vn.id.tozydev.tusu.generated.resources.trash_title
 import vn.id.tozydev.tusu.ui.feature.settings.component.SettingsLinkRow
@@ -127,6 +131,17 @@ fun SettingsScreen(
             title = stringResource(Res.string.settings_group_privacy_data),
             entries =
                 listOf(
+                    SettingsEntry(
+                        icon = Res.drawable.ic_lock_24px,
+                        tone = { tertiaryTone() },
+                        title = stringResource(Res.string.settings_privacy),
+                        summary =
+                            stringResource(
+                                if (state.isAppLockEnabled) Res.string.settings_privacy_summary_on
+                                else Res.string.settings_privacy_summary_off,
+                            ),
+                        onClick = { onOpenPage(SettingsPage.PRIVACY) },
+                    ),
                     SettingsEntry(
                         icon = Res.drawable.ic_database_24px,
                         tone = { primaryTone() },

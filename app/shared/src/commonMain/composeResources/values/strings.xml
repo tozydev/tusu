@@ -342,4 +342,30 @@
     <string name="media_load_error">Could not load the library.</string>
     <string name="media_open_entry">Open entry</string>
     <string name="media_tile_open">%1$s, open</string>
+    <!-- App lock -->
+    <string name="lock_prompt">Enter your PIN or use your fingerprint</string>
+    <string name="lock_prompt_pin">Enter your PIN</string>
+    <string name="lock_wrong_pin">Wrong PIN, try again</string>
+    <string name="lock_too_many_attempts">Too many tries. Wait %1$d s.</string>
+    <string name="lock_pin_keypad">PIN keypad</string>
+    <string name="lock_use_biometrics">Unlock with fingerprint</string>
+    <string name="lock_delete_digit">Delete the last digit</string>
+    <string name="lock_biometric_title">Unlock Tusu</string>
+    <string name="lock_biometric_use_pin">Use PIN</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_privacy_summary_on">App lock on</string>
+    <string name="settings_privacy_summary_off">App lock off</string>
+    <string name="privacy_lock">Lock the app</string>
+    <string name="privacy_lock_description">Ask for the PIN when Tusu opens or comes back after 30 seconds away.</string>
+    <string name="privacy_biometrics">Fingerprint or face</string>
+    <string name="privacy_biometrics_description">Unlock without typing the PIN.</string>
+    <string name="privacy_biometrics_unavailable">Set up a fingerprint or face in the system settings first.</string>
+    <string name="privacy_change_pin">Change PIN</string>
+    <string name="pin_new_title">Choose a 4-digit PIN</string>
+    <string name="pin_confirm_title">Enter the PIN again</string>
+    <string name="pin_current_title">Enter your current PIN</string>
+    <string name="pin_mismatch">The PINs do not match. Start again.</string>
+    <string name="pin_set">App lock is on</string>
+    <string name="pin_changed">PIN changed</string>
+    <string name="pin_lock_off">App lock is off</string>
 </resources>
