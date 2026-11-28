@@ -25,6 +25,7 @@ import vn.id.tozydev.tusu.generated.resources.settings_about
 import vn.id.tozydev.tusu.generated.resources.settings_about_summary
 import vn.id.tozydev.tusu.generated.resources.settings_appearance
 import vn.id.tozydev.tusu.generated.resources.settings_data
+import vn.id.tozydev.tusu.generated.resources.settings_data_summary
 import vn.id.tozydev.tusu.generated.resources.settings_group_display
 import vn.id.tozydev.tusu.generated.resources.settings_group_privacy_data
 import vn.id.tozydev.tusu.generated.resources.settings_group_writing
@@ -37,7 +38,6 @@ import vn.id.tozydev.tusu.generated.resources.settings_privacy
 import vn.id.tozydev.tusu.generated.resources.settings_privacy_summary_off
 import vn.id.tozydev.tusu.generated.resources.settings_privacy_summary_on
 import vn.id.tozydev.tusu.generated.resources.settings_title
-import vn.id.tozydev.tusu.generated.resources.trash_title
 import vn.id.tozydev.tusu.ui.feature.settings.component.SettingsLinkRow
 import vn.id.tozydev.tusu.ui.feature.settings.component.SettingsScaffold
 import vn.id.tozydev.tusu.ui.feature.settings.component.SettingsSection
@@ -146,7 +146,7 @@ fun SettingsScreen(
                         icon = Res.drawable.ic_database_24px,
                         tone = { primaryTone() },
                         title = stringResource(Res.string.settings_data),
-                        summary = stringResource(Res.string.trash_title),
+                        summary = stringResource(Res.string.settings_data_summary),
                         onClick = { onOpenPage(SettingsPage.DATA) },
                     ),
                     SettingsEntry(
