@@ -1,6 +1,7 @@
 package vn.id.tozydev.tusu.domain.repository
 
 import androidx.paging.PagingData
+import kotlin.time.Instant
 import kotlin.uuid.Uuid
 import kotlinx.coroutines.flow.Flow
 import kotlinx.datetime.LocalDate
@@ -49,6 +50,12 @@ interface EntryRepository {
 
     suspend fun restoreFromTrash(id: Uuid): Outcome<Unit, EntryError>
 
-    /** Removes the entry's rows; its media files are removed through [MediaRepository]. */
+    /** Removes the entry's rows and the files of its media. */
     suspend fun deletePermanently(id: Uuid): Outcome<Unit, EntryError>
+
+    /**
+     * Deletes permanently every trashed entry, or only those trashed before [deletedBefore], and
+     * returns how many were removed. Every entry is tried even when one fails.
+     */
+    suspend fun deleteTrashed(deletedBefore: Instant? = null): Outcome<Int, EntryError>
 }

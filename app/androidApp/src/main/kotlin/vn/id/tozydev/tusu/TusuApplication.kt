@@ -28,7 +28,11 @@ class TusuApplication : Application(), MetroApplication, Configuration.Provider 
     // WorkManager reads this on first use. The workers need the graph, so the factory comes from
     // here instead of WorkManager's default initializer, which is removed in the manifest.
     override val workManagerConfiguration: Configuration by lazy {
-        Configuration.Builder().setWorkerFactory(TusuWorkerFactory(appGraph.mediaJobRunner)).build()
+        Configuration.Builder()
+            .setWorkerFactory(
+                TusuWorkerFactory(appGraph.mediaJobRunner, appGraph.purgeExpiredTrash),
+            )
+            .build()
     }
 
     override fun onCreate() {
@@ -40,6 +44,8 @@ class TusuApplication : Application(), MetroApplication, Configuration.Provider 
                 logger.warn { "Could not queue unfinished photo compression: $it" }
             }
         }
+        // Entries 30 days in the trash are deleted daily; KEEP leaves a scheduled job alone.
+        appGraph.trashPurgeScheduler.schedule()
         DebugTools.onAppCreated(this, appGraph)
     }
 }

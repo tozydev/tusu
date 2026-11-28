@@ -10,8 +10,10 @@ import vn.id.tozydev.tusu.domain.repository.LabelRepository
 import vn.id.tozydev.tusu.domain.repository.MediaRepository
 import vn.id.tozydev.tusu.domain.repository.SettingsRepository
 import vn.id.tozydev.tusu.domain.usecase.AttachMediaUseCase
+import vn.id.tozydev.tusu.domain.usecase.PurgeExpiredTrashUseCase
 import vn.id.tozydev.tusu.platform.ImageCompressor
 import vn.id.tozydev.tusu.platform.MediaJobQueue
+import vn.id.tozydev.tusu.platform.TrashPurgeScheduler
 import vn.id.tozydev.tusu.ui.component.AppMessages
 
 /**
@@ -31,6 +33,8 @@ interface AppGraph : ViewModelGraph {
     val imageCompressor: ImageCompressor
     val mediaJobQueue: MediaJobQueue
     val mediaJobRunner: MediaJobRunner
+    val purgeExpiredTrash: PurgeExpiredTrashUseCase
+    val trashPurgeScheduler: TrashPurgeScheduler
     val appMessages: AppMessages
 
     /** Debug builds fill an empty journal with it; release builds never call it. */

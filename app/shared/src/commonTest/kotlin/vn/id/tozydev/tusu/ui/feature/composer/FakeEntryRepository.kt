@@ -1,6 +1,7 @@
 package vn.id.tozydev.tusu.ui.feature.composer
 
 import androidx.paging.PagingData
+import kotlin.time.Instant
 import kotlin.uuid.Uuid
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -55,6 +56,9 @@ class FakeEntryRepository : EntryRepository {
         deleted += id
         return Outcome.Success(Unit)
     }
+
+    override suspend fun deleteTrashed(deletedBefore: Instant?): Outcome<Int, EntryError> =
+        error("not used")
 
     override fun observeTimeline(): Flow<PagingData<Entry>> = error("not used")
 

@@ -427,6 +427,51 @@ class EntryRepositoryImplTest :
                 }
             }
 
+            test("deleting the trash before a time removes only entries trashed earlier") {
+                withRepo { _, clock, repo ->
+                    val old = Uuid.random()
+                    val recent = Uuid.random()
+                    val live = Uuid.random()
+                    repo.save(draft(old))
+                    repo.save(draft(recent))
+                    repo.save(draft(live))
+                    clock.instant = T0 + 1.hours
+                    repo.moveToTrash(old)
+                    clock.instant = T0 + 3.hours
+                    repo.moveToTrash(recent)
+
+                    repo.deleteTrashed(deletedBefore = T0 + 2.hours) shouldBe Outcome.Success(1)
+
+                    repo.observeEntry(old).first() shouldBe null
+                    repo.entryOrFail(recent).isDeleted shouldBe true
+                    repo.entryOrFail(live).isDeleted shouldBe false
+                }
+            }
+
+            test("emptying the trash removes every trashed entry with its files") {
+                withTestDatabase { db ->
+                    val files = FakeMediaFileStore()
+                    val repo = EntryRepositoryImpl(db, files, TestClock(T0))
+                    val first = Uuid.random()
+                    val second = Uuid.random()
+                    val live = Uuid.random()
+                    listOf(first, second, live).forEach { repo.save(draft(it)) }
+                    val photo = db.addMedia(first, MediaType.PHOTO)
+                    repo.moveToTrash(first)
+                    repo.moveToTrash(second)
+
+                    repo.deleteTrashed() shouldBe Outcome.Success(2)
+
+                    repo.observeTrash().first() shouldBe emptyList()
+                    repo.entryOrFail(live).isDeleted shouldBe false
+                    files.deleted shouldBe listOf("media/$photo.jpg")
+                }
+            }
+
+            test("emptying an empty trash succeeds with nothing removed") {
+                withRepo { _, _, repo -> repo.deleteTrashed() shouldBe Outcome.Success(0) }
+            }
+
             test("setLabels adds, replaces and clears labels") {
                 withRepo { db, _, repo ->
                     val id = Uuid.random()

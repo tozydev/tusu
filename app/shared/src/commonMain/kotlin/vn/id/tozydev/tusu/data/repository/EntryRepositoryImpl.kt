@@ -188,6 +188,30 @@ class EntryRepositoryImpl(
         else Outcome.Success(Unit)
     }
 
+    override suspend fun deleteTrashed(deletedBefore: Instant?): Outcome<Int, EntryError> {
+        val ids =
+            try {
+                database.entryDao().trashedIds(deletedBefore)
+            } catch (e: SQLiteException) {
+                logger.warn(e) { "Could not list the trash" }
+                return Outcome.Failure(EntryError.StorageFailed)
+            }
+        var removed = 0
+        var failure: EntryError? = null
+        for (id in ids) {
+            when (val outcome = deletePermanently(id)) {
+                is Outcome.Success -> removed++
+                // A file left behind still removed the entry; the error is reported once at the
+                // end so one bad entry does not keep the rest in the trash.
+                is Outcome.Failure -> {
+                    if (outcome.error == EntryError.StorageFailed) removed++
+                    failure = failure ?: outcome.error.takeIf { it != EntryError.NotFound }
+                }
+            }
+        }
+        return failure?.let { Outcome.Failure(it) } ?: Outcome.Success(removed)
+    }
+
     /**
      * Applies [change] to the entry in one transaction. A null result means nothing changes and the
      * call still succeeds, which keeps repeated trash and restore calls idempotent.

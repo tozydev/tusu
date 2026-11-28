@@ -10,6 +10,7 @@ import androidx.room3.RoomRawQuery
 import androidx.room3.Transaction
 import androidx.room3.Upsert
 import androidx.room3.paging.PagingSourceDaoReturnTypeConverter
+import kotlin.time.Instant
 import kotlin.uuid.Uuid
 import kotlinx.coroutines.flow.Flow
 import kotlinx.datetime.LocalDate
@@ -76,6 +77,13 @@ abstract class EntryDao {
         """,
     )
     abstract fun observeDay(date: LocalDate): Flow<List<EntryWithRelations>>
+
+    /** Trashed entries; a null [before] takes every one. */
+    @Query(
+        "SELECT id FROM entries WHERE deleted_at IS NOT NULL " +
+            "AND (:before IS NULL OR deleted_at < :before)",
+    )
+    abstract suspend fun trashedIds(before: Instant?): List<Uuid>
 
     @Transaction
     @Query("SELECT * FROM entries WHERE deleted_at IS NOT NULL ORDER BY deleted_at DESC, id DESC")
