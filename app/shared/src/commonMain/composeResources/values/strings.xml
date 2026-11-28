@@ -381,4 +381,10 @@
     <string name="backup_imported_missing">Imported %1$d entries and %2$d media files; %3$d media files were missing from the backup</string>
     <string name="backup_file_name">tusu-backup-%1$s</string>
     <string name="settings_data_summary">Backup · Trash</string>
+    <!-- Calendar v2 -->
+    <string name="calendar_jump_title">Go to a month</string>
+    <string name="calendar_jump_open">Choose month and year</string>
+    <string name="calendar_previous_year">Previous year</string>
+    <string name="calendar_next_year">Next year</string>
+    <string name="calendar_this_month">This month</string>
 </resources>

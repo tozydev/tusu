@@ -1,6 +1,7 @@
 package vn.id.tozydev.tusu.ui.feature.calendar.component
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
@@ -22,11 +23,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.YearMonth
-import kotlinx.datetime.isoDayNumber
 import org.jetbrains.compose.resources.stringArrayResource
 import vn.id.tozydev.tusu.domain.model.CalendarDay
 import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.calendar_weekdays_narrow
+import vn.id.tozydev.tusu.ui.feature.calendar.leadingBlanks
+import vn.id.tozydev.tusu.ui.feature.calendar.weekCount
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
 private val SwipeThreshold = 48.dp
@@ -44,11 +46,14 @@ fun CalendarMonthGrid(
     onDaySelect: (LocalDate) -> Unit,
     onMonthChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    collapsedWeek: Int? = null,
 ) {
     val threshold = with(LocalDensity.current) { SwipeThreshold.toPx() }
     Column(
         modifier =
-            modifier.fillMaxWidth().padding(horizontal = 12.dp).pointerInput(Unit) {
+            modifier.fillMaxWidth().animateContentSize().padding(horizontal = 12.dp).pointerInput(
+                Unit,
+            ) {
                 var dragged = 0f
                 detectHorizontalDragGestures(
                     onDragStart = { dragged = 0f },
@@ -79,6 +84,7 @@ fun CalendarMonthGrid(
                 selectedDate = selectedDate,
                 days = days,
                 onDaySelect = onDaySelect,
+                onlyWeek = collapsedWeek,
             )
         }
     }
@@ -107,15 +113,16 @@ private fun MonthWeeks(
     days: Map<LocalDate, CalendarDay>,
     onDaySelect: (LocalDate) -> Unit,
     modifier: Modifier = Modifier,
+    onlyWeek: Int? = null,
 ) {
-    val leadingBlanks = month.firstDay.dayOfWeek.isoDayNumber - 1
+    val blanks = leadingBlanks(month)
     val dayCount = month.lastDay.day
-    val weekCount = (leadingBlanks + dayCount + 6) / 7
+    val weeks = onlyWeek?.let { listOf(it) } ?: (0 until weekCount(month)).toList()
     Column(modifier = modifier.fillMaxWidth()) {
-        for (week in 0 until weekCount) {
+        for (week in weeks) {
             Row(Modifier.fillMaxWidth()) {
                 for (column in 0 until 7) {
-                    val day = week * 7 + column - leadingBlanks + 1
+                    val day = week * 7 + column - blanks + 1
                     if (day !in 1..dayCount) {
                         Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {}
                         continue

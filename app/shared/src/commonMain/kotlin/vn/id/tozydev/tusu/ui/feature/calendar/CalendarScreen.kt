@@ -1,5 +1,7 @@
 package vn.id.tozydev.tusu.ui.feature.calendar
 
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -7,14 +9,22 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -24,6 +34,7 @@ import kotlin.uuid.Uuid
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.YearMonth
+import kotlinx.datetime.yearMonth
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import vn.id.tozydev.tusu.domain.model.CalendarDay
@@ -35,6 +46,7 @@ import vn.id.tozydev.tusu.generated.resources.ic_add_24px
 import vn.id.tozydev.tusu.ui.feature.calendar.component.CalendarEntryRow
 import vn.id.tozydev.tusu.ui.feature.calendar.component.CalendarMonthGrid
 import vn.id.tozydev.tusu.ui.feature.calendar.component.CalendarMonthHeader
+import vn.id.tozydev.tusu.ui.feature.calendar.component.MonthYearPickerDialog
 import vn.id.tozydev.tusu.ui.format.LocalAppDateTimeFormatter
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
@@ -48,32 +60,88 @@ fun CalendarScreen(
     onEntryClick: (Uuid) -> Unit,
     onNewEntryForDay: (LocalDate) -> Unit,
     modifier: Modifier = Modifier,
+    onMonthJump: (YearMonth) -> Unit = {},
+) {
+    val formatter = LocalAppDateTimeFormatter.current
+    val listState = rememberLazyListState()
+    // Scrolling the day list shrinks the grid to the selected week; back at the top it opens.
+    val collapsed by remember {
+        derivedStateOf {
+            listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0
+        }
+    }
+    var picking by rememberSaveable { mutableStateOf(false) }
+    Surface(modifier = modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().statusBarsPadding()) {
+            CalendarMonthHeader(
+                title = formatter.monthTitle(state.month.firstDay),
+                onPrevious = { onMonthChange(-1) },
+                onNext = { onMonthChange(1) },
+                onTitleClick = { picking = true },
+            )
+            CalendarMonthGrid(
+                month = state.month,
+                today = state.today,
+                selectedDate = state.selectedDate,
+                days = state.days,
+                onDaySelect = onDaySelect,
+                onMonthChange = onMonthChange,
+                collapsedWeek =
+                    if (collapsed) weekIndexOf(state.month, state.selectedDate) else null,
+            )
+            CalendarDayList(
+                state = state,
+                listState = listState,
+                edgeToEdge = collapsed,
+                contentPadding = contentPadding,
+                onEntryClick = onEntryClick,
+                onNewEntryForDay = onNewEntryForDay,
+                modifier = Modifier.weight(1f),
+            )
+        }
+    }
+    if (picking) {
+        MonthYearPickerDialog(
+            current = state.month,
+            thisMonth = state.today.yearMonth,
+            onPick = {
+                picking = false
+                onMonthJump(it)
+            },
+            onDismiss = { picking = false },
+        )
+    }
+}
+
+/**
+ * The selected day's entries in a panel under the grid. While the grid is collapsed the panel spans
+ * the whole width and loses its rounded top.
+ */
+@Composable
+private fun CalendarDayList(
+    state: CalendarUiState,
+    listState: LazyListState,
+    edgeToEdge: Boolean,
+    contentPadding: PaddingValues,
+    onEntryClick: (Uuid) -> Unit,
+    onNewEntryForDay: (LocalDate) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val formatter = LocalAppDateTimeFormatter.current
     val clock = remember { Clock.System }
     val timeZone = remember { TimeZone.currentSystemDefault() }
-    Surface(modifier = modifier.fillMaxSize()) {
+    val inset by animateDpAsState(if (edgeToEdge) 0.dp else 8.dp, label = "panel inset")
+    val corner by animateDpAsState(if (edgeToEdge) 0.dp else 28.dp, label = "panel corner")
+    Surface(
+        shape = RoundedCornerShape(topStart = corner, topEnd = corner),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        modifier = modifier.fillMaxSize().padding(start = inset, end = inset, top = 12.dp),
+    ) {
         LazyColumn(
-            modifier = Modifier.fillMaxSize().statusBarsPadding(),
+            state = listState,
+            modifier = Modifier.fillMaxSize(),
             contentPadding = contentPadding,
         ) {
-            item(key = "header") {
-                CalendarMonthHeader(
-                    title = formatter.monthTitle(state.month.firstDay),
-                    onPrevious = { onMonthChange(-1) },
-                    onNext = { onMonthChange(1) },
-                )
-            }
-            item(key = "grid") {
-                CalendarMonthGrid(
-                    month = state.month,
-                    today = state.today,
-                    selectedDate = state.selectedDate,
-                    days = state.days,
-                    onDaySelect = onDaySelect,
-                    onMonthChange = onMonthChange,
-                )
-            }
             item(key = "day-title") {
                 Text(
                     text = context(clock, timeZone) { formatter.dayHeader(state.selectedDate) },

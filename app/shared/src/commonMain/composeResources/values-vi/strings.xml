@@ -379,4 +379,10 @@
     <string name="backup_imported_missing">Đã nhập %1$d entry và %2$d file media; %3$d file media không có trong bản sao lưu</string>
     <string name="backup_file_name">tusu-sao-luu-%1$s</string>
     <string name="settings_data_summary">Sao lưu · Thùng rác</string>
+    <!-- Calendar v2 -->
+    <string name="calendar_jump_title">Chuyển đến tháng</string>
+    <string name="calendar_jump_open">Chọn tháng và năm</string>
+    <string name="calendar_previous_year">Năm trước</string>
+    <string name="calendar_next_year">Năm sau</string>
+    <string name="calendar_this_month">Tháng này</string>
 </resources>

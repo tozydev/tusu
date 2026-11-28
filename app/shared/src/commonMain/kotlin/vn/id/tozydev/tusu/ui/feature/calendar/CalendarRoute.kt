@@ -26,6 +26,7 @@ fun CalendarRoute(
         onDaySelect = viewModel::onDaySelect,
         onEntryClick = onEntryClick,
         onNewEntryForDay = onNewEntryForDay,
+        onMonthJump = viewModel::onMonthJump,
         modifier = modifier,
     )
 }

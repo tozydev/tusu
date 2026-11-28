@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.YearMonth
 import kotlinx.datetime.plus
 import kotlinx.datetime.todayIn
 import kotlinx.datetime.yearMonth
@@ -60,6 +61,12 @@ class CalendarViewModel(
     /** Moves the grid [delta] months forward, or back when negative. */
     fun onMonthChange(delta: Int) {
         month.value = month.value.plus(delta, DateTimeUnit.MONTH)
+    }
+
+    /** Shows [target] and selects a day in it; see [selectionAfterJump]. */
+    fun onMonthJump(target: YearMonth) {
+        month.value = target
+        selectedDate.value = selectionAfterJump(target, today)
     }
 
     /** Selects [date]; a date outside the shown month also moves the grid to it. */
