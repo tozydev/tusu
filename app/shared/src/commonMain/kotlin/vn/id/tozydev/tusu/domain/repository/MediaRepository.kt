@@ -16,6 +16,9 @@ interface MediaRepository {
     /** Ready media of entries outside the trash, newest first; null [type] means every type. */
     fun observeLibrary(type: MediaType?): Flow<PagingData<Media>>
 
+    /** The same items as [observeLibrary] in one list, for swiping through all of them. */
+    fun observeLibraryList(type: MediaType?): Flow<List<Media>>
+
     /** Media whose background job has to be queued again, e.g. after the app was killed. */
     suspend fun getByStatus(status: MediaStatus): List<Media>
 

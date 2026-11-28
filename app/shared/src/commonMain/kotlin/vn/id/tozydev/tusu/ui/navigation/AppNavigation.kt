@@ -26,6 +26,7 @@ import vn.id.tozydev.tusu.ui.feature.settings.SettingsPageRoute
 import vn.id.tozydev.tusu.ui.feature.settings.SettingsRoute
 import vn.id.tozydev.tusu.ui.feature.timeline.TimelineRoute
 import vn.id.tozydev.tusu.ui.feature.trash.TrashRoute
+import vn.id.tozydev.tusu.ui.feature.viewer.LibraryViewerRoute
 import vn.id.tozydev.tusu.ui.feature.viewer.ViewerRoute
 
 /** The navigation host and app frame. Needs [LocalMessageHostState] to be provided. */
@@ -95,7 +96,20 @@ private fun AppNavDisplay(
                         onEntryClick = { backStack.openEntry(it) },
                     )
                 }
-                entry<AppRoute.Media> { MediaRoute(contentPadding) }
+                entry<AppRoute.Media> {
+                    MediaRoute(
+                        contentPadding,
+                        onPhotoClick = { backStack.openLibraryViewer(it) },
+                        onEntryClick = { backStack.openEntry(it) },
+                    )
+                }
+                entry<AppRoute.LibraryViewer> { route ->
+                    LibraryViewerRoute(
+                        mediaId = route.mediaId,
+                        onClose = { backStack.navigateBack() },
+                        onOpenEntry = { backStack.openEntry(it) },
+                    )
+                }
                 entry<AppRoute.Labels> { LabelsRoute(onBack = { backStack.navigateBack() }) }
                 entry<AppRoute.Composer>(metadata = ComposerMetadata) { route ->
                     ComposerRoute(

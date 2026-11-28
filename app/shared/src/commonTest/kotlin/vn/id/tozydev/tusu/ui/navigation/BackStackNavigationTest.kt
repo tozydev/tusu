@@ -267,6 +267,24 @@ class BackStackNavigationTest :
                 stack.last() shouldBe AppRoute.Search
             }
 
+            test("the library viewer opens from Media and its entry opens over it") {
+                stackOf(AppRoute.Timeline).openLibraryViewer(Uuid.random()) shouldBe false
+
+                val media = Uuid.random()
+                val entry = Uuid.random()
+                val stack = stackOf(AppRoute.Timeline, AppRoute.Media)
+                stack.openLibraryViewer(media) shouldBe true
+                stack.openEntry(entry) shouldBe true
+
+                stack shouldBe
+                    listOf(
+                        AppRoute.Timeline,
+                        AppRoute.Media,
+                        AppRoute.LibraryViewer(media),
+                        AppRoute.EntryDetail(entry),
+                    )
+            }
+
             test("the trash opens from the data page only") {
                 stackOf(AppRoute.Timeline, AppRoute.Settings).openTrash() shouldBe false
 

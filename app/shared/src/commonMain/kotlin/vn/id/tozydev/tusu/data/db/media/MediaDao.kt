@@ -52,6 +52,20 @@ abstract class MediaDao {
     )
     abstract fun pageLibrary(type: MediaType?): PagingSource<Int, MediaEntity>
 
+    /** [pageLibrary] as one list, for the viewer that swipes through the whole library. */
+    @Query(
+        """
+        SELECT media.* FROM media
+        INNER JOIN entries ON entries.id = media.entry_id
+        WHERE media.deleted_at IS NULL
+          AND entries.deleted_at IS NULL
+          AND media.status = 'READY'
+          AND (:type IS NULL OR media.type = :type)
+        ORDER BY COALESCE(media.taken_at, media.updated_at) DESC, media.id DESC
+        """,
+    )
+    abstract fun observeLibrary(type: MediaType?): Flow<List<MediaEntity>>
+
     /** File paths of every media row of the entry, trashed ones included. */
     @Query("SELECT local_path FROM media WHERE entry_id = :entryId")
     abstract suspend fun localPathsOf(entryId: Uuid): List<String>

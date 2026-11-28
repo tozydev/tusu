@@ -42,6 +42,9 @@ sealed interface AppRoute : NavKey {
         val page: vn.id.tozydev.tusu.ui.feature.settings.SettingsPage,
     ) : AppRoute
 
+    /** Full-screen photos of the whole library, opened at [mediaId]. */
+    @Serializable data class LibraryViewer(val mediaId: Uuid) : AppRoute
+
     /** Full-screen photos of one entry, opened at [startIndex]. */
     @Serializable data class Viewer(val entryId: Uuid, val startIndex: Int = 0) : AppRoute
 }

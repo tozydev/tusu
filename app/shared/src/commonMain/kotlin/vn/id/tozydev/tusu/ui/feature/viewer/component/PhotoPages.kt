@@ -7,10 +7,13 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -29,12 +32,17 @@ fun PhotoPages(
     onDismiss: () -> Unit,
     onDismissProgress: (Float) -> Unit,
     modifier: Modifier = Modifier,
+    onPageChange: (Int) -> Unit = {},
 ) {
     val pagerState =
         rememberPagerState(
             initialPage = startIndex.coerceIn(photos.indices),
             pageCount = { photos.size },
         )
+    val currentOnPageChange by rememberUpdatedState(onPageChange)
+    LaunchedEffect(pagerState) {
+        snapshotFlow { pagerState.currentPage }.collect { currentOnPageChange(it) }
+    }
     var zoomed by remember { mutableStateOf(false) }
     Box(modifier = modifier.fillMaxSize()) {
         HorizontalPager(

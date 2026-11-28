@@ -179,6 +179,29 @@ class MediaRepositoryImplTest :
                 }
             }
 
+            test("the library list holds the same items in the same order as the library pages") {
+                withTestDatabase { db ->
+                    db.entryDao().upsert(entryRow(entryA))
+                    db.entryDao().upsert(entryRow(entryB, deletedAt = t0))
+                    db.mediaDao().upsert(mediaRow(idA, entryA, takenAt = instantAt(3)))
+                    db.mediaDao().upsert(mediaRow(idB, entryA, updatedAt = instantAt(5)))
+                    db.mediaDao().upsert(mediaRow(idC, entryA, status = MediaStatus.PROCESSING))
+                    db.mediaDao()
+                        .upsert(
+                            mediaRow(idD, entryA, type = MediaType.AUDIO, takenAt = instantAt(4)),
+                        )
+                    val other = Uuid.parse("00000000-0000-0000-0000-0000000000ff")
+                    db.mediaDao().upsert(mediaRow(other, entryB))
+                    val repo = MediaRepositoryImpl(db, FakeMediaFileStore(), TestClock(t0))
+
+                    repo.observeLibraryList(MediaType.PHOTO).first().map {
+                        it.id
+                    } shouldContainExactly listOf(idB, idA)
+                    repo.observeLibraryList(null).first().map { it.id } shouldContainExactly
+                        repo.observeLibrary(null).asSnapshot().map { it.id }
+                }
+            }
+
             test("getByStatus returns live media with that status only") {
                 withTestDatabase { db ->
                     db.entryDao().upsert(entryRow(entryA))

@@ -56,6 +56,9 @@ class MediaRepositoryImpl(
             .flow
             .map { page -> page.map(MediaEntity::toDomain) }
 
+    override fun observeLibraryList(type: MediaType?): Flow<List<Media>> =
+        dao.observeLibrary(type).map { rows -> rows.map(MediaEntity::toDomain) }
+
     override suspend fun getByStatus(status: MediaStatus): List<Media> =
         dao.getByStatus(status).map(MediaEntity::toDomain)
 

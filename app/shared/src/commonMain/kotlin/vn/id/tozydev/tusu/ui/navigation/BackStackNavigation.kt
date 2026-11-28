@@ -33,8 +33,16 @@ fun MutableList<NavKey>.selectTab(tab: AppRoute.TopLevel): Boolean {
 
 /** Opens the entry detail over the current tab; returns false when a tab is not on top. */
 fun MutableList<NavKey>.openEntry(entryId: Uuid): Boolean {
-    if (currentTab == null && currentRoute != AppRoute.Search) return false
+    val overList = currentRoute == AppRoute.Search || currentRoute is AppRoute.LibraryViewer
+    if (currentTab == null && !overList) return false
     add(AppRoute.EntryDetail(entryId))
+    return true
+}
+
+/** Opens the library viewer over the Media tab; returns false from any other route. */
+fun MutableList<NavKey>.openLibraryViewer(mediaId: Uuid): Boolean {
+    if (currentTab != AppRoute.Media) return false
+    add(AppRoute.LibraryViewer(mediaId))
     return true
 }
 

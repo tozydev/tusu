@@ -46,6 +46,8 @@ fun ViewerScreen(
     startIndex: Int,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
+    onPageChange: (Int) -> Unit = {},
+    caption: (@Composable (Modifier) -> Unit)? = null,
 ) {
     var dismissProgress by remember { mutableFloatStateOf(0f) }
     val chromeAlpha = 1f - (1f - MinChromeAlpha) * dismissProgress
@@ -61,7 +63,16 @@ fun ViewerScreen(
                     chromeAlpha = chromeAlpha,
                     onDismiss = onClose,
                     onDismissProgress = { dismissProgress = it },
+                    onPageChange = onPageChange,
                 )
+        }
+        if (caption != null && state.photos.isNotEmpty()) {
+            caption(
+                Modifier.align(Alignment.BottomCenter)
+                    .safeDrawingPadding()
+                    .padding(12.dp)
+                    .graphicsLayer { alpha = chromeAlpha },
+            )
         }
         ViewerCloseButton(
             onClick = onClose,

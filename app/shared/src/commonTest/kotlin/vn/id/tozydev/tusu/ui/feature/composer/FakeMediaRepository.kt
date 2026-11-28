@@ -31,6 +31,8 @@ class FakeMediaRepository : MediaRepository {
 
     override fun observeLibrary(type: MediaType?): Flow<PagingData<Media>> = error("not used")
 
+    override fun observeLibraryList(type: MediaType?): Flow<List<Media>> = error("not used")
+
     override suspend fun getByStatus(status: MediaStatus): List<Media> = error("not used")
 
     override suspend fun add(media: Media): Outcome<Media, MediaError> {
