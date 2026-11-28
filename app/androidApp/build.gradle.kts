@@ -19,6 +19,8 @@ dependencies {
 
     implementation(libs.compose.uiToolingPreview)
     implementation(libs.androidx.activity.compose)
+    // MainActivity is a FragmentActivity because the biometric prompt needs one.
+    implementation(libs.androidx.biometric)
 
     debugImplementation(libs.compose.uiTooling)
 }

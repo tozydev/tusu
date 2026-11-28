@@ -70,7 +70,6 @@ class SettingsRepositoryImplTest :
                         locationMode = LocationMode.OFF,
                         mediaQuality = MediaQuality.COMPACT,
                         keepOriginalMedia = true,
-                        isAppLockEnabled = true,
                         isReminderEnabled = true,
                         isOnboardingCompleted = true,
                         language = AppLanguage.ENGLISH,

@@ -11,7 +11,6 @@ data class AppSettings(
     val mediaQuality: MediaQuality = MediaQuality.BALANCED,
     /** Keep the uncompressed file next to the compressed one. */
     val keepOriginalMedia: Boolean = false,
-    val isAppLockEnabled: Boolean = false,
     val isReminderEnabled: Boolean = false,
     val isOnboardingCompleted: Boolean = false,
     /** Emojis picked lately, most recent first; see [withRecentEmoji]. */
