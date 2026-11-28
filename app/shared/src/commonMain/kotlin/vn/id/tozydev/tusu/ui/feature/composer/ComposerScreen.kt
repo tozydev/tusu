@@ -251,10 +251,6 @@ private fun ComposerSheets(
             selectedIds = state.selectedLabelIds,
             onToggle = actions.onLabelToggle,
             onCreate = actions.onCreateLabel,
-            onManage = {
-                onLabelSheetClose()
-                actions.onManageLabels()
-            },
             onDismiss = onLabelSheetClose,
         )
     }

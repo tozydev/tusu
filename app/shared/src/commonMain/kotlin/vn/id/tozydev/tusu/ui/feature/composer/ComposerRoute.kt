@@ -24,7 +24,6 @@ fun ComposerRoute(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
     date: LocalDate? = null,
-    onManageLabels: () -> Unit = {},
 ) {
     val viewModel = metroViewModel<ComposerViewModel>()
     LaunchedEffect(entryId) { viewModel.bind(entryId, date) }
@@ -92,7 +91,6 @@ fun ComposerRoute(
                 },
                 onLabelToggle = viewModel::onLabelToggle,
                 onCreateLabel = viewModel::onCreateLabel,
-                onManageLabels = onManageLabels,
             ),
         modifier = modifier,
     )
