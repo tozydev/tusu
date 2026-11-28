@@ -1,6 +1,7 @@
 package vn.id.tozydev.tusu.ui.feature.timeline
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -48,6 +49,7 @@ import vn.id.tozydev.tusu.ui.component.UiMessage
 import vn.id.tozydev.tusu.ui.feature.timeline.component.TimelineAppendFooter
 import vn.id.tozydev.tusu.ui.feature.timeline.component.TimelineDayHeader
 import vn.id.tozydev.tusu.ui.feature.timeline.component.TimelineEntryRow
+import vn.id.tozydev.tusu.ui.feature.timeline.component.TimelineTopBar
 import vn.id.tozydev.tusu.ui.feature.timeline.component.samplePhotos
 import vn.id.tozydev.tusu.ui.feature.timeline.component.sampleTimelineEntries
 import vn.id.tozydev.tusu.ui.format.LocalAppDateTimeFormatter
@@ -63,16 +65,56 @@ fun TimelineScreen(
     onNewEntryClick: () -> Unit,
     onEntryClick: (Uuid) -> Unit,
     onEmojiChange: (entryId: Uuid, emoji: String?) -> Unit,
+    onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier,
+    onSearchClick: (() -> Unit)? = null,
 ) {
     // The entry whose emoji is being changed from a long press, with its current emoji.
     var emojiTarget by remember { mutableStateOf<Entry?>(null) }
     Surface(modifier = modifier.fillMaxSize()) {
-        val refresh = items.loadState.refresh
-        // A refresh error with entries already on screen keeps the list; it is reported as a
-        // message.
-        val refreshErrorWithItems = (refresh as? LoadState.Error)?.takeIf { items.itemCount > 0 }
-        RefreshErrorMessage(error = refreshErrorWithItems, onRetry = items::retry)
+        Column(Modifier.fillMaxSize().statusBarsPadding()) {
+            TimelineTopBar(onSettingsClick = onSettingsClick, onSearchClick = onSearchClick)
+            TimelineContent(
+                items = items,
+                dayEmojis = dayEmojis,
+                labelGroups = labelGroups,
+                contentPadding = contentPadding,
+                onNewEntryClick = onNewEntryClick,
+                onEntryClick = onEntryClick,
+                onEntryLongClick = { emojiTarget = it },
+                modifier = Modifier.weight(1f),
+            )
+        }
+    }
+    emojiTarget?.let { target ->
+        EmojiPickerRoute(
+            selected = target.emoji,
+            onSelect = { emoji ->
+                emojiTarget = null
+                onEmojiChange(target.id, emoji)
+            },
+            onDismiss = { emojiTarget = null },
+        )
+    }
+}
+
+/** The feed, or its loading, empty or error state. */
+@Composable
+private fun TimelineContent(
+    items: LazyPagingItems<TimelineItem>,
+    dayEmojis: Map<LocalDate, List<String>>,
+    labelGroups: List<LabelGroup>,
+    contentPadding: PaddingValues,
+    onNewEntryClick: () -> Unit,
+    onEntryClick: (Uuid) -> Unit,
+    onEntryLongClick: (Entry) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val refresh = items.loadState.refresh
+    // A refresh error with entries already on screen keeps the list; it is reported as a message.
+    val refreshErrorWithItems = (refresh as? LoadState.Error)?.takeIf { items.itemCount > 0 }
+    RefreshErrorMessage(error = refreshErrorWithItems, onRetry = items::retry)
+    Box(modifier) {
         when {
             refresh is LoadState.Error && items.itemCount == 0 ->
                 TimelineLoadError(onRetry = items::retry, contentPadding = contentPadding)
@@ -87,19 +129,9 @@ fun TimelineScreen(
                     labelGroups = labelGroups,
                     contentPadding = contentPadding,
                     onEntryClick = onEntryClick,
-                    onEntryLongClick = { emojiTarget = it },
+                    onEntryLongClick = onEntryLongClick,
                 )
         }
-    }
-    emojiTarget?.let { target ->
-        EmojiPickerRoute(
-            selected = target.emoji,
-            onSelect = { emoji ->
-                emojiTarget = null
-                onEmojiChange(target.id, emoji)
-            },
-            onDismiss = { emojiTarget = null },
-        )
     }
 }
 
@@ -130,7 +162,7 @@ private fun TimelineList(
     val timeZone = remember { TimeZone.currentSystemDefault() }
     val formatter = LocalAppDateTimeFormatter.current
     LazyColumn(
-        modifier = modifier.fillMaxSize().statusBarsPadding(),
+        modifier = modifier.fillMaxSize(),
         contentPadding = contentPadding,
     ) {
         // A plain index loop instead of items(): stickyHeader is only available per item, and
@@ -168,7 +200,7 @@ private fun TimelineList(
 @Composable
 private fun TimelineLoading(contentPadding: PaddingValues, modifier: Modifier = Modifier) {
     Box(
-        modifier = modifier.fillMaxSize().statusBarsPadding().padding(contentPadding),
+        modifier = modifier.fillMaxSize().padding(contentPadding),
         contentAlignment = Alignment.Center,
     ) {
         LoadingIndicator()
@@ -187,7 +219,7 @@ private fun TimelineEmpty(
         illustration = { EmojiBadge(emoji = "📔", size = 72.dp) },
         actionLabel = stringResource(Res.string.timeline_empty_action),
         onActionClick = onNewEntryClick,
-        modifier = modifier.fillMaxSize().statusBarsPadding().padding(contentPadding),
+        modifier = modifier.fillMaxSize().padding(contentPadding),
     )
 }
 
@@ -203,7 +235,7 @@ private fun TimelineLoadError(
         illustration = { EmojiBadge(emoji = "😕", size = 72.dp) },
         actionLabel = stringResource(Res.string.action_retry),
         onActionClick = onRetry,
-        modifier = modifier.fillMaxSize().statusBarsPadding().padding(contentPadding),
+        modifier = modifier.fillMaxSize().padding(contentPadding),
     )
 }
 
@@ -221,6 +253,7 @@ private fun TimelineScreenPreview() {
                 onNewEntryClick = {},
                 onEntryClick = {},
                 onEmojiChange = { _, _ -> },
+                onSettingsClick = {},
             )
         }
     }
@@ -240,6 +273,7 @@ private fun TimelineScreenEmptyPreview() {
                 onNewEntryClick = {},
                 onEntryClick = {},
                 onEmojiChange = { _, _ -> },
+                onSettingsClick = {},
             )
         }
     }

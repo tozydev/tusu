@@ -38,6 +38,7 @@ class AndroidImageCompressor : ImageCompressor {
         source: Path,
         destination: Path,
         maxLongEdgePx: Int,
+        jpegQuality: Int,
     ): Outcome<ImageSize, MediaError> {
         require(maxLongEdgePx > 0) { "maxLongEdgePx must be positive, was $maxLongEdgePx" }
         val input = File(source.toString())
@@ -47,7 +48,7 @@ class AndroidImageCompressor : ImageCompressor {
         val temp = File(output.path + TEMP_SUFFIX)
         return withContext(Dispatchers.IO) {
             try {
-                encode(input, temp, output, maxLongEdgePx)
+                encode(input, temp, output, maxLongEdgePx, jpegQuality)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: OutOfMemoryError) {
@@ -67,6 +68,7 @@ class AndroidImageCompressor : ImageCompressor {
         temp: File,
         output: File,
         maxLongEdgePx: Int,
+        jpegQuality: Int,
     ): Outcome<ImageSize, MediaError> = outcome {
         if (!input.canRead()) raise(MediaError.FileUnreadable)
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -110,7 +112,7 @@ class AndroidImageCompressor : ImageCompressor {
         val opaque = if (result.hasAlpha()) result.flattenedOnWhite() else result
         try {
             FileOutputStream(temp).use { stream ->
-                if (!opaque.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, stream)) {
+                if (!opaque.compress(Bitmap.CompressFormat.JPEG, jpegQuality, stream)) {
                     raise(MediaError.ProcessingFailed)
                 }
             }

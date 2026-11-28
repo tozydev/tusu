@@ -4,7 +4,8 @@ package vn.id.tozydev.tusu.ui.format
  * Localized words and patterns used by [AppDateTimeFormatter].
  *
  * Patterns may contain `{weekday}`, `{day}`, `{month}` (number), `{monthShort}`, `{monthName}`,
- * `{year}` and `{time}`. [weekdays] starts on Monday.
+ * `{year}`, `{time}`, and `{numDate}` / `{numDateYear}`, the numeric date in the order the user
+ * chose. [weekdays] starts on Monday.
  */
 data class DateTimeNames(
     val weekdays: List<String>,
@@ -12,6 +13,8 @@ data class DateTimeNames(
     val monthsFull: List<String>,
     val today: String,
     val yesterday: String,
+    val amMarker: String = "AM",
+    val pmMarker: String = "PM",
     val dayHeaderPattern: String,
     val dayHeaderWithYearPattern: String,
     val monthTitlePattern: String,

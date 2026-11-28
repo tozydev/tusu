@@ -6,7 +6,8 @@ import vn.id.tozydev.tusu.domain.error.MediaError
 import vn.id.tozydev.tusu.domain.error.Outcome
 
 interface AudioRecorder {
-    suspend fun start(destination: Path): Outcome<Unit, MediaError>
+    /** Records AAC at [bitRate] bits per second into [destination]. */
+    suspend fun start(destination: Path, bitRate: Int = 64_000): Outcome<Unit, MediaError>
 
     suspend fun stop(): Outcome<AudioRecording, MediaError>
 

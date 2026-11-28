@@ -19,6 +19,7 @@ internal class ScriptedImageCompressor(
         source: Path,
         destination: Path,
         maxLongEdgePx: Int,
+        jpegQuality: Int,
     ): Outcome<ImageSize, MediaError> {
         calls += source
         gate?.await()

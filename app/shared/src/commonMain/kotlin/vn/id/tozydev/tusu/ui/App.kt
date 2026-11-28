@@ -28,7 +28,7 @@ fun App(appGraph: AppGraph, modifier: Modifier = Modifier) {
     val settings by appGraph.settingsRepository.settings.collectAsStateWithLifecycle(AppSettings())
     CompositionLocalProvider(LocalMetroViewModelFactory provides appGraph.metroViewModelFactory) {
         ProvideAppLanguage(settings.language) {
-            ProvideAppDateTimeFormatter {
+            ProvideAppDateTimeFormatter(settings.timeFormat, settings.dateFormat) {
                 AppTheme(
                     themeMode = settings.themeMode,
                     seedColor = settings.seedColor?.let(::Color),

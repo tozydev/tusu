@@ -22,6 +22,7 @@ import vn.id.tozydev.tusu.domain.model.MediaStatus
 import vn.id.tozydev.tusu.domain.model.MediaType
 import vn.id.tozydev.tusu.platform.RecordingMediaJobQueue
 import vn.id.tozydev.tusu.platform.ScriptedImageCompressor
+import vn.id.tozydev.tusu.ui.feature.composer.FakeSettingsRepository
 
 private suspend fun mediaOf(db: TusuDatabase, id: Uuid): Media =
     db.mediaDao().getById(id).shouldNotBeNull().toDomain()
@@ -63,6 +64,7 @@ class MediaJobRunnerTest :
                             compressor,
                             FakeMediaFileStore(),
                             TestClock(instantAt(9)),
+                            FakeSettingsRepository(),
                         )
 
                     runner.compress(id) shouldBe Outcome.Success(Unit)
@@ -97,6 +99,7 @@ class MediaJobRunnerTest :
                             ScriptedImageCompressor(),
                             files,
                             TestClock(instantAt(9)),
+                            FakeSettingsRepository(),
                         )
 
                     runner.compress(id) shouldBe Outcome.Success(Unit)
@@ -123,7 +126,14 @@ class MediaJobRunnerTest :
                     val files = FakeMediaFileStore()
                     val compressor =
                         ScriptedImageCompressor(Outcome.Failure(MediaError.ProcessingFailed))
-                    val runner = MediaJobRunner(db, compressor, files, TestClock(instantAt(9)))
+                    val runner =
+                        MediaJobRunner(
+                            db,
+                            compressor,
+                            files,
+                            TestClock(instantAt(9)),
+                            FakeSettingsRepository(),
+                        )
 
                     runner.compress(id) shouldBe Outcome.Failure(MediaError.ProcessingFailed)
 
@@ -143,6 +153,7 @@ class MediaJobRunnerTest :
                             compressor,
                             FakeMediaFileStore(),
                             TestClock(instantAt(9)),
+                            FakeSettingsRepository(),
                         )
 
                     runner.compress(id) shouldBe Outcome.Failure(MediaError.ProcessingFailed)
@@ -164,6 +175,7 @@ class MediaJobRunnerTest :
                             compressor,
                             FakeMediaFileStore(),
                             TestClock(instantAt(9)),
+                            FakeSettingsRepository(),
                         )
 
                     runner.compress(id) shouldBe Outcome.Success(Unit)
@@ -183,6 +195,7 @@ class MediaJobRunnerTest :
                             compressor,
                             FakeMediaFileStore(),
                             TestClock(instantAt(9)),
+                            FakeSettingsRepository(),
                         )
 
                     runner.compress(id) shouldBe Outcome.Success(Unit)
@@ -202,6 +215,7 @@ class MediaJobRunnerTest :
                             compressor,
                             FakeMediaFileStore(),
                             TestClock(instantAt(9)),
+                            FakeSettingsRepository(),
                         )
 
                     runner.compress(id) shouldBe Outcome.Success(Unit)
@@ -221,6 +235,7 @@ class MediaJobRunnerTest :
                             compressor,
                             FakeMediaFileStore(),
                             TestClock(instantAt(9)),
+                            FakeSettingsRepository(),
                         )
 
                     runner.compress(Uuid.random()) shouldBe Outcome.Failure(MediaError.NotFound)
@@ -244,6 +259,7 @@ class MediaJobRunnerTest :
                             ScriptedImageCompressor(),
                             FakeMediaFileStore(),
                             TestClock(instantAt(9)),
+                            FakeSettingsRepository(),
                         )
                     val queue = RecordingMediaJobQueue()
 

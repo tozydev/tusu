@@ -5,7 +5,10 @@ data class AppSettings(
     /** ARGB seed of the colour scheme; null follows the system wallpaper where supported. */
     val seedColor: Int? = null,
     val language: AppLanguage = AppLanguage.SYSTEM,
+    val timeFormat: TimeFormat = TimeFormat.H24,
+    val dateFormat: DateFormat = DateFormat.DAY_MONTH_YEAR,
     val locationMode: LocationMode = LocationMode.ALWAYS,
+    val mediaQuality: MediaQuality = MediaQuality.BALANCED,
     /** Keep the uncompressed file next to the compressed one. */
     val keepOriginalMedia: Boolean = false,
     val isAppLockEnabled: Boolean = false,

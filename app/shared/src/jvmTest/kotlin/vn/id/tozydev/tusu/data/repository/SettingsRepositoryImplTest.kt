@@ -28,8 +28,11 @@ import vn.id.tozydev.tusu.domain.error.Outcome
 import vn.id.tozydev.tusu.domain.error.SettingsError
 import vn.id.tozydev.tusu.domain.model.AppLanguage
 import vn.id.tozydev.tusu.domain.model.AppSettings
+import vn.id.tozydev.tusu.domain.model.DateFormat
 import vn.id.tozydev.tusu.domain.model.LocationMode
+import vn.id.tozydev.tusu.domain.model.MediaQuality
 import vn.id.tozydev.tusu.domain.model.ThemeMode
+import vn.id.tozydev.tusu.domain.model.TimeFormat
 
 class SettingsRepositoryImplTest :
     FunSpec(
@@ -62,7 +65,10 @@ class SettingsRepositoryImplTest :
                     AppSettings(
                         themeMode = ThemeMode.DARK,
                         seedColor = 0xFF112233.toInt(),
+                        timeFormat = TimeFormat.H12,
+                        dateFormat = DateFormat.YEAR_MONTH_DAY,
                         locationMode = LocationMode.OFF,
+                        mediaQuality = MediaQuality.COMPACT,
                         keepOriginalMedia = true,
                         isAppLockEnabled = true,
                         isReminderEnabled = true,

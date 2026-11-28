@@ -3,10 +3,12 @@ package vn.id.tozydev.tusu.ui.navigation
 import androidx.navigation3.runtime.NavKey
 import kotlin.uuid.Uuid
 import kotlinx.datetime.LocalDate
+import vn.id.tozydev.tusu.ui.feature.settings.SettingsPage
 
-// The back stack is [Timeline, <other tab>?, EntryDetail?, Composer? | Viewer?]: Timeline is always
-// the root so that back from any tab lands there, and the other tabs replace each other instead of
-// piling up. The entry detail sits on a tab, and the composer or the viewer sits on the detail.
+// The back stack is [Timeline, <other tab>?, EntryDetail?, Composer? | Viewer?], or
+// [Timeline, <other tab>?, Settings, SettingsPage? | Labels?]: Timeline is always the root so that
+// back from any tab lands there, and the other tabs replace each other instead of piling up. The
+// entry detail sits on a tab, and the composer or the viewer sits on the detail.
 
 val List<NavKey>.currentRoute: AppRoute?
     get() = lastOrNull() as? AppRoute
@@ -49,10 +51,24 @@ fun MutableList<NavKey>.openViewer(entryId: Uuid, startIndex: Int = 0): Boolean 
     return true
 }
 
-/** Opens the label screen over the composer or a tab; returns false from any other route. */
+/** Opens the label screen over the settings list; returns false from any other route. */
 fun MutableList<NavKey>.openLabels(): Boolean {
-    if (currentRoute !is AppRoute.Composer && currentTab == null) return false
+    if (currentRoute != AppRoute.Settings) return false
     add(AppRoute.Labels)
+    return true
+}
+
+/** Opens the settings list over a tab; returns false from any other route. */
+fun MutableList<NavKey>.openSettings(): Boolean {
+    if (currentTab == null) return false
+    add(AppRoute.Settings)
+    return true
+}
+
+/** Opens one settings page over the settings list; returns false from any other route. */
+fun MutableList<NavKey>.openSettingsPage(page: SettingsPage): Boolean {
+    if (currentRoute != AppRoute.Settings) return false
+    add(AppRoute.SettingsPage(page))
     return true
 }
 

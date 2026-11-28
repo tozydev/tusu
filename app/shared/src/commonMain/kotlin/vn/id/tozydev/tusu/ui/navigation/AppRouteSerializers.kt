@@ -17,6 +17,8 @@ val AppRouteSavedStateConfiguration = SavedStateConfiguration {
             subclass(AppRoute.EntryDetail::class)
             subclass(AppRoute.Viewer::class)
             subclass(AppRoute.Labels::class)
+            subclass(AppRoute.Settings::class)
+            subclass(AppRoute.SettingsPage::class)
         }
     }
 }

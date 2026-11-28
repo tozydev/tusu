@@ -45,7 +45,6 @@ private val logger = KotlinLogging.logger {}
 
 private val LEVEL_INTERVAL = 100.milliseconds
 private const val SAMPLE_RATE = 44_100
-private const val BIT_RATE = 64_000
 
 /** Records mono AAC in an MPEG-4 container (`.m4a`) with [MediaRecorder]. */
 @SingleIn(AppScope::class)
@@ -63,7 +62,7 @@ class AndroidAudioRecorder(private val context: Context, private val appScope: C
         )
     override val amplitudes: Flow<Float> = levels.asSharedFlow()
 
-    override suspend fun start(destination: Path): Outcome<Unit, MediaError> =
+    override suspend fun start(destination: Path, bitRate: Int): Outcome<Unit, MediaError> =
         lock.withLock {
             check(session == null) { "A recording is already running" }
             if (!hasPermission()) {
@@ -72,7 +71,7 @@ class AndroidAudioRecorder(private val context: Context, private val appScope: C
                 )
             }
             val file = File(destination.toString())
-            when (val opened = withContext(Dispatchers.IO) { open(file) }) {
+            when (val opened = withContext(Dispatchers.IO) { open(file, bitRate) }) {
                 is Outcome.Success -> {
                     val started = opened.value
                     started.poller = appScope.launch(Dispatchers.Default) { poll(started) }
@@ -128,7 +127,7 @@ class AndroidAudioRecorder(private val context: Context, private val appScope: C
         ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
             PackageManager.PERMISSION_GRANTED
 
-    private fun open(file: File): Outcome<Session, MediaError> {
+    private fun open(file: File, bitRate: Int): Outcome<Session, MediaError> {
         val recorder = newRecorder()
         return try {
             file.parentFile?.mkdirs()
@@ -137,7 +136,7 @@ class AndroidAudioRecorder(private val context: Context, private val appScope: C
             recorder.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
             recorder.setAudioChannels(1)
             recorder.setAudioSamplingRate(SAMPLE_RATE)
-            recorder.setAudioEncodingBitRate(BIT_RATE)
+            recorder.setAudioEncodingBitRate(bitRate)
             recorder.setOutputFile(file.absolutePath)
             recorder.prepare()
             recorder.start()

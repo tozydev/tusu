@@ -4,6 +4,7 @@ import androidx.navigation3.runtime.NavKey
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import kotlin.uuid.Uuid
+import vn.id.tozydev.tusu.ui.feature.settings.SettingsPage
 
 private fun stackOf(vararg routes: AppRoute): MutableList<NavKey> = routes.toMutableList()
 
@@ -222,15 +223,44 @@ class BackStackNavigationTest :
                 stackOf(AppRoute.Timeline, AppRoute.Viewer(id)).showsNavigationBar shouldBe false
             }
 
-            test("the label screen opens over the composer, once, and back returns to it") {
-                val stack = stackOf(AppRoute.Timeline, AppRoute.Composer())
+            test("settings open over a tab, once, and hide the navigation bar") {
+                val stack = stackOf(AppRoute.Timeline, AppRoute.Calendar)
 
+                stack.openSettings() shouldBe true
+                stack.openSettings() shouldBe false
+
+                stack shouldBe listOf(AppRoute.Timeline, AppRoute.Calendar, AppRoute.Settings)
+                stack.showsNavigationBar shouldBe false
+            }
+
+            test("settings are refused over the composer") {
+                stackOf(AppRoute.Timeline, AppRoute.Composer()).openSettings() shouldBe false
+            }
+
+            test("a settings page opens over the settings list and back returns to it") {
+                val stack = stackOf(AppRoute.Timeline, AppRoute.Settings)
+
+                stack.openSettingsPage(SettingsPage.APPEARANCE) shouldBe true
+                stack.openSettingsPage(SettingsPage.MEDIA) shouldBe false
+
+                stack shouldBe
+                    listOf(
+                        AppRoute.Timeline,
+                        AppRoute.Settings,
+                        AppRoute.SettingsPage(SettingsPage.APPEARANCE),
+                    )
+                stack.navigateBack()
+                stack shouldBe listOf(AppRoute.Timeline, AppRoute.Settings)
+            }
+
+            test("the label screen opens from settings only") {
+                stackOf(AppRoute.Timeline, AppRoute.Composer()).openLabels() shouldBe false
+                stackOf(AppRoute.Timeline).openLabels() shouldBe false
+
+                val stack = stackOf(AppRoute.Timeline, AppRoute.Settings)
                 stack.openLabels() shouldBe true
                 stack.openLabels() shouldBe false
-
-                stack shouldBe listOf(AppRoute.Timeline, AppRoute.Composer(), AppRoute.Labels)
-                stack.navigateBack()
-                stack shouldBe listOf(AppRoute.Timeline, AppRoute.Composer())
+                stack shouldBe listOf(AppRoute.Timeline, AppRoute.Settings, AppRoute.Labels)
             }
         },
     )

@@ -9,6 +9,8 @@ import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
+import vn.id.tozydev.tusu.domain.model.DateFormat
+import vn.id.tozydev.tusu.domain.model.TimeFormat
 
 private val vietnamese =
     DateTimeNames(
@@ -18,10 +20,12 @@ private val vietnamese =
         monthsFull = (1..12).map { "Tháng $it" },
         today = "Hôm nay",
         yesterday = "Hôm qua",
-        dayHeaderPattern = "{weekday}, {day}/{month}",
-        dayHeaderWithYearPattern = "{weekday}, {day}/{month}/{year}",
+        amMarker = "SA",
+        pmMarker = "CH",
+        dayHeaderPattern = "{weekday}, {numDate}",
+        dayHeaderWithYearPattern = "{weekday}, {numDateYear}",
         monthTitlePattern = "Tháng {month}, {year}",
-        fullDateTimePattern = "{weekday}, {day}/{month}/{year} · {time}",
+        fullDateTimePattern = "{weekday}, {numDateYear} · {time}",
     )
 
 private val english =
@@ -164,6 +168,44 @@ class AppDateTimeFormatterTest :
                 en.duration(1.hours) shouldBe "1:00:00"
                 en.duration(1.hours + 2.minutes + 14.seconds) shouldBe "1:02:14"
                 en.duration(12.hours + 5.seconds) shouldBe "12:00:05"
+            }
+
+            test("12 hour time has no leading zero and a marker") {
+                val vi12 = AppDateTimeFormatter(vietnamese, timeFormat = TimeFormat.H12)
+                val en12 = AppDateTimeFormatter(english, timeFormat = TimeFormat.H12)
+                context(zone) {
+                    vi12.time(Instant.parse("2026-11-11T10:40:00Z")) shouldBe "5:40 CH"
+                    en12.time(Instant.parse("2026-11-11T10:40:00Z")) shouldBe "5:40 PM"
+                    // Midnight and noon are 12, not 0.
+                    en12.time(Instant.parse("2026-11-10T17:05:00Z")) shouldBe "12:05 AM"
+                    en12.time(Instant.parse("2026-11-11T05:00:00Z")) shouldBe "12:00 PM"
+                }
+            }
+
+            test("numeric dates follow the chosen order") {
+                val date = LocalDate(2026, 3, 7)
+                vi.numericDate(date) shouldBe "7/3/2026"
+                AppDateTimeFormatter(vietnamese, dateFormat = DateFormat.MONTH_DAY_YEAR)
+                    .numericDate(date) shouldBe "3/7/2026"
+                AppDateTimeFormatter(vietnamese, dateFormat = DateFormat.YEAR_MONTH_DAY)
+                    .numericDate(date) shouldBe "2026-03-07"
+            }
+
+            test("short dates drop the year and keep the order") {
+                val date = LocalDate(2026, 3, 7)
+                vi.shortDate(date) shouldBe "7/3"
+                AppDateTimeFormatter(vietnamese, dateFormat = DateFormat.MONTH_DAY_YEAR)
+                    .shortDate(date) shouldBe "3/7"
+                AppDateTimeFormatter(vietnamese, dateFormat = DateFormat.YEAR_MONTH_DAY)
+                    .shortDate(date) shouldBe "03-07"
+            }
+
+            test("day header uses the chosen date order") {
+                val mdy = AppDateTimeFormatter(vietnamese, dateFormat = DateFormat.MONTH_DAY_YEAR)
+                context(clock, zone) {
+                    mdy.dayHeader(LocalDate(2026, 11, 11)) shouldBe "Thứ Tư, 11/11"
+                    mdy.dayHeader(LocalDate(2025, 12, 31)) shouldBe "Thứ Tư, 12/31/2025"
+                }
             }
 
             test("duration drops fractions and clamps negatives") {

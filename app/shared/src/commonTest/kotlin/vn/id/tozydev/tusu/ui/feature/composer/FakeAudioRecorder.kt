@@ -24,7 +24,7 @@ class FakeAudioRecorder : AudioRecorder {
     val levels = MutableSharedFlow<Float>(extraBufferCapacity = 16)
     override val amplitudes: Flow<Float> = levels
 
-    override suspend fun start(destination: Path): Outcome<Unit, MediaError> {
+    override suspend fun start(destination: Path, bitRate: Int): Outcome<Unit, MediaError> {
         destinations += destination
         isRecording = startResult is Outcome.Success
         return startResult

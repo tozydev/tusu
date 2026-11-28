@@ -521,7 +521,9 @@ class ComposerViewModel(
                 abandon(active)
                 return@trackMediaWork
             }
-            when (val started = audioRecorder.start(mediaFiles.resolve(active.relativePath))) {
+            val bitRate = settingsRepository.settings.first().mediaQuality.audioBitRate
+            val destination = mediaFiles.resolve(active.relativePath)
+            when (val started = audioRecorder.start(destination, bitRate)) {
                 is Outcome.Success -> active.started = true
                 is Outcome.Failure -> {
                     appMessages.post(UiMessage(started.error.toUiText()))

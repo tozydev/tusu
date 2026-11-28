@@ -5,6 +5,7 @@ import dev.zacsweers.metro.Inject
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlin.time.Clock
 import kotlin.uuid.Uuid
+import kotlinx.coroutines.flow.first
 import vn.id.tozydev.tusu.data.db.TusuDatabase
 import vn.id.tozydev.tusu.data.db.media.MediaDao
 import vn.id.tozydev.tusu.data.db.media.MediaEntity
@@ -18,6 +19,7 @@ import vn.id.tozydev.tusu.domain.error.raise
 import vn.id.tozydev.tusu.domain.model.MediaStatus
 import vn.id.tozydev.tusu.domain.model.MediaType
 import vn.id.tozydev.tusu.domain.repository.MediaFileStore
+import vn.id.tozydev.tusu.domain.repository.SettingsRepository
 import vn.id.tozydev.tusu.platform.ImageCompressor
 import vn.id.tozydev.tusu.platform.MediaJobQueue
 
@@ -35,6 +37,7 @@ class MediaJobRunner(
     private val compressor: ImageCompressor,
     private val files: MediaFileStore,
     private val clock: Clock,
+    private val settings: SettingsRepository,
 ) {
     private val dao: MediaDao
         get() = database.mediaDao()
@@ -72,8 +75,14 @@ class MediaJobRunner(
         // .png or .heic name would lie about the bytes. The original stays until the row points
         // at the result, so a failure or a killed job can start again from it.
         val compressedPath = files.newRelativePath(id, COMPRESSED_EXTENSION)
+        val quality = settings.settings.first().mediaQuality
         val result =
-            compressor.compress(files.resolve(live.localPath), files.resolve(compressedPath))
+            compressor.compress(
+                source = files.resolve(live.localPath),
+                destination = files.resolve(compressedPath),
+                maxLongEdgePx = quality.photoLongEdgePx,
+                jpegQuality = quality.photoJpegQuality,
+            )
         when (result) {
             is Outcome.Success -> {
                 storage {

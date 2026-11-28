@@ -25,6 +25,7 @@ import vn.id.tozydev.tusu.domain.error.MediaError
 import vn.id.tozydev.tusu.domain.error.Outcome
 import vn.id.tozydev.tusu.domain.model.MediaStatus
 import vn.id.tozydev.tusu.domain.model.MediaType
+import vn.id.tozydev.tusu.ui.feature.composer.FakeSettingsRepository
 
 private suspend fun seedProcessingPhoto(db: TusuDatabase): Uuid {
     val entryId = Uuid.random()
@@ -64,6 +65,7 @@ class CoroutineMediaJobQueueTest :
                             ScriptedImageCompressor(),
                             FakeMediaFileStore(),
                             TestClock(instantAt(9)),
+                            FakeSettingsRepository(),
                         )
                     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
                     try {
@@ -88,6 +90,7 @@ class CoroutineMediaJobQueueTest :
                             compressor,
                             FakeMediaFileStore(),
                             TestClock(instantAt(9)),
+                            FakeSettingsRepository(),
                         )
                     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
                     try {
@@ -122,6 +125,7 @@ class CoroutineMediaJobQueueTest :
                             compressor,
                             FakeMediaFileStore(),
                             TestClock(instantAt(9)),
+                            FakeSettingsRepository(),
                         )
                     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
                     try {

@@ -21,6 +21,8 @@ import vn.id.tozydev.tusu.ui.feature.composer.ComposerRoute
 import vn.id.tozydev.tusu.ui.feature.entry.EntryDetailRoute
 import vn.id.tozydev.tusu.ui.feature.labels.LabelsRoute
 import vn.id.tozydev.tusu.ui.feature.media.MediaRoute
+import vn.id.tozydev.tusu.ui.feature.settings.SettingsPageRoute
+import vn.id.tozydev.tusu.ui.feature.settings.SettingsRoute
 import vn.id.tozydev.tusu.ui.feature.timeline.TimelineRoute
 import vn.id.tozydev.tusu.ui.feature.viewer.ViewerRoute
 
@@ -59,7 +61,18 @@ private fun AppNavDisplay(
                         contentPadding,
                         onNewEntryClick = { backStack.openComposer() },
                         onEntryClick = { backStack.openEntry(it) },
+                        onSettingsClick = { backStack.openSettings() },
                     )
+                }
+                entry<AppRoute.Settings> {
+                    SettingsRoute(
+                        onBack = { backStack.navigateBack() },
+                        onOpenPage = { backStack.openSettingsPage(it) },
+                        onOpenLabels = { backStack.openLabels() },
+                    )
+                }
+                entry<AppRoute.SettingsPage> { route ->
+                    SettingsPageRoute(page = route.page, onBack = { backStack.navigateBack() })
                 }
                 entry<AppRoute.Calendar> {
                     CalendarRoute(
@@ -74,7 +87,6 @@ private fun AppNavDisplay(
                     ComposerRoute(
                         entryId = route.entryId,
                         date = route.date,
-                        onManageLabels = { backStack.openLabels() },
                         onClose = { backStack.navigateBack() },
                     )
                 }

@@ -13,7 +13,7 @@ import vn.id.tozydev.tusu.domain.error.Outcome
 @ContributesBinding(AppScope::class)
 @Inject
 class NoOpAudioRecorder : AudioRecorder {
-    override suspend fun start(destination: Path): Outcome<Unit, MediaError> =
+    override suspend fun start(destination: Path, bitRate: Int): Outcome<Unit, MediaError> =
         Outcome.Failure(MediaError.RecordingFailed)
 
     override suspend fun stop(): Outcome<AudioRecording, MediaError> =

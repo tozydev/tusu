@@ -32,7 +32,10 @@ private val logger = KotlinLogging.logger {}
 private val THEME_MODE = stringPreferencesKey("theme_mode")
 private val SEED_COLOR = intPreferencesKey("seed_color")
 private val LANGUAGE = stringPreferencesKey("language")
+private val TIME_FORMAT = stringPreferencesKey("time_format")
+private val DATE_FORMAT = stringPreferencesKey("date_format")
 private val LOCATION_MODE = stringPreferencesKey("location_mode")
+private val MEDIA_QUALITY = stringPreferencesKey("media_quality")
 private val KEEP_ORIGINAL_MEDIA = booleanPreferencesKey("keep_original_media")
 private val APP_LOCK_ENABLED = booleanPreferencesKey("app_lock_enabled")
 private val REMINDER_ENABLED = booleanPreferencesKey("reminder_enabled")
@@ -85,7 +88,10 @@ private fun Preferences.toAppSettings(): AppSettings {
         themeMode = enumOrDefault(this[THEME_MODE], defaults.themeMode),
         seedColor = this[SEED_COLOR],
         language = enumOrDefault(this[LANGUAGE], defaults.language),
+        timeFormat = enumOrDefault(this[TIME_FORMAT], defaults.timeFormat),
+        dateFormat = enumOrDefault(this[DATE_FORMAT], defaults.dateFormat),
         locationMode = enumOrDefault(this[LOCATION_MODE], defaults.locationMode),
+        mediaQuality = enumOrDefault(this[MEDIA_QUALITY], defaults.mediaQuality),
         keepOriginalMedia = this[KEEP_ORIGINAL_MEDIA] ?: defaults.keepOriginalMedia,
         isAppLockEnabled = this[APP_LOCK_ENABLED] ?: defaults.isAppLockEnabled,
         isReminderEnabled = this[REMINDER_ENABLED] ?: defaults.isReminderEnabled,
@@ -104,7 +110,10 @@ private fun MutablePreferences.writeAppSettings(settings: AppSettings) {
     this[THEME_MODE] = settings.themeMode.name
     writeNullable(SEED_COLOR, settings.seedColor)
     this[LANGUAGE] = settings.language.name
+    this[TIME_FORMAT] = settings.timeFormat.name
+    this[DATE_FORMAT] = settings.dateFormat.name
     this[LOCATION_MODE] = settings.locationMode.name
+    this[MEDIA_QUALITY] = settings.mediaQuality.name
     this[KEEP_ORIGINAL_MEDIA] = settings.keepOriginalMedia
     this[APP_LOCK_ENABLED] = settings.isAppLockEnabled
     this[REMINDER_ENABLED] = settings.isReminderEnabled

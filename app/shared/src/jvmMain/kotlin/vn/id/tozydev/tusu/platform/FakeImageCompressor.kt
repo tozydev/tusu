@@ -23,6 +23,7 @@ class FakeImageCompressor : ImageCompressor {
         source: Path,
         destination: Path,
         maxLongEdgePx: Int,
+        jpegQuality: Int,
     ): Outcome<ImageSize, MediaError> =
         withContext(Dispatchers.IO) {
             if (SystemFileSystem.metadataOrNull(source)?.isRegularFile != true) {

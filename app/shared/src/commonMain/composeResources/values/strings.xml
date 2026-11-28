@@ -49,6 +49,8 @@
     </string-array>
     <string name="date_today">Today</string>
     <string name="date_yesterday">Yesterday</string>
+    <string name="date_am">AM</string>
+    <string name="date_pm">PM</string>
     <!-- Placeholders: {weekday} {day} {month} {monthShort} {monthName} {year} {time} -->
     <string name="date_pattern_day_header">{weekday}, {monthShort} {day}</string>
     <string name="date_pattern_day_header_with_year">{weekday}, {monthShort} {day}, {year}</string>
@@ -226,4 +228,63 @@
     <string name="timeline_day_more_emojis">+%1$d</string>
     <string name="timeline_change_emoji">Change emoji</string>
     <string name="timeline_more_photos">+%1$d</string>
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_group_display">Display</string>
+    <string name="settings_group_writing">Writing</string>
+    <string name="settings_group_privacy_data">Privacy &amp; data</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_language_format">Language &amp; format</string>
+    <string name="settings_location">Location</string>
+    <string name="settings_labels">Labels</string>
+    <string name="settings_media">Media</string>
+    <string name="settings_data">Data</string>
+    <string name="settings_about">About</string>
+    <string name="settings_about_summary">Version, license, contact</string>
+    <string name="settings_theme_mode">Theme</string>
+    <string name="theme_mode_system">Follow system</string>
+    <string name="theme_mode_light">Light</string>
+    <string name="theme_mode_dark">Dark</string>
+    <string name="settings_accent">Accent colour</string>
+    <string name="accent_wallpaper">From wallpaper</string>
+    <string name="accent_custom">Custom colour</string>
+    <string name="accent_color_description">Colour %1$d</string>
+    <string name="settings_language">Language</string>
+    <string name="language_system">Device language</string>
+    <string name="language_vietnamese">Tiếng Việt</string>
+    <string name="language_english">English</string>
+    <string name="settings_time_format">Time format</string>
+    <string name="time_format_24">24-hour</string>
+    <string name="time_format_12">12-hour</string>
+    <string name="settings_date_format">Date format</string>
+    <string name="date_format_dmy">dd/mm/yyyy</string>
+    <string name="date_format_mdy">mm/dd/yyyy</string>
+    <string name="date_format_ymd">yyyy-mm-dd</string>
+    <string name="settings_location_mode">When writing a new entry</string>
+    <string name="location_mode_always">Always attach</string>
+    <string name="location_mode_always_description">The current location is attached automatically.</string>
+    <string name="location_mode_suggest">Suggest only</string>
+    <string name="location_mode_suggest_description">The current location is offered; tap it to attach.</string>
+    <string name="location_mode_off">Off</string>
+    <string name="location_mode_off_description">The location is never looked up.</string>
+    <string name="settings_media_quality">Compression</string>
+    <string name="settings_media_quality_note">Applies to photos and voice notes added from now on.</string>
+    <string name="media_quality_high">High quality</string>
+    <string name="media_quality_high_description">Photos up to 3072 px, voice at 128 kbps. Larger files.</string>
+    <string name="media_quality_balanced">Balanced</string>
+    <string name="media_quality_balanced_description">Photos up to 2048 px, voice at 64 kbps.</string>
+    <string name="media_quality_compact">Save space</string>
+    <string name="media_quality_compact_description">Photos up to 1440 px, voice at 32 kbps. Smallest files.</string>
+    <plurals name="settings_labels_summary">
+        <item quantity="one">%1$d label</item>
+        <item quantity="other">%1$d labels</item>
+    </plurals>
+    <string name="about_version">Version</string>
+    <string name="about_license">License</string>
+    <string name="about_license_value">Apache License 2.0</string>
+    <string name="about_source">Source code</string>
+    <string name="about_contact">Contact</string>
+    <string name="about_contact_value">Report a problem or share an idea on GitHub</string>
+    <string name="about_tagline">A quiet place to keep your moments.</string>
+    <string name="action_search">Search</string>
 </resources>
