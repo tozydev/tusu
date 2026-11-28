@@ -30,6 +30,9 @@ sealed interface AppRoute : NavKey {
     /** The main settings list. */
     @Serializable data object Settings : AppRoute
 
+    /** Full-text search with filters, opened from the timeline. */
+    @Serializable data object Search : AppRoute
+
     /** Trashed entries, opened from Settings → Data. */
     @Serializable data object Trash : AppRoute
 

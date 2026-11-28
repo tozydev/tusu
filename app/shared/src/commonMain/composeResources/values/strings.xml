@@ -317,4 +317,21 @@
     <string name="trash_deleted">Entry deleted for good</string>
     <string name="trash_emptied">Trash emptied</string>
     <string name="trash_no_text">No text</string>
+    <!-- Search -->
+    <string name="search_hint">Search your journal</string>
+    <string name="search_clear_query">Clear the search text</string>
+    <string name="search_row_media">Media</string>
+    <string name="search_row_emoji">Emoji</string>
+    <string name="search_kind_photo">Photos</string>
+    <string name="search_kind_voice">Voice</string>
+    <string name="search_kind_place">Has location</string>
+    <string name="search_idle_hint">Type a few words, or pick media, labels or emoji above. Picks in several rows must all match. Words are looked up in the text, place names and labels.</string>
+    <string name="search_results">Results</string>
+    <string name="search_clear_filters">Clear filters</string>
+    <string name="search_empty_title">No entry matches</string>
+    <string name="search_empty_description">Try fewer filters or other words.</string>
+    <string name="search_filter_description">Filter %1$s: %2$s</string>
+    <string name="search_meta_photo">photo</string>
+    <string name="search_meta_voice">voice</string>
+    <string name="search_load_error">Could not search. Try again.</string>
 </resources>

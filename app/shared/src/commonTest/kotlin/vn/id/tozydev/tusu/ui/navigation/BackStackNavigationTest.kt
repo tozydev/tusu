@@ -253,6 +253,20 @@ class BackStackNavigationTest :
                 stack shouldBe listOf(AppRoute.Timeline, AppRoute.Settings)
             }
 
+            test("search opens over a tab and an entry opens over search") {
+                val stack = stackOf(AppRoute.Timeline)
+                val id = Uuid.random()
+
+                stack.openSearch() shouldBe true
+                stack.openSearch() shouldBe false
+                stack.showsNavigationBar shouldBe false
+                stack.openEntry(id) shouldBe true
+
+                stack shouldBe listOf(AppRoute.Timeline, AppRoute.Search, AppRoute.EntryDetail(id))
+                stack.navigateBack()
+                stack.last() shouldBe AppRoute.Search
+            }
+
             test("the trash opens from the data page only") {
                 stackOf(AppRoute.Timeline, AppRoute.Settings).openTrash() shouldBe false
 

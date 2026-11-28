@@ -315,4 +315,21 @@
     <string name="trash_deleted">Đã xoá vĩnh viễn</string>
     <string name="trash_emptied">Đã dọn sạch thùng rác</string>
     <string name="trash_no_text">Không có chữ</string>
+    <!-- Search -->
+    <string name="search_hint">Tìm trong nhật ký</string>
+    <string name="search_clear_query">Xoá chữ tìm</string>
+    <string name="search_row_media">Media</string>
+    <string name="search_row_emoji">Emoji</string>
+    <string name="search_kind_photo">Ảnh</string>
+    <string name="search_kind_voice">Voice</string>
+    <string name="search_kind_place">Có vị trí</string>
+    <string name="search_idle_hint">Gõ vài chữ, hoặc chọn media, nhãn, emoji ở trên để lọc. Chọn ở nhiều hàng thì entry phải khớp tất cả. Kết quả tìm trong chữ, tên địa điểm và nhãn.</string>
+    <string name="search_results">Kết quả</string>
+    <string name="search_clear_filters">Xoá bộ lọc</string>
+    <string name="search_empty_title">Không có entry nào khớp</string>
+    <string name="search_empty_description">Thử bỏ bớt bộ lọc hoặc đổi từ khoá.</string>
+    <string name="search_filter_description">Lọc %1$s: %2$s</string>
+    <string name="search_meta_photo">ảnh</string>
+    <string name="search_meta_voice">voice</string>
+    <string name="search_load_error">Không tìm được. Thử lại nhé.</string>
 </resources>

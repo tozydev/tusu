@@ -5,10 +5,11 @@ import kotlin.uuid.Uuid
 import kotlinx.datetime.LocalDate
 import vn.id.tozydev.tusu.ui.feature.settings.SettingsPage
 
-// The back stack is [Timeline, <other tab>?, EntryDetail?, Composer? | Viewer?], or
+// The back stack is [Timeline, <other tab>?, Search?, EntryDetail?, Composer? | Viewer?], or
 // [Timeline, <other tab>?, Settings, SettingsPage? | Labels?, Trash?]: Timeline is always the root
 // so that back from any tab lands there, and the other tabs replace each other instead of piling
-// up. The entry detail sits on a tab, and the composer or the viewer sits on the detail.
+// up. The entry detail sits on a tab or on search, and the composer or the viewer sits on the
+// detail.
 
 val List<NavKey>.currentRoute: AppRoute?
     get() = lastOrNull() as? AppRoute
@@ -32,8 +33,15 @@ fun MutableList<NavKey>.selectTab(tab: AppRoute.TopLevel): Boolean {
 
 /** Opens the entry detail over the current tab; returns false when a tab is not on top. */
 fun MutableList<NavKey>.openEntry(entryId: Uuid): Boolean {
-    if (currentTab == null) return false
+    if (currentTab == null && currentRoute != AppRoute.Search) return false
     add(AppRoute.EntryDetail(entryId))
+    return true
+}
+
+/** Opens search over a tab; returns false from any other route. */
+fun MutableList<NavKey>.openSearch(): Boolean {
+    if (currentTab == null) return false
+    add(AppRoute.Search)
     return true
 }
 

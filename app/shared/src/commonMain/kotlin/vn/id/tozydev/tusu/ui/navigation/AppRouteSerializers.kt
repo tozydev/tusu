@@ -20,6 +20,7 @@ val AppRouteSavedStateConfiguration = SavedStateConfiguration {
             subclass(AppRoute.Settings::class)
             subclass(AppRoute.SettingsPage::class)
             subclass(AppRoute.Trash::class)
+            subclass(AppRoute.Search::class)
         }
     }
 }

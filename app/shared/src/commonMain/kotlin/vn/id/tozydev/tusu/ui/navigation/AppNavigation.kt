@@ -21,6 +21,7 @@ import vn.id.tozydev.tusu.ui.feature.composer.ComposerRoute
 import vn.id.tozydev.tusu.ui.feature.entry.EntryDetailRoute
 import vn.id.tozydev.tusu.ui.feature.labels.LabelsRoute
 import vn.id.tozydev.tusu.ui.feature.media.MediaRoute
+import vn.id.tozydev.tusu.ui.feature.search.SearchRoute
 import vn.id.tozydev.tusu.ui.feature.settings.SettingsPageRoute
 import vn.id.tozydev.tusu.ui.feature.settings.SettingsRoute
 import vn.id.tozydev.tusu.ui.feature.timeline.TimelineRoute
@@ -63,6 +64,13 @@ private fun AppNavDisplay(
                         onNewEntryClick = { backStack.openComposer() },
                         onEntryClick = { backStack.openEntry(it) },
                         onSettingsClick = { backStack.openSettings() },
+                        onSearchClick = { backStack.openSearch() },
+                    )
+                }
+                entry<AppRoute.Search> {
+                    SearchRoute(
+                        onBack = { backStack.navigateBack() },
+                        onEntryClick = { backStack.openEntry(it) },
                     )
                 }
                 entry<AppRoute.Settings> {

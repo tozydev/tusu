@@ -15,6 +15,7 @@ fun TimelineRoute(
     onNewEntryClick: () -> Unit,
     onEntryClick: (Uuid) -> Unit,
     onSettingsClick: () -> Unit,
+    onSearchClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val viewModel = metroViewModel<TimelineViewModel>()
@@ -27,6 +28,7 @@ fun TimelineRoute(
         onEntryClick = onEntryClick,
         onEmojiChange = viewModel::onEmojiChange,
         onSettingsClick = onSettingsClick,
+        onSearchClick = onSearchClick,
         modifier = modifier,
     )
 }
