@@ -10,6 +10,14 @@ import kotlinx.coroutines.flow.Flow
 abstract class LabelDao {
     @Upsert abstract suspend fun upsertGroup(group: LabelGroupEntity)
 
+    // Every row, trashed ones included, for the backup.
+    @Query("SELECT * FROM label_groups") abstract suspend fun getAllGroups(): List<LabelGroupEntity>
+
+    @Query("SELECT * FROM labels") abstract suspend fun getAllLabels(): List<LabelEntity>
+
+    @Query("SELECT * FROM entry_labels")
+    abstract suspend fun getAllEntryLabels(): List<EntryLabelEntity>
+
     /** Live entries holding two or more live labels of [groupId]. */
     @Query(
         "SELECT COUNT(*) FROM (SELECT el.entry_id FROM entry_labels el " +

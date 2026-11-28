@@ -5,6 +5,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.io.files.Path
 import vn.id.tozydev.tusu.data.media.MediaJobRunner
 import vn.id.tozydev.tusu.data.sample.SampleDataSeeder
+import vn.id.tozydev.tusu.domain.repository.BackupRepository
 import vn.id.tozydev.tusu.domain.repository.EntryRepository
 import vn.id.tozydev.tusu.domain.repository.LabelRepository
 import vn.id.tozydev.tusu.domain.repository.MediaRepository
@@ -30,6 +31,7 @@ interface AppGraph : ViewModelGraph {
     val mediaRepository: MediaRepository
     val labelRepository: LabelRepository
     val settingsRepository: SettingsRepository
+    val backupRepository: BackupRepository
     val attachMedia: AttachMediaUseCase
     val imageCompressor: ImageCompressor
     val mediaJobQueue: MediaJobQueue

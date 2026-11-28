@@ -10,6 +10,9 @@ import kotlinx.coroutines.flow.Flow
 abstract class PlaceDao {
     @Upsert abstract suspend fun upsert(place: PlaceEntity)
 
+    /** Every row, trashed ones included, for the backup. */
+    @Query("SELECT * FROM places") abstract suspend fun getAll(): List<PlaceEntity>
+
     @Query("SELECT * FROM places WHERE id = :id")
     abstract suspend fun getById(id: Uuid): PlaceEntity?
 

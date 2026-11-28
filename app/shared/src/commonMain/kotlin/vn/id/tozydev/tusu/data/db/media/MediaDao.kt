@@ -24,6 +24,9 @@ abstract class MediaDao {
     @Query("SELECT * FROM media WHERE id = :id")
     abstract suspend fun getById(id: Uuid): MediaEntity?
 
+    /** Every row, trashed ones included, for the backup. */
+    @Query("SELECT * FROM media") abstract suspend fun getAll(): List<MediaEntity>
+
     @Query("DELETE FROM media WHERE id = :id") abstract suspend fun deleteById(id: Uuid)
 
     /** Live media of one entry in album order; trashed items are left out. */

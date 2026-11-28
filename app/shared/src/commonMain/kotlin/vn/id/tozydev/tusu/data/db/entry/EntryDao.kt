@@ -28,6 +28,9 @@ abstract class EntryDao {
     @Query("SELECT * FROM entries WHERE id = :id")
     abstract suspend fun getById(id: Uuid): EntryEntity?
 
+    /** Every row, trashed ones included, for the backup. */
+    @Query("SELECT * FROM entries") abstract suspend fun getAll(): List<EntryEntity>
+
     @Query("DELETE FROM entries WHERE id = :id") abstract suspend fun deleteById(id: Uuid)
 
     /** Counts every row, trashed ones included. */
