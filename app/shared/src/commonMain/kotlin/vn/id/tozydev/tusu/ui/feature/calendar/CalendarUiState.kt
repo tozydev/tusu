@@ -4,7 +4,7 @@ import androidx.compose.runtime.Immutable
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.YearMonth
 import vn.id.tozydev.tusu.domain.model.CalendarDay
-import vn.id.tozydev.tusu.domain.model.Entry
+import vn.id.tozydev.tusu.domain.model.LabelGroup
 
 @Immutable
 data class CalendarUiState(
@@ -13,6 +13,8 @@ data class CalendarUiState(
     val selectedDate: LocalDate,
     /** Only days with entries have a value. */
     val days: Map<LocalDate, CalendarDay> = emptyMap(),
-    /** Entries of [selectedDate], oldest first. */
-    val dayEntries: List<Entry> = emptyList(),
+    /** Entries of [selectedDate], newest first. */
+    val dayEntries: List<CalendarEntry> = emptyList(),
+    /** Give the label chips their order and colour. */
+    val labelGroups: List<LabelGroup> = emptyList(),
 )

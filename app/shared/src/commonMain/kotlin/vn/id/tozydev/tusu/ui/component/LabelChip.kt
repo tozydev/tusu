@@ -3,7 +3,7 @@ package vn.id.tozydev.tusu.ui.component
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -23,12 +23,14 @@ import com.materialkolor.hct.Hct
 import vn.id.tozydev.tusu.domain.model.ThemeMode
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
+private val ChipShape = RoundedCornerShape(10.dp)
+
 private const val LightContainerTone = 90.0
 private const val LightContentTone = 30.0
 private const val DarkContainerTone = 30.0
 private const val DarkContentTone = 90.0
 
-/** A pill tinted from a label group's colour; clickable only when [onClick] is set. */
+/** A small tag tinted from a label group's colour; clickable only when [onClick] is set. */
 @Composable
 fun LabelChip(
     label: LabelChipData,
@@ -61,7 +63,7 @@ internal fun ChipSurface(
         ) {
             Text(
                 text = text,
-                style = MaterialTheme.typography.labelLarge,
+                style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -73,7 +75,7 @@ internal fun ChipSurface(
         Surface(
             onClick = onClick,
             modifier = sized.minimumInteractiveComponentSize(),
-            shape = CircleShape,
+            shape = ChipShape,
             color = container,
             contentColor = content,
             content = body,
@@ -81,7 +83,7 @@ internal fun ChipSurface(
     } else {
         Surface(
             modifier = sized,
-            shape = CircleShape,
+            shape = ChipShape,
             color = container,
             contentColor = content,
             content = body,

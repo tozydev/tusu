@@ -1,5 +1,8 @@
 package vn.id.tozydev.tusu.ui.component
 
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -7,7 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -119,15 +122,20 @@ private fun VoicePlayerRow(
 ) {
     Surface(
         modifier = modifier,
-        shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        shape = RoundedCornerShape(24.dp),
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+            modifier = Modifier.padding(start = 8.dp, end = 14.dp, top = 8.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            FilledTonalIconButton(onClick = onToggle) {
+            FilledIconButton(
+                onClick = onToggle,
+                shape = RoundedCornerShape(16.dp),
+                modifier = Modifier.size(44.dp),
+            ) {
                 Icon(
                     painter =
                         painterResource(
@@ -143,8 +151,9 @@ private fun VoicePlayerRow(
             Waveform(
                 levels = waveform,
                 progress = progress,
+                color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.55f),
                 modifier =
-                    Modifier.weight(1f).height(32.dp).pointerInput(onSeek) {
+                    Modifier.weight(1f).height(28.dp).pointerInput(onSeek) {
                         detectTapGestures { offset -> onSeek(offset.x / size.width) }
                     },
             )
@@ -168,8 +177,8 @@ private fun VoiceTime(time: Duration?, failed: Boolean, modifier: Modifier = Mod
     if (time == null) return
     Text(
         text = LocalAppDateTimeFormatter.current.duration(time),
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = MaterialTheme.typography.labelLarge,
+        fontWeight = FontWeight.ExtraBold,
         textAlign = TextAlign.End,
         modifier = modifier.widthIn(min = 36.dp),
     )

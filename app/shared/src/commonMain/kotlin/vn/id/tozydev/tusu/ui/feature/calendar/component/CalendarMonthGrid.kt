@@ -6,6 +6,7 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -92,11 +93,11 @@ fun CalendarMonthGrid(
 
 @Composable
 private fun WeekdayLabels(modifier: Modifier = Modifier) {
-    Row(modifier = modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+    Row(modifier = modifier.fillMaxWidth().padding(top = 14.dp)) {
         stringArrayResource(Res.array.calendar_weekdays_narrow).forEach { label ->
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelSmall,
+                style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.weight(1f),
@@ -118,9 +119,12 @@ private fun MonthWeeks(
     val blanks = leadingBlanks(month)
     val dayCount = month.lastDay.day
     val weeks = onlyWeek?.let { listOf(it) } ?: (0 until weekCount(month)).toList()
-    Column(modifier = modifier.fillMaxWidth()) {
+    Column(
+        modifier = modifier.fillMaxWidth().padding(top = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
         for (week in weeks) {
-            Row(Modifier.fillMaxWidth()) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 for (column in 0 until 7) {
                     val day = week * 7 + column - blanks + 1
                     if (day !in 1..dayCount) {
@@ -135,6 +139,7 @@ private fun MonthWeeks(
                         entryCount = summary?.entryCount ?: 0,
                         isSelected = date == selectedDate,
                         isToday = date == today,
+                        isFuture = date > today,
                         onClick = { onDaySelect(date) },
                         modifier = Modifier.weight(1f),
                     )

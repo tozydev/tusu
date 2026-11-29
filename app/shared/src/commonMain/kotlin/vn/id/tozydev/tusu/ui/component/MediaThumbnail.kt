@@ -15,6 +15,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
@@ -45,7 +46,8 @@ fun MediaThumbnail(
     modifier: Modifier = Modifier,
     durationText: String? = null,
     waveform: List<Float> = emptyList(),
-    aspectRatio: Float = 1f,
+    aspectRatio: Float? = 1f,
+    shape: Shape = RoundedCornerShape(16.dp),
     onClick: (() -> Unit)? = null,
     onRetry: (() -> Unit)? = null,
     contentDescription: String? = null,
@@ -56,8 +58,8 @@ fun MediaThumbnail(
     Box(
         modifier =
             modifier
-                .aspectRatio(aspectRatio)
-                .clip(RoundedCornerShape(16.dp))
+                .then(if (aspectRatio != null) Modifier.aspectRatio(aspectRatio) else Modifier)
+                .clip(shape)
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                 .then(clickable)
                 .semantics { this.contentDescription = description },

@@ -22,12 +22,16 @@ import kotlinx.datetime.plus
 import kotlinx.datetime.todayIn
 import kotlinx.datetime.yearMonth
 import vn.id.tozydev.tusu.domain.repository.EntryRepository
+import vn.id.tozydev.tusu.domain.repository.LabelRepository
+import vn.id.tozydev.tusu.domain.repository.MediaFileStore
 
 @ContributesIntoMap(AppScope::class)
 @ViewModelKey(CalendarViewModel::class)
 @Inject
 class CalendarViewModel(
     private val entryRepository: EntryRepository,
+    labelRepository: LabelRepository,
+    files: MediaFileStore,
     clock: Clock,
     timeZone: TimeZone,
 ) : ViewModel() {
@@ -42,14 +46,17 @@ class CalendarViewModel(
                 selectedDate,
                 month.flatMapLatest { entryRepository.observeCalendar(it) },
                 selectedDate.flatMapLatest { entryRepository.observeDay(it) },
-            ) { month, selected, days, entries ->
+                labelRepository.observeGroups(),
+            ) { month, selected, days, entries, groups ->
                 CalendarUiState(
                     month = month,
                     today = today,
                     selectedDate = selected,
                     // The month flow can run ahead of its days for a moment; keep them matched.
                     days = days.filter { it.date.yearMonth == month }.associateBy { it.date },
-                    dayEntries = entries.filter { !it.isDeleted },
+                    dayEntries =
+                        entries.filter { !it.isDeleted }.reversed().map { it.toCalendarEntry(files) },
+                    labelGroups = groups,
                 )
             }
             .stateIn(

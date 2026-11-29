@@ -6,22 +6,19 @@ import io.kotest.matchers.shouldBe
 class PhotoGridLayoutTest :
     FunSpec(
         {
-            test("one photo is one cell in one row") { photoGridRows(1) shouldBe listOf(1) }
+            test("no photo shows no grid") { photoGridLayout(0) shouldBe null }
 
-            test("two and three photos are a single row of that many cells") {
-                photoGridRows(2) shouldBe listOf(2)
-                photoGridRows(3) shouldBe listOf(3)
+            test("one photo fills the card") { photoGridLayout(1) shouldBe PhotoGridLayout.Single }
+
+            test("two photos sit side by side") { photoGridLayout(2) shouldBe PhotoGridLayout.Pair }
+
+            test("three photos are one large and two stacked, with nothing hidden") {
+                photoGridLayout(3) shouldBe PhotoGridLayout.Mosaic(hidden = 0)
             }
 
-            test("four photos are a 2 by 2 grid") { photoGridRows(4) shouldBe listOf(2, 2) }
-
-            test(
-                "from five photos the grid still shows four cells, the last one counting the rest",
-            ) {
-                photoGridRows(5) shouldBe listOf(2, 2)
-                photoGridRows(7) shouldBe listOf(2, 2)
+            test("from four photos the last stacked cell counts the rest") {
+                photoGridLayout(4) shouldBe PhotoGridLayout.Mosaic(hidden = 1)
+                photoGridLayout(8) shouldBe PhotoGridLayout.Mosaic(hidden = 5)
             }
-
-            test("no photo shows no grid") { photoGridRows(0) shouldBe emptyList() }
         },
     )

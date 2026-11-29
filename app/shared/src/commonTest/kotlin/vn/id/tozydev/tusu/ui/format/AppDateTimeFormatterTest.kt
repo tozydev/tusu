@@ -110,6 +110,23 @@ class AppDateTimeFormatterTest :
                 }
             }
 
+            test("day title names today and yesterday, and the weekday before that") {
+                context(clock, zone) {
+                    vi.dayTitle(LocalDate(2026, 11, 15)) shouldBe "Hôm nay"
+                    vi.dayTitle(LocalDate(2026, 11, 14)) shouldBe "Hôm qua"
+                    vi.dayTitle(LocalDate(2026, 11, 10)) shouldBe "Thứ Ba"
+                    en.dayTitle(LocalDate(2025, 12, 31)) shouldBe "Wed"
+                }
+            }
+
+            test("day subtitle adds the weekday only where the title does not show it") {
+                context(clock, zone) {
+                    vi.daySubtitle(LocalDate(2026, 11, 15)) shouldBe "Chủ Nhật, 15/11"
+                    vi.daySubtitle(LocalDate(2026, 11, 10)) shouldBe "10/11"
+                    vi.daySubtitle(LocalDate(2025, 12, 31)) shouldBe "31/12/2025"
+                }
+            }
+
             test("day header says today and yesterday") {
                 context(clock, zone) {
                     vi.dayHeader(LocalDate(2026, 11, 15)) shouldBe "Hôm nay"

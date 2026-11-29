@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LoadingIndicator
@@ -71,7 +73,7 @@ fun TimelineScreen(
 ) {
     // The entry whose emoji is being changed from a long press, with its current emoji.
     var emojiTarget by remember { mutableStateOf<Entry?>(null) }
-    Surface(modifier = modifier.fillMaxSize()) {
+    Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surfaceContainerLow) {
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             TimelineTopBar(onSettingsClick = onSettingsClick, onSearchClick = onSearchClick)
             TimelineContent(
@@ -172,10 +174,22 @@ private fun TimelineList(
                 is TimelineItem.Day ->
                     stickyHeader(key = "day-${row.date}", contentType = "day") {
                         items[index]
-                        val title = context(clock, timeZone) { formatter.dayHeader(row.date) }
-                        TimelineDayHeader(title = title, emojis = dayEmojis[row.date].orEmpty())
+                        val (title, subtitle) =
+                            context(clock, timeZone) {
+                                formatter.dayTitle(row.date) to formatter.daySubtitle(row.date)
+                            }
+                        TimelineDayHeader(
+                            title = title,
+                            subtitle = subtitle,
+                            emojis = dayEmojis[row.date].orEmpty(),
+                        )
                     }
-                is TimelineItem.EntryItem ->
+                is TimelineItem.EntryItem -> {
+                    // The cards of a day read as one stack: round outer corners, tight inner ones.
+                    val first = index == 0 || items.peek(index - 1) !is TimelineItem.EntryItem
+                    val last =
+                        index == items.itemCount - 1 ||
+                            items.peek(index + 1) !is TimelineItem.EntryItem
                     item(key = row.entry.id.toString(), contentType = "entry") {
                         items[index]
                         TimelineEntryRow(
@@ -185,8 +199,11 @@ private fun TimelineList(
                             onClick = { onEntryClick(row.entry.id) },
                             onLongClick = { onEntryLongClick(row.entry) },
                             labelGroups = labelGroups,
+                            shape = dayCardShape(first, last),
+                            modifier = Modifier.padding(bottom = if (last) 16.dp else 4.dp),
                         )
                     }
+                }
                 null -> Unit // Placeholders are disabled in the repository, so this is rare.
             }
         }
@@ -307,3 +324,14 @@ private fun previewDayEmojis(): Map<LocalDate, List<String>> =
     sampleTimelineEntries()
         .groupBy { it.localDate }
         .mapValues { (_, entries) -> entries.mapNotNull { it.emoji } }
+
+private val CardOuter = 28.dp
+private val CardInner = 8.dp
+
+private fun dayCardShape(first: Boolean, last: Boolean) =
+    RoundedCornerShape(
+        topStart = if (first) CardOuter else CardInner,
+        topEnd = if (first) CardOuter else CardInner,
+        bottomEnd = if (last) CardOuter else CardInner,
+        bottomStart = if (last) CardOuter else CardInner,
+    )

@@ -35,6 +35,44 @@ class AppDateTimeFormatter(
         }
     }
 
+    /** Big line of a day header: "Today", "Yesterday", or the weekday. */
+    context(clock: Clock, timeZone: TimeZone)
+    fun dayTitle(date: LocalDate): String {
+        val today = clock.now().toLocalDateTime(timeZone).date
+        return when (date) {
+            today -> names.today
+            today.minus(DatePeriod(days = 1)) -> names.yesterday
+            else -> names.weekdays[date.dayOfWeek.ordinal]
+        }
+    }
+
+    /**
+     * Small line under [dayTitle]: the date, with the weekday when the title says "Today" or
+     * "Yesterday", and the year only outside this year.
+     */
+    context(clock: Clock, timeZone: TimeZone)
+    fun daySubtitle(date: LocalDate): String {
+        val today = clock.now().toLocalDateTime(timeZone).date
+        return when {
+            date == today || date == today.minus(DatePeriod(days = 1)) ->
+                render(names.dayHeaderPattern, date)
+            date.year == today.year -> shortDate(date)
+            else -> numericDate(date)
+        }
+    }
+
+    /** Weekday and date, with the year only outside this year: "Thứ Năm, 12/11". */
+    context(clock: Clock, timeZone: TimeZone)
+    fun weekdayDate(date: LocalDate): String {
+        val today = clock.now().toLocalDateTime(timeZone).date
+        val pattern =
+            if (date.year == today.year) names.dayHeaderPattern else names.dayHeaderWithYearPattern
+        return render(pattern, date)
+    }
+
+    /** The month alone, for example "Tháng 11" or "November". */
+    fun monthName(date: LocalDate): String = names.monthsFull[date.month.ordinal]
+
     fun monthTitle(date: LocalDate): String = render(names.monthTitlePattern, date)
 
     context(timeZone: TimeZone)

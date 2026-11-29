@@ -25,6 +25,7 @@ import vn.id.tozydev.tusu.generated.resources.action_search
 import vn.id.tozydev.tusu.generated.resources.app_name
 import vn.id.tozydev.tusu.generated.resources.ic_search_24px
 import vn.id.tozydev.tusu.generated.resources.ic_settings_24px
+import vn.id.tozydev.tusu.ui.component.TonalIconButton
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
 /** The wordmark with the search and settings buttons; search shows only when it can open. */
@@ -48,23 +49,18 @@ fun TimelineTopBar(
             modifier = Modifier.weight(1f),
         )
         if (onSearchClick != null) {
-            FilledTonalIconButton(
+            TonalIconButton(
+                icon = painterResource(Res.drawable.ic_search_24px),
+                contentDescription = stringResource(Res.string.action_search),
                 onClick = onSearchClick,
-                shape = CircleShape,
-                colors = IconButtonDefaults.filledTonalIconButtonColors(),
-            ) {
-                Icon(
-                    painter = painterResource(Res.drawable.ic_search_24px),
-                    contentDescription = stringResource(Res.string.action_search),
-                )
-            }
-        }
-        FilledTonalIconButton(onClick = onSettingsClick, shape = RoundedCornerShape(16.dp)) {
-            Icon(
-                painter = painterResource(Res.drawable.ic_settings_24px),
-                contentDescription = stringResource(Res.string.action_open_settings),
             )
         }
+        TonalIconButton(
+            icon = painterResource(Res.drawable.ic_settings_24px),
+            contentDescription = stringResource(Res.string.action_open_settings),
+            onClick = onSettingsClick,
+            shape = RoundedCornerShape(16.dp),
+        )
     }
 }
 

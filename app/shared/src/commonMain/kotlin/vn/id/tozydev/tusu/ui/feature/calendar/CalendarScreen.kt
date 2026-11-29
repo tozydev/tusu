@@ -1,19 +1,20 @@
 package vn.id.tozydev.tusu.ui.feature.calendar
 
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -25,9 +26,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
@@ -43,14 +48,16 @@ import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.calendar_day_empty
 import vn.id.tozydev.tusu.generated.resources.calendar_new_entry_for_day
 import vn.id.tozydev.tusu.generated.resources.ic_add_24px
+import vn.id.tozydev.tusu.ui.component.groupedItemShape
 import vn.id.tozydev.tusu.ui.feature.calendar.component.CalendarEntryRow
 import vn.id.tozydev.tusu.ui.feature.calendar.component.CalendarMonthGrid
 import vn.id.tozydev.tusu.ui.feature.calendar.component.CalendarMonthHeader
 import vn.id.tozydev.tusu.ui.feature.calendar.component.MonthYearPickerDialog
 import vn.id.tozydev.tusu.ui.format.LocalAppDateTimeFormatter
+import vn.id.tozydev.tusu.ui.format.ProvideAppDateTimeFormatter
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
-/** The month grid with the entries of the selected day under it. */
+/** The month grid with the entries of the selected day in a panel under it. */
 @Composable
 fun CalendarScreen(
     state: CalendarUiState,
@@ -71,10 +78,11 @@ fun CalendarScreen(
         }
     }
     var picking by rememberSaveable { mutableStateOf(false) }
-    Surface(modifier = modifier.fillMaxSize()) {
+    Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surfaceContainerLow) {
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             CalendarMonthHeader(
-                title = formatter.monthTitle(state.month.firstDay),
+                year = state.month.year.toString(),
+                month = formatter.monthName(state.month.firstDay),
                 onPrevious = { onMonthChange(-1) },
                 onNext = { onMonthChange(1) },
                 onTitleClick = { picking = true },
@@ -92,7 +100,7 @@ fun CalendarScreen(
             CalendarDayList(
                 state = state,
                 listState = listState,
-                edgeToEdge = collapsed,
+                expanded = collapsed,
                 contentPadding = contentPadding,
                 onEntryClick = onEntryClick,
                 onNewEntryForDay = onNewEntryForDay,
@@ -114,14 +122,14 @@ fun CalendarScreen(
 }
 
 /**
- * The selected day's entries in a panel under the grid. While the grid is collapsed the panel spans
- * the whole width and loses its rounded top.
+ * The selected day's entries in a panel under the grid. While the grid is collapsed the panel is
+ * [expanded]: it spans the whole width, loses its rounded top and shows more of each entry.
  */
 @Composable
 private fun CalendarDayList(
     state: CalendarUiState,
     listState: LazyListState,
-    edgeToEdge: Boolean,
+    expanded: Boolean,
     contentPadding: PaddingValues,
     onEntryClick: (Uuid) -> Unit,
     onNewEntryForDay: (LocalDate) -> Unit,
@@ -130,23 +138,22 @@ private fun CalendarDayList(
     val formatter = LocalAppDateTimeFormatter.current
     val clock = remember { Clock.System }
     val timeZone = remember { TimeZone.currentSystemDefault() }
-    val inset by animateDpAsState(if (edgeToEdge) 0.dp else 8.dp, label = "panel inset")
-    val corner by animateDpAsState(if (edgeToEdge) 0.dp else 28.dp, label = "panel corner")
+    val corner by animateDpAsState(if (expanded) 0.dp else 28.dp, label = "panel corner")
     Surface(
         shape = RoundedCornerShape(topStart = corner, topEnd = corner),
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        modifier = modifier.fillMaxSize().padding(start = inset, end = inset, top = 12.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+        modifier = modifier.fillMaxSize().padding(top = 16.dp),
     ) {
         LazyColumn(
             state = listState,
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
             contentPadding = contentPadding,
+            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             item(key = "day-title") {
-                Text(
-                    text = context(clock, timeZone) { formatter.dayHeader(state.selectedDate) },
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp),
+                DayPanelTitle(
+                    title = context(clock, timeZone) { formatter.weekdayDate(state.selectedDate) },
+                    onAdd = { onNewEntryForDay(state.selectedDate) },
                 )
             }
             if (state.dayEntries.isEmpty()) {
@@ -155,40 +162,47 @@ private fun CalendarDayList(
                         text = stringResource(Res.string.calendar_day_empty),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
+                        modifier = Modifier.padding(4.dp),
                     )
                 }
             }
-            items(state.dayEntries, key = { it.id.toString() }) { entry ->
+            itemsIndexed(state.dayEntries, key = { _, it -> it.entry.id.toString() }) { index, item ->
                 CalendarEntryRow(
-                    time = context(entry.timeZone) { formatter.time(entry.occurredAt) },
-                    emoji = entry.emoji,
-                    text = entry.textPlain,
-                    onClick = { onEntryClick(entry.id) },
-                )
-            }
-            item(key = "new-entry") {
-                NewEntryForDayButton(
-                    onClick = { onNewEntryForDay(state.selectedDate) },
-                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+                    item = item,
+                    labelGroups = state.labelGroups,
+                    onClick = { onEntryClick(item.entry.id) },
+                    shape = groupedItemShape(index, state.dayEntries.size, 20.dp, 6.dp),
+                    expanded = expanded,
                 )
             }
         }
     }
 }
 
+/** The selected day's date, and a button that writes a new entry on it. */
 @Composable
-private fun NewEntryForDayButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    FilledTonalButton(onClick = onClick, modifier = modifier.fillMaxWidth()) {
-        Icon(
-            painter = painterResource(Res.drawable.ic_add_24px),
-            contentDescription = null,
-            modifier = Modifier.size(18.dp),
-        )
+private fun DayPanelTitle(title: String, onAdd: () -> Unit, modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier.padding(start = 4.dp, top = 18.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Text(
-            text = stringResource(Res.string.calendar_new_entry_for_day),
-            modifier = Modifier.padding(start = 8.dp),
+            text = title,
+            style = MaterialTheme.typography.titleLarge,
+            fontSize = 20.sp,
+            modifier = Modifier.weight(1f).semantics { heading() },
         )
+        FilledTonalIconButton(
+            onClick = onAdd,
+            shape = RoundedCornerShape(14.dp),
+            modifier = Modifier.size(44.dp),
+        ) {
+            Icon(
+                painter = painterResource(Res.drawable.ic_add_24px),
+                contentDescription = stringResource(Res.string.calendar_new_entry_for_day),
+                modifier = Modifier.size(20.dp),
+            )
+        }
     }
 }
 
@@ -199,32 +213,36 @@ private fun CalendarScreenPreview() {
     val zone = TimeZone.of("Asia/Ho_Chi_Minh")
     val at = Instant.parse("2026-11-05T01:15:00Z")
     AppTheme {
-        CalendarScreen(
-            state =
-                CalendarUiState(
-                    month = YearMonth(2026, 11),
-                    today = LocalDate(2026, 11, 23),
-                    selectedDate = day,
-                    days = mapOf(day to CalendarDay(day, emoji = "☀️", entryCount = 1)),
-                    dayEntries =
-                        listOf(
-                            Entry(
-                                id = Uuid.random(),
-                                body = "",
-                                textPlain = "Buổi sáng đi bộ quanh hồ.",
-                                emoji = "☀️",
-                                occurredAt = at,
-                                timeZone = zone,
-                                createdAt = at,
-                                updatedAt = at,
+        ProvideAppDateTimeFormatter {
+            CalendarScreen(
+                state =
+                    CalendarUiState(
+                        month = YearMonth(2026, 11),
+                        today = LocalDate(2026, 11, 23),
+                        selectedDate = day,
+                        days = mapOf(day to CalendarDay(day, emoji = "☀️", entryCount = 1)),
+                        dayEntries =
+                            listOf(
+                                CalendarEntry(
+                                    Entry(
+                                        id = Uuid.random(),
+                                        body = "",
+                                        textPlain = "Buổi sáng đi bộ quanh hồ.",
+                                        emoji = "☀️",
+                                        occurredAt = at,
+                                        timeZone = zone,
+                                        createdAt = at,
+                                        updatedAt = at,
+                                    ),
+                                ),
                             ),
-                        ),
-                ),
-            contentPadding = PaddingValues(bottom = 104.dp),
-            onMonthChange = {},
-            onDaySelect = {},
-            onEntryClick = {},
-            onNewEntryForDay = {},
-        )
+                    ),
+                contentPadding = PaddingValues(bottom = 104.dp),
+                onMonthChange = {},
+                onDaySelect = {},
+                onEntryClick = {},
+                onNewEntryForDay = {},
+            )
+        }
     }
 }
