@@ -51,6 +51,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import vn.id.tozydev.tusu.domain.model.EntryLocation
+import vn.id.tozydev.tusu.domain.model.Place
 import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.action_close
 import vn.id.tozydev.tusu.generated.resources.ic_check_24px
@@ -70,6 +71,7 @@ import vn.id.tozydev.tusu.generated.resources.location_sheet_title
 import vn.id.tozydev.tusu.generated.resources.location_suggested
 import vn.id.tozydev.tusu.generated.resources.location_use_current
 import vn.id.tozydev.tusu.generated.resources.location_use_this
+import vn.id.tozydev.tusu.generated.resources.places_title
 import vn.id.tozydev.tusu.text.foldDiacritics
 import vn.id.tozydev.tusu.ui.component.TonalIconButton
 import vn.id.tozydev.tusu.ui.component.groupedItemShape
@@ -81,6 +83,7 @@ private const val PickCurrent = "current"
 private const val PickAttached = "attached"
 private const val PickFree = "free"
 private const val PickRecent = "recent:"
+private const val PickSaved = "saved:"
 
 /**
  * Sets the place of an entry on a full screen: a search field that also takes a free name, then the
@@ -94,6 +97,7 @@ fun LocationPicker(
     onUseCurrent: () -> Unit,
     onPick: (EntryLocation?) -> Unit,
     onDismiss: () -> Unit,
+    saved: List<Place> = emptyList(),
 ) {
     var query by rememberSaveable { mutableStateOf("") }
     var picked by rememberSaveable {
@@ -108,6 +112,9 @@ fun LocationPicker(
                 folded.isEmpty() ||
                     "${it.name} ${it.address.orEmpty()}".foldDiacritics().contains(folded)
             }
+    val savedPlaces = saved.filter {
+        folded.isEmpty() || "${it.name} ${it.address.orEmpty()}".foldDiacritics().contains(folded)
+    }
     fun apply() {
         when {
             picked == PickCurrent -> onUseCurrent()
@@ -115,6 +122,16 @@ fun LocationPicker(
             picked == PickFree && trimmed.isNotEmpty() -> onPick(EntryLocation(name = trimmed))
             picked.startsWith(PickRecent) ->
                 places.getOrNull(picked.removePrefix(PickRecent).toInt())?.let(onPick)
+            picked.startsWith(PickSaved) ->
+                savedPlaces.getOrNull(picked.removePrefix(PickSaved).toInt())?.let {
+                    onPick(
+                        EntryLocation(
+                            name = it.name,
+                            address = it.address,
+                            coordinates = it.coordinates,
+                        ),
+                    )
+                }
         }
         onDismiss()
     }
@@ -138,7 +155,7 @@ fun LocationPicker(
                         PaddingValues(start = 8.dp, end = 8.dp, top = 14.dp, bottom = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(3.dp),
                 ) {
-                    placeSections(trimmed, current, places, picked) { picked = it }
+                    placeSections(trimmed, current, savedPlaces, places, picked) { picked = it }
                 }
                 PickerActions(
                     canApply = picked != PickFree || trimmed.isNotEmpty(),
@@ -156,6 +173,7 @@ fun LocationPicker(
 private fun LazyListScope.placeSections(
     query: String,
     current: EntryLocation?,
+    saved: List<Place>,
     places: List<EntryLocation>,
     picked: String,
     onPick: (String) -> Unit,
@@ -197,6 +215,22 @@ private fun LazyListScope.placeSections(
                 onClick = { onPick(PickAttached) },
                 tone = MaterialTheme.colorScheme.tertiaryContainer,
             )
+        }
+    }
+    if (saved.isNotEmpty()) {
+        item { SectionTitle(Res.string.places_title) }
+        saved.forEachIndexed { index, place ->
+            item {
+                PlaceRow(
+                    icon = Res.drawable.ic_location_on_24px,
+                    name = place.name,
+                    detail = place.address,
+                    selected = picked == "$PickSaved$index",
+                    shape = groupedItemShape(index, saved.size),
+                    onClick = { onPick("$PickSaved$index") },
+                    tone = MaterialTheme.colorScheme.tertiaryContainer,
+                )
+            }
         }
     }
     if (places.isNotEmpty()) {

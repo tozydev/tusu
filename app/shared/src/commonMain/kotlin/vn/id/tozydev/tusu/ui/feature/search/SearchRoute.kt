@@ -23,7 +23,13 @@ fun SearchRoute(onBack: () -> Unit, onEntryClick: (Uuid) -> Unit, modifier: Modi
                 onLabelToggle = viewModel::onLabelToggle,
                 onEmojiToggle = viewModel::onEmojiToggle,
                 onClear = viewModel::onClear,
-                onEntryClick = onEntryClick,
+                onEntryClick = {
+                    viewModel.onResultOpen()
+                    onEntryClick(it)
+                },
+                onSubmit = viewModel::onQuerySubmit,
+                onRecentSearch = viewModel::onRecentSearch,
+                onClearRecentSearches = viewModel::onClearRecentSearches,
             ),
         modifier = modifier,
     )

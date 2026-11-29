@@ -15,4 +15,6 @@ data class AppSettings(
     val isOnboardingCompleted: Boolean = false,
     /** Emojis picked lately, most recent first; see [withRecentEmoji]. */
     val recentEmojis: List<String> = emptyList(),
+    /** Searches the user ran lately, most recent first; see [withRecentSearch]. */
+    val recentSearches: List<String> = emptyList(),
 )

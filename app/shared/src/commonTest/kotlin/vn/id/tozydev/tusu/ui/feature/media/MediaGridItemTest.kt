@@ -9,6 +9,7 @@ import kotlinx.datetime.YearMonth
 import vn.id.tozydev.tusu.domain.model.Media
 import vn.id.tozydev.tusu.domain.model.MediaStatus
 import vn.id.tozydev.tusu.domain.model.MediaType
+import vn.id.tozydev.tusu.ui.component.MediaUi
 
 private val HCM = TimeZone.of("Asia/Ho_Chi_Minh")
 
@@ -27,6 +28,30 @@ private fun media(takenAt: String?, updatedAt: String = "2026-01-01T00:00:00Z") 
 class MediaGridItemTest :
     FunSpec(
         {
+            test("a month with three tiles opens with them as its mosaic") {
+                val month = YearMonth(2026, 11)
+                val tiles = List(4) { tile(month) }
+                val rows = listOf(MediaGridItem.Month(month)) + tiles
+                heroTilesAfter(0, rows.size, rows::getOrNull) shouldBe tiles.take(3)
+            }
+
+            test("a month with fewer than three tiles has no mosaic") {
+                val month = YearMonth(2026, 11)
+                val next = YearMonth(2026, 10)
+                val rows =
+                    listOf(MediaGridItem.Month(month), tile(month), tile(month)) +
+                        listOf(MediaGridItem.Month(next), tile(next))
+                heroTilesAfter(0, rows.size, rows::getOrNull) shouldBe null
+                heroTilesAfter(3, rows.size, rows::getOrNull) shouldBe null
+            }
+
+            test("items not loaded yet give no mosaic") {
+                val month = YearMonth(2026, 11)
+                val rows =
+                    listOf(MediaGridItem.Month(month), tile(month), null, tile(month), tile(month))
+                heroTilesAfter(0, rows.size, rows::getOrNull) shouldBe null
+            }
+
             test("the month comes from the capture time in the device zone") {
                 // 18:00 UTC on 30 November is already 1 December in Ho Chi Minh.
                 context(HCM) {
@@ -51,4 +76,19 @@ class MediaGridItemTest :
                 monthHeaderBefore(oct, null) shouldBe null
             }
         },
+    )
+
+private fun tile(month: YearMonth) =
+    MediaGridItem.Tile(
+        media =
+            MediaUi(
+                Uuid.random(),
+                "a.jpg",
+                MediaType.PHOTO,
+                MediaStatus.READY,
+                null,
+                null,
+            ),
+        entryId = Uuid.random(),
+        month = month,
     )

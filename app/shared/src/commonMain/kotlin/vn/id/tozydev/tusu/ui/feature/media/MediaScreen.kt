@@ -5,7 +5,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -20,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -30,6 +34,7 @@ import androidx.paging.compose.collectAsLazyPagingItems
 import kotlin.uuid.Uuid
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.YearMonth
 import org.jetbrains.compose.resources.stringResource
 import vn.id.tozydev.tusu.domain.model.MediaType
 import vn.id.tozydev.tusu.generated.resources.Res
@@ -137,7 +142,6 @@ private fun MediaGrid(
     onTileClick: (MediaGridItem.Tile) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val formatter = LocalAppDateTimeFormatter.current
     LazyVerticalGrid(
         columns = GridCells.Fixed(GridColumns),
         modifier = modifier.fillMaxSize().padding(horizontal = 12.dp),
@@ -145,56 +149,114 @@ private fun MediaGrid(
         horizontalArrangement = Arrangement.spacedBy(3.dp),
         verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
-        for (index in 0 until items.itemCount) {
-            when (val row = items.peek(index)) {
-                is MediaGridItem.Month ->
+        var index = 0
+        while (index < items.itemCount) {
+            val position = index
+            when (val row = items.peek(position)) {
+                is MediaGridItem.Month -> {
                     item(
                         key = "month-${row.month}",
                         span = { GridItemSpan(maxLineSpan) },
                         contentType = "month",
                     ) {
-                        items[index]
-                        val first = LocalDate(row.month.year, row.month.month, 1)
-                        Row(
-                            modifier =
-                                Modifier.padding(
-                                    start = 6.dp,
-                                    end = 6.dp,
-                                    top = 18.dp,
-                                    bottom = 6.dp,
-                                ),
-                            verticalAlignment = Alignment.Bottom,
-                        ) {
-                            Text(
-                                text = formatter.monthName(first),
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.ExtraBold,
-                                modifier = Modifier.weight(1f),
-                            )
-                            Text(
-                                text = row.month.year.toString(),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
+                        items[position]
+                        MonthHeader(row.month)
                     }
+                    // Each month opens with one large tile and two stacked beside it.
+                    val hero = heroTilesAfter(position, items.itemCount, items::peek)
+                    if (hero != null) {
+                        item(
+                            key = "hero-${row.month}",
+                            span = { GridItemSpan(maxLineSpan) },
+                            contentType = "hero",
+                        ) {
+                            repeat(HERO_TILES) { items[position + 1 + it] }
+                            MediaHero(hero, onTileClick)
+                        }
+                        index += HERO_TILES
+                    }
+                }
                 is MediaGridItem.Tile ->
                     item(key = row.media.id.toString(), contentType = "tile") {
-                        items[index]
-                        MediaThumbnail(
-                            model = row.media.path,
-                            type = row.media.type,
-                            status = row.media.status,
-                            durationText = row.media.duration?.let(formatter::duration),
-                            waveform = row.media.waveform,
-                            shape = RoundedCornerShape(8.dp),
-                            onClick = { onTileClick(row) },
-                        )
+                        items[position]
+                        MediaTile(row, RoundedCornerShape(8.dp), onTileClick)
                     }
                 null -> Unit
             }
+            index++
         }
     }
+}
+
+@Composable
+private fun MonthHeader(month: YearMonth) {
+    val formatter = LocalAppDateTimeFormatter.current
+    Row(
+        modifier = Modifier.padding(start = 6.dp, end = 6.dp, top = 18.dp, bottom = 6.dp),
+        verticalAlignment = Alignment.Bottom,
+    ) {
+        Text(
+            text = formatter.monthName(LocalDate(month.year, month.month, 1)),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.ExtraBold,
+            modifier = Modifier.weight(1f),
+        )
+        Text(
+            text = month.year.toString(),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+/** One large tile two cells wide and two tall, with two tiles stacked on its right. */
+@Composable
+private fun MediaHero(tiles: List<MediaGridItem.Tile>, onTileClick: (MediaGridItem.Tile) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().aspectRatio(3f / 2f),
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        MediaTile(
+            tile = tiles[0],
+            shape = RoundedCornerShape(20.dp),
+            onTileClick = onTileClick,
+            modifier = Modifier.weight(2f).fillMaxHeight(),
+            aspectRatio = null,
+        )
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            tiles.drop(1).forEach {
+                MediaTile(
+                    tile = it,
+                    shape = RoundedCornerShape(8.dp),
+                    onTileClick = onTileClick,
+                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                    aspectRatio = null,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun MediaTile(
+    tile: MediaGridItem.Tile,
+    shape: Shape,
+    onTileClick: (MediaGridItem.Tile) -> Unit,
+    modifier: Modifier = Modifier,
+    aspectRatio: Float? = 1f,
+) {
+    val formatter = LocalAppDateTimeFormatter.current
+    MediaThumbnail(
+        model = tile.media.path,
+        type = tile.media.type,
+        status = tile.media.status,
+        durationText = tile.media.duration?.let(formatter::duration),
+        waveform = tile.media.waveform,
+        shape = shape,
+        aspectRatio = aspectRatio,
+        onClick = { onTileClick(tile) },
+        modifier = modifier,
+    )
 }
 
 @Preview

@@ -24,11 +24,19 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import vn.id.tozydev.tusu.domain.error.Outcome
+import vn.id.tozydev.tusu.domain.model.AppSettings
 import vn.id.tozydev.tusu.domain.model.Entry
 import vn.id.tozydev.tusu.domain.model.Label
 import vn.id.tozydev.tusu.domain.model.LabelGroup
+import vn.id.tozydev.tusu.domain.model.withRecentSearch
 import vn.id.tozydev.tusu.domain.repository.EntryRepository
 import vn.id.tozydev.tusu.domain.repository.LabelRepository
+import vn.id.tozydev.tusu.domain.repository.SettingsRepository
+import vn.id.tozydev.tusu.ui.component.AppMessages
+import vn.id.tozydev.tusu.ui.component.UiMessage
+import vn.id.tozydev.tusu.ui.format.toUiText
 
 private val QUERY_DEBOUNCE = 250.milliseconds
 
@@ -39,6 +47,8 @@ private val QUERY_DEBOUNCE = 250.milliseconds
 class SearchViewModel(
     private val entryRepository: EntryRepository,
     labelRepository: LabelRepository,
+    private val settingsRepository: SettingsRepository,
+    private val appMessages: AppMessages,
 ) : ViewModel() {
     private val selection = MutableStateFlow(SearchSelection())
 
@@ -48,13 +58,15 @@ class SearchViewModel(
                 labelRepository.observeGroups(),
                 labelRepository.observeLabels(),
                 entryRepository.observeDayEmojis(),
-            ) { selection, groups, labels, dayEmojis ->
+                settingsRepository.settings.map { it.recentSearches }.distinctUntilChanged(),
+            ) { selection, groups, labels, dayEmojis, recent ->
                 val liveGroups = groups.filter { it.deletedAt == null }.sortedBy { it.sortOrder }
                 SearchUiState(
                     selection = selection,
                     labelRows = labelRows(liveGroups, labels),
                     emojis = usedEmojis(dayEmojis.values.flatten()),
                     labelGroups = liveGroups,
+                    recentSearches = recent,
                 )
             }
             .stateIn(
@@ -87,6 +99,27 @@ class SearchViewModel(
     }
 
     fun onClear() = selection.update { it.cleared() }
+
+    /** The keyboard's search key: the typed words join the recent searches. */
+    fun onQuerySubmit() = rememberSearch(selection.value.query)
+
+    /** Opening a result counts as a search worth remembering. */
+    fun onResultOpen() = rememberSearch(selection.value.query)
+
+    fun onRecentSearch(query: String) = selection.update { it.copy(query = query) }
+
+    fun onClearRecentSearches() = writeSettings { it.copy(recentSearches = emptyList()) }
+
+    private fun rememberSearch(query: String) {
+        if (query.isNotBlank()) writeSettings { it.withRecentSearch(query) }
+    }
+
+    private fun writeSettings(transform: (AppSettings) -> AppSettings) {
+        viewModelScope.launch {
+            val outcome = settingsRepository.update(transform)
+            if (outcome is Outcome.Failure) appMessages.post(UiMessage(outcome.error.toUiText()))
+        }
+    }
 
     private companion object {
         const val STOP_TIMEOUT_MILLIS = 5_000L

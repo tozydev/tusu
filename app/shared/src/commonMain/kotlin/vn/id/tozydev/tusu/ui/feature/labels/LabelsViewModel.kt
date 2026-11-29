@@ -99,6 +99,11 @@ class LabelsViewModel(
 
     fun onDeleteLabel(id: Uuid) = write { labelRepository.deleteLabel(id) }
 
+    /** Stores the order of the labels of one group ([groupId] null is "Khác"). */
+    fun onReorderLabels(groupId: Uuid?, orderedIds: List<Uuid>) = write {
+        labelRepository.reorderLabels(groupId, orderedIds)
+    }
+
     private fun write(block: suspend () -> Outcome<*, LabelError>) {
         viewModelScope.launch {
             val outcome = block()

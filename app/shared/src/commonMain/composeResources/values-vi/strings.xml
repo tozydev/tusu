@@ -64,6 +64,9 @@
     <string name="label_picker_title">Chọn nhãn</string>
     <string name="label_group_other">Khác</string>
     <string name="label_new">Nhãn mới</string>
+    <string name="label_drag">Kéo để đổi thứ tự %1$s</string>
+    <string name="label_move_up">Chuyển lên</string>
+    <string name="label_move_down">Chuyển xuống</string>
     <string name="label_new_name">Tên nhãn</string>
     <string name="labels_title">Nhãn</string>
     <string name="labels_add_group">Nhóm mới</string>
@@ -209,6 +212,13 @@
     <string name="location_name_label">Tên địa điểm</string>
     <string name="location_name_apply">Dùng tên này</string>
     <string name="location_recent">Dùng gần đây</string>
+    <string name="places_title">Địa điểm định sẵn</string>
+    <string name="places_add">Thêm địa điểm</string>
+    <string name="places_new_title">Địa điểm mới</string>
+    <string name="places_edit_title">Sửa địa điểm</string>
+    <string name="places_name">Tên</string>
+    <string name="places_address">Địa chỉ (không bắt buộc)</string>
+    <string name="places_empty">Lưu những nơi bạn hay viết, như Nhà hay Công ty, để chọn chỉ bằng một chạm.</string>
     <string name="location_suggested">Gợi ý</string>
     <string name="location_current_hint">Tìm nơi bạn đang ở</string>
     <string name="location_attached">Đang gắn</string>
@@ -344,6 +354,9 @@
     <string name="search_kind_voice">Voice</string>
     <string name="search_kind_place">Có vị trí</string>
     <string name="search_idle_hint">Gõ vài chữ, hoặc chọn media, nhãn, emoji ở trên để lọc. Chọn ở nhiều hàng thì entry phải khớp tất cả. Kết quả tìm trong chữ, tên địa điểm và nhãn.</string>
+    <string name="search_recent">Tìm gần đây</string>
+    <string name="search_recent_clear">Xoá</string>
+    <string name="search_recent_clear_description">Xoá các tìm kiếm gần đây</string>
     <string name="search_results">Kết quả</string>
     <string name="search_clear_filters">Xoá bộ lọc</string>
     <string name="search_empty_title">Không có entry nào khớp</string>
@@ -444,4 +457,7 @@
     <string name="writing_prompt_grateful">Một điều bạn biết ơn</string>
     <string name="writing_prompt_small_win">Việc nhỏ bạn vừa làm được</string>
     <string name="writing_prompt_on_mind">Điều đang nằm trong đầu bạn</string>
+    <plurals name="places_count">
+        <item quantity="other">%1$d địa điểm định sẵn</item>
+    </plurals>
 </resources>

@@ -64,6 +64,9 @@
     <string name="label_picker_title">Choose labels</string>
     <string name="label_group_other">Other</string>
     <string name="label_new">New label</string>
+    <string name="label_drag">Drag to reorder %1$s</string>
+    <string name="label_move_up">Move up</string>
+    <string name="label_move_down">Move down</string>
     <string name="label_new_name">Label name</string>
     <string name="labels_title">Labels</string>
     <string name="labels_add_group">New group</string>
@@ -211,6 +214,13 @@
     <string name="location_name_label">Place name</string>
     <string name="location_name_apply">Use this name</string>
     <string name="location_recent">Recent</string>
+    <string name="places_title">Saved places</string>
+    <string name="places_add">Add a place</string>
+    <string name="places_new_title">New place</string>
+    <string name="places_edit_title">Edit place</string>
+    <string name="places_name">Name</string>
+    <string name="places_address">Address (optional)</string>
+    <string name="places_empty">Save places you write from often, such as Home or Work, to pick them in one tap.</string>
     <string name="location_suggested">Suggested</string>
     <string name="location_current_hint">Find where you are now</string>
     <string name="location_attached">Attached now</string>
@@ -346,6 +356,9 @@
     <string name="search_kind_voice">Voice</string>
     <string name="search_kind_place">Has location</string>
     <string name="search_idle_hint">Type a few words, or pick media, labels or emoji above. Picks in several rows must all match. Words are looked up in the text, place names and labels.</string>
+    <string name="search_recent">Recent searches</string>
+    <string name="search_recent_clear">Clear</string>
+    <string name="search_recent_clear_description">Clear recent searches</string>
     <string name="search_results">Results</string>
     <string name="search_clear_filters">Clear filters</string>
     <string name="search_empty_title">No entry matches</string>
@@ -446,4 +459,8 @@
     <string name="writing_prompt_grateful">One thing you are grateful for</string>
     <string name="writing_prompt_small_win">A small thing you just got done</string>
     <string name="writing_prompt_on_mind">What is on your mind</string>
+    <plurals name="places_count">
+        <item quantity="one">%1$d saved place</item>
+        <item quantity="other">%1$d saved places</item>
+    </plurals>
 </resources>

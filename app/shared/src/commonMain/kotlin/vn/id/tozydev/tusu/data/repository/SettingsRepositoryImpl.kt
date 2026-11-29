@@ -40,8 +40,10 @@ private val KEEP_ORIGINAL_MEDIA = booleanPreferencesKey("keep_original_media")
 private val REMINDER_ENABLED = booleanPreferencesKey("reminder_enabled")
 private val ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
 private val RECENT_EMOJIS = stringPreferencesKey("recent_emojis")
+private val RECENT_SEARCHES = stringPreferencesKey("recent_searches")
 
-// Emojis never contain a line break, so one string keeps the order a string set would lose.
+// Emojis and single-line searches never contain a line break, so one string keeps the order a
+// string set would lose.
 private const val RECENT_EMOJI_SEPARATOR = "\n"
 
 @ContributesBinding(AppScope::class)
@@ -97,6 +99,9 @@ private fun Preferences.toAppSettings(): AppSettings {
         recentEmojis =
             this[RECENT_EMOJIS]?.split(RECENT_EMOJI_SEPARATOR)?.filter { it.isNotEmpty() }
                 ?: defaults.recentEmojis,
+        recentSearches =
+            this[RECENT_SEARCHES]?.split(RECENT_EMOJI_SEPARATOR)?.filter { it.isNotEmpty() }
+                ?: defaults.recentSearches,
     )
 }
 
@@ -116,6 +121,7 @@ private fun MutablePreferences.writeAppSettings(settings: AppSettings) {
     this[REMINDER_ENABLED] = settings.isReminderEnabled
     this[ONBOARDING_COMPLETED] = settings.isOnboardingCompleted
     this[RECENT_EMOJIS] = settings.recentEmojis.joinToString(RECENT_EMOJI_SEPARATOR)
+    this[RECENT_SEARCHES] = settings.recentSearches.joinToString(RECENT_EMOJI_SEPARATOR)
 }
 
 // A null value is stored as an absent key, so "not set" and "never written" read the same.

@@ -23,3 +23,20 @@ fun Media.libraryMonth(): YearMonth =
 /** The month header to put between two tiles of the newest-first library, if any. */
 fun monthHeaderBefore(before: YearMonth?, after: YearMonth?): YearMonth? =
     if (after != null && after != before) after else null
+
+/** How many tiles open each month in the large mosaic: one big tile and two stacked beside it. */
+const val HERO_TILES = 3
+
+/**
+ * The tiles that open the month whose header is at [monthIndex], when the next [HERO_TILES] items
+ * are all tiles of that month; null otherwise, and the grid then shows them as plain cells.
+ */
+fun heroTilesAfter(
+    monthIndex: Int,
+    count: Int,
+    peek: (Int) -> MediaGridItem?,
+): List<MediaGridItem.Tile>? {
+    if (monthIndex + HERO_TILES >= count) return null
+    val tiles = (1..HERO_TILES).map { peek(monthIndex + it) as? MediaGridItem.Tile ?: return null }
+    return tiles
+}

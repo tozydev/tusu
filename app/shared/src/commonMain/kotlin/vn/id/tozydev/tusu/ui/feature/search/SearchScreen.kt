@@ -50,6 +50,7 @@ import vn.id.tozydev.tusu.generated.resources.search_row_media
 import vn.id.tozydev.tusu.ui.component.EmojiBadge
 import vn.id.tozydev.tusu.ui.component.EmptyState
 import vn.id.tozydev.tusu.ui.component.groupedItemShape
+import vn.id.tozydev.tusu.ui.feature.search.component.RecentSearches
 import vn.id.tozydev.tusu.ui.feature.search.component.SearchChip
 import vn.id.tozydev.tusu.ui.feature.search.component.SearchFilterRow
 import vn.id.tozydev.tusu.ui.feature.search.component.SearchResultRow
@@ -66,6 +67,9 @@ class SearchActions(
     val onEmojiToggle: (String) -> Unit,
     val onClear: () -> Unit,
     val onEntryClick: (Uuid) -> Unit,
+    val onSubmit: () -> Unit = {},
+    val onRecentSearch: (String) -> Unit = {},
+    val onClearRecentSearches: () -> Unit = {},
 )
 
 @Composable
@@ -84,6 +88,7 @@ fun SearchScreen(
                 query = state.selection.query,
                 onQueryChange = actions.onQueryChange,
                 onBack = actions.onBack,
+                onSubmit = actions.onSubmit,
             )
             SearchFilters(
                 state = state,
@@ -159,7 +164,13 @@ private fun SearchBody(
 ) {
     val refresh = results.loadState.refresh
     when {
-        state.selection.isIdle -> SearchIdle(modifier)
+        state.selection.isIdle ->
+            SearchIdle(
+                recent = state.recentSearches,
+                onRecent = actions.onRecentSearch,
+                onClearRecent = actions.onClearRecentSearches,
+                modifier = modifier,
+            )
         refresh is LoadState.Error ->
             EmptyState(
                 title = stringResource(Res.string.search_load_error),
@@ -182,14 +193,23 @@ private fun SearchBody(
     }
 }
 
+/** Recent searches as chips, when there are any, over the hint on what search covers. */
 @Composable
-private fun SearchIdle(modifier: Modifier = Modifier) {
-    Text(
-        text = stringResource(Res.string.search_idle_hint),
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = modifier.padding(24.dp),
-    )
+private fun SearchIdle(
+    recent: List<String>,
+    onRecent: (String) -> Unit,
+    onClearRecent: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+        if (recent.isNotEmpty()) RecentSearches(recent, onRecent, onClearRecent)
+        Text(
+            text = stringResource(Res.string.search_idle_hint),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
+        )
+    }
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)

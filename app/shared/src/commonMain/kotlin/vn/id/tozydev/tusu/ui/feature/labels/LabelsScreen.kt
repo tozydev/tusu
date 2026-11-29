@@ -59,6 +59,7 @@ class LabelsActions(
     val onCreateLabel: (name: String, groupId: Uuid?) -> Unit,
     val onUpdateLabel: (Label) -> Unit,
     val onDeleteLabel: (Uuid) -> Unit,
+    val onReorderLabels: (groupId: Uuid?, orderedIds: List<Uuid>) -> Unit = { _, _ -> },
 )
 
 /** The dialog open on the label screen, if any. */
@@ -102,6 +103,7 @@ fun LabelsScreen(state: LabelsUiState, actions: LabelsActions, modifier: Modifie
                             onLabelClick = { dialog = LabelsDialog.EditLabel(it) },
                             onNewLabel = { dialog = LabelsDialog.NewLabel(group.id) },
                             onGroupClick = { dialog = LabelsDialog.EditGroup(group) },
+                            onReorder = { actions.onReorderLabels(group.id, it) },
                         )
                     }
                     item(key = "other") {
@@ -113,6 +115,7 @@ fun LabelsScreen(state: LabelsUiState, actions: LabelsActions, modifier: Modifie
                                     .sortedBy { it.sortOrder },
                             onLabelClick = { dialog = LabelsDialog.EditLabel(it) },
                             onNewLabel = { dialog = LabelsDialog.NewLabel(null) },
+                            onReorder = { actions.onReorderLabels(null, it) },
                         )
                     }
                 }

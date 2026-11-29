@@ -46,6 +46,7 @@ import vn.id.tozydev.tusu.ui.feature.viewer.component.ViewerBackground
 import vn.id.tozydev.tusu.ui.feature.viewer.component.ViewerFilmstrip
 import vn.id.tozydev.tusu.ui.feature.viewer.component.ViewerRoundButton
 import vn.id.tozydev.tusu.ui.feature.viewer.component.ViewerTopBar
+import vn.id.tozydev.tusu.ui.platform.DarkSystemBars
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
 /** Chrome opacity at the end of a dismiss drag; it fades from 1 to this value. */
@@ -69,6 +70,7 @@ fun ViewerScreen(
     time: String? = null,
     caption: (@Composable (Modifier) -> Unit)? = null,
 ) {
+    DarkSystemBars()
     var dismissProgress by remember { mutableFloatStateOf(0f) }
     val chromeAlpha = 1f - (1f - MinChromeAlpha) * dismissProgress
     val chrome = Modifier.graphicsLayer { alpha = chromeAlpha }

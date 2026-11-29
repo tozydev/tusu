@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -40,6 +38,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import vn.id.tozydev.tusu.domain.model.MediaStatus
 import vn.id.tozydev.tusu.domain.model.MediaType
+import vn.id.tozydev.tusu.domain.model.Place
 import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.composer_show_keyboard
 import vn.id.tozydev.tusu.generated.resources.ic_keyboard_24px
@@ -47,6 +46,7 @@ import vn.id.tozydev.tusu.ui.component.EmojiPickerRoute
 import vn.id.tozydev.tusu.ui.component.EntryDatePickerDialog
 import vn.id.tozydev.tusu.ui.component.EntryTimePickerDialog
 import vn.id.tozydev.tusu.ui.component.MediaUi
+import vn.id.tozydev.tusu.ui.component.TonalIconButton
 import vn.id.tozydev.tusu.ui.component.WritingPrompt
 import vn.id.tozydev.tusu.ui.component.labelChipsOf
 import vn.id.tozydev.tusu.ui.feature.composer.component.AttachAction
@@ -77,6 +77,7 @@ fun ComposerScreen(
     actions: ComposerActions,
     modifier: Modifier = Modifier,
     prompt: WritingPrompt? = null,
+    savedPlaces: List<Place> = emptyList(),
 ) {
     var formatOpen by rememberSaveable { mutableStateOf(false) }
     var emojiSheetOpen by rememberSaveable { mutableStateOf(false) }
@@ -143,6 +144,7 @@ fun ComposerScreen(
         onLocationSheetClose = { locationSheetOpen = false },
         onDateDialogClose = { dateDialogOpen = false },
         onTimeDialogClose = { timeDialogOpen = false },
+        savedPlaces = savedPlaces,
     )
 }
 
@@ -269,11 +271,13 @@ private fun ComposerSheets(
     onLocationSheetClose: () -> Unit,
     onDateDialogClose: () -> Unit,
     onTimeDialogClose: () -> Unit,
+    savedPlaces: List<Place>,
 ) {
     if (locationSheetOpen) {
         LocationPicker(
             current = state.location,
             recent = state.recentLocations,
+            saved = savedPlaces,
             onUseCurrent = actions.onUseCurrentLocation,
             onPick = actions.onLocationChange,
             onDismiss = onLocationSheetClose,
@@ -383,17 +387,15 @@ private fun ComposerBottomBar(
                 modifier = modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                IconButton(
+                TonalIconButton(
+                    icon = painterResource(Res.drawable.ic_keyboard_24px),
+                    contentDescription = stringResource(Res.string.composer_show_keyboard),
                     onClick = {
                         focusRequester.requestFocus()
                         keyboard?.show()
                     },
-                ) {
-                    Icon(
-                        painter = painterResource(Res.drawable.ic_keyboard_24px),
-                        contentDescription = stringResource(Res.string.composer_show_keyboard),
-                    )
-                }
+                    modifier = Modifier.padding(start = 8.dp),
+                )
             }
     }
 }

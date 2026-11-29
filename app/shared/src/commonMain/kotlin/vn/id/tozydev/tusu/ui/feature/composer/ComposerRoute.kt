@@ -13,6 +13,7 @@ import vn.id.tozydev.tusu.domain.error.LocationError
 import vn.id.tozydev.tusu.domain.error.MediaError
 import vn.id.tozydev.tusu.domain.model.AppPermission
 import vn.id.tozydev.tusu.ui.component.OnBackgroundEffect
+import vn.id.tozydev.tusu.ui.component.SavedPlacesViewModel
 import vn.id.tozydev.tusu.ui.component.WritingPrompt
 import vn.id.tozydev.tusu.ui.platform.rememberCameraLauncher
 import vn.id.tozydev.tusu.ui.platform.rememberPermissionRequester
@@ -52,6 +53,7 @@ fun ComposerRoute(
         )
     val microphone = rememberPermissionRequester(AppPermission.MICROPHONE)
     val location = rememberPermissionRequester(AppPermission.LOCATION)
+    val savedPlaces = metroViewModel<SavedPlacesViewModel>().places.collectAsStateWithLifecycle()
     ComposerScreen(
         state = state,
         richTextState = viewModel.richTextState,
@@ -99,5 +101,6 @@ fun ComposerRoute(
             ),
         modifier = modifier,
         prompt = prompt,
+        savedPlaces = savedPlaces.value,
     )
 }

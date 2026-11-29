@@ -21,6 +21,7 @@ import vn.id.tozydev.tusu.generated.resources.ic_media_24px
 import vn.id.tozydev.tusu.generated.resources.ic_palette_24px
 import vn.id.tozydev.tusu.generated.resources.ic_sell_24px
 import vn.id.tozydev.tusu.generated.resources.ic_translate_24px
+import vn.id.tozydev.tusu.generated.resources.places_count
 import vn.id.tozydev.tusu.generated.resources.settings_about
 import vn.id.tozydev.tusu.generated.resources.settings_about_summary
 import vn.id.tozydev.tusu.generated.resources.settings_appearance
@@ -62,6 +63,7 @@ fun SettingsScreen(
     onOpenPage: (SettingsPage) -> Unit,
     onOpenLabels: () -> Unit,
     modifier: Modifier = Modifier,
+    placeCount: Int = 0,
 ) {
     val settings = state.settings
     SettingsScaffold(
@@ -103,7 +105,18 @@ fun SettingsScreen(
                         icon = Res.drawable.ic_location_on_24px,
                         tone = { tertiaryTone() },
                         title = stringResource(Res.string.settings_location),
-                        summary = stringResource(settings.locationMode.label),
+                        summary =
+                            listOfNotNull(
+                                    stringResource(settings.locationMode.label),
+                                    if (placeCount > 0) {
+                                        pluralStringResource(
+                                            Res.plurals.places_count,
+                                            placeCount,
+                                            placeCount,
+                                        )
+                                    } else null,
+                                )
+                                .joinToString(" · "),
                         onClick = { onOpenPage(SettingsPage.LOCATION) },
                     ),
                     SettingsEntry(

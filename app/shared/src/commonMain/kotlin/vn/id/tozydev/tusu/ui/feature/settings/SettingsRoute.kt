@@ -10,8 +10,10 @@ import io.github.vinceglb.filekit.dialogs.FileKitType
 import io.github.vinceglb.filekit.dialogs.compose.rememberFilePickerLauncher
 import io.github.vinceglb.filekit.dialogs.compose.rememberFileSaverLauncher
 import org.jetbrains.compose.resources.stringResource
+import vn.id.tozydev.tusu.domain.model.LocationMode
 import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.backup_file_name
+import vn.id.tozydev.tusu.ui.component.SavedPlacesViewModel
 
 /** The main settings list. */
 @Composable
@@ -23,12 +25,14 @@ fun SettingsRoute(
 ) {
     val viewModel = metroViewModel<SettingsViewModel>()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val places = metroViewModel<SavedPlacesViewModel>()
     SettingsScreen(
         state = state,
         onBack = onBack,
         onOpenPage = onOpenPage,
         onOpenLabels = onOpenLabels,
         modifier = modifier,
+        placeCount = places.places.collectAsStateWithLifecycle().value.size,
     )
 }
 
@@ -65,7 +69,7 @@ fun SettingsPageRoute(
                 modifier = modifier,
             )
         SettingsPage.LOCATION ->
-            LocationSettingsScreen(
+            LocationPageRoute(
                 locationMode = settings.locationMode,
                 onBack = onBack,
                 onLocationModeChange = viewModel::onLocationModeChange,
@@ -130,3 +134,27 @@ private fun DataRoute(onBack: () -> Unit, onOpenTrash: () -> Unit, modifier: Mod
 }
 
 private const val BACKUP_EXTENSION = "zip"
+
+/** The location page with the saved places, which have a ViewModel of their own. */
+@Composable
+private fun LocationPageRoute(
+    locationMode: LocationMode,
+    onBack: () -> Unit,
+    onLocationModeChange: (LocationMode) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val places = metroViewModel<SavedPlacesViewModel>()
+    LocationSettingsScreen(
+        locationMode = locationMode,
+        places = places.places.collectAsStateWithLifecycle().value,
+        actions =
+            LocationSettingsActions(
+                onBack = onBack,
+                onLocationModeChange = onLocationModeChange,
+                onAddPlace = places::onAdd,
+                onUpdatePlace = places::onUpdate,
+                onDeletePlace = places::onDelete,
+            ),
+        modifier = modifier,
+    )
+}

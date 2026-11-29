@@ -22,6 +22,7 @@ fun LabelsRoute(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 onCreateLabel = viewModel::onCreateLabel,
                 onUpdateLabel = viewModel::onUpdateLabel,
                 onDeleteLabel = viewModel::onDeleteLabel,
+                onReorderLabels = viewModel::onReorderLabels,
             ),
         modifier = modifier,
     )
