@@ -256,6 +256,7 @@
     <string name="timeline_day_more_emojis">+%1$d</string>
     <string name="timeline_change_emoji">Đổi emoji</string>
     <string name="timeline_more_photos">+%1$d</string>
+    <string name="timeline_read_more">Xem thêm</string>
     <!-- Settings -->
     <string name="settings_title">Cài đặt</string>
     <string name="settings_group_display">Hiển thị</string>

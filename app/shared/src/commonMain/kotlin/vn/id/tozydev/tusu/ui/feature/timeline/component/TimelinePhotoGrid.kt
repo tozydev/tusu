@@ -33,10 +33,13 @@ private val GridGap = 4.dp
 private val Outer = 20.dp
 private val Inner = 6.dp
 private val MosaicHeight = 168.dp
+private val AlbumTopHeight = 150.dp
+private val AlbumBottomHeight = 96.dp
 private const val DefaultRatio = 4f / 3f
 private const val MinRatio = 0.75f
 private const val MaxRatio = 1.6f
 private const val MosaicCells = 3
+private const val AlbumCells = 5
 
 /** How the feed lays out an entry's photos. */
 sealed interface PhotoGridLayout {
@@ -46,13 +49,18 @@ sealed interface PhotoGridLayout {
 
     /** One large photo on the left and two stacked on the right; the last counts [hidden]. */
     data class Mosaic(val hidden: Int) : PhotoGridLayout
+
+    /** A wide photo and one more on top, three below; the last counts [hidden]. */
+    data class Album(val hidden: Int) : PhotoGridLayout
 }
 
-internal fun photoGridLayout(count: Int): PhotoGridLayout? =
+/** [album] is for a card of photos alone, which has room for five of them. */
+internal fun photoGridLayout(count: Int, album: Boolean = false): PhotoGridLayout? =
     when {
         count <= 0 -> null
         count == 1 -> PhotoGridLayout.Single
         count == 2 -> PhotoGridLayout.Pair
+        album && count >= AlbumCells -> PhotoGridLayout.Album(hidden = count - AlbumCells)
         else -> PhotoGridLayout.Mosaic(hidden = count - MosaicCells)
     }
 
@@ -67,56 +75,130 @@ internal fun singlePhotoAspectRatio(width: Int?, height: Int?): Float =
     }
 
 /**
- * The photos of one entry as the design's mosaic: the outer corners of the group are round and the
- * inner ones tight. [outer] matches the card the grid sits in.
+ * The photos of one entry as the design's mosaic: the outer corners of the group follow the card
+ * ([top] and [bottom]) and the inner ones are tight. [album] lays out a card of photos alone, where
+ * a single photo gets a fixed [singleHeight] and five or more make an album.
  */
 @Composable
-fun TimelinePhotoGrid(photos: List<MediaUi>, modifier: Modifier = Modifier, outer: Dp = Outer) {
-    when (val layout = photoGridLayout(photos.size)) {
+fun TimelinePhotoGrid(
+    photos: List<MediaUi>,
+    modifier: Modifier = Modifier,
+    top: Dp = Outer,
+    bottom: Dp = Outer,
+    album: Boolean = false,
+    singleHeight: Dp? = null,
+) {
+    when (val layout = photoGridLayout(photos.size, album)) {
         null -> Unit
         PhotoGridLayout.Single -> {
             val photo = photos.first()
-            PhotoTile(
-                photo = photo,
-                shape = RoundedCornerShape(outer),
-                modifier = modifier.fillMaxWidth(),
-                aspectRatio = singlePhotoAspectRatio(photo.width, photo.height),
-            )
+            val shape = corners(top, top, bottom, bottom)
+            if (singleHeight != null) {
+                PhotoTile(photo, shape, modifier.fillMaxWidth().height(singleHeight), null)
+            } else {
+                PhotoTile(
+                    photo = photo,
+                    shape = shape,
+                    modifier = modifier.fillMaxWidth(),
+                    aspectRatio = singlePhotoAspectRatio(photo.width, photo.height),
+                )
+            }
         }
         PhotoGridLayout.Pair ->
-            Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(GridGap)) {
-                PhotoTile(photos[0], corners(outer, Inner, Inner, outer), Modifier.weight(1f))
-                PhotoTile(photos[1], corners(Inner, outer, outer, Inner), Modifier.weight(1f))
+            Row(
+                modifier.fillMaxWidth().height(MosaicHeight),
+                horizontalArrangement = Arrangement.spacedBy(GridGap),
+            ) {
+                val cell = Modifier.weight(1f).fillMaxHeight()
+                PhotoTile(photos[0], corners(top, Inner, Inner, bottom), cell, aspectRatio = null)
+                PhotoTile(photos[1], corners(Inner, top, bottom, Inner), cell, aspectRatio = null)
             }
-        is PhotoGridLayout.Mosaic -> Mosaic(photos, layout.hidden, outer, modifier)
+        is PhotoGridLayout.Mosaic -> Mosaic(photos, layout.hidden, top, bottom, modifier)
+        is PhotoGridLayout.Album -> Album(photos, layout.hidden, top, bottom, modifier)
     }
 }
 
 @Composable
-private fun Mosaic(photos: List<MediaUi>, hidden: Int, outer: Dp, modifier: Modifier) {
+private fun Mosaic(photos: List<MediaUi>, hidden: Int, top: Dp, bottom: Dp, modifier: Modifier) {
     Row(
         modifier.fillMaxWidth().height(MosaicHeight),
         horizontalArrangement = Arrangement.spacedBy(GridGap),
     ) {
         PhotoTile(
             photo = photos[0],
-            shape = corners(outer, Inner, Inner, outer),
+            shape = corners(top, Inner, Inner, bottom),
             modifier = Modifier.weight(1f).fillMaxHeight(),
             aspectRatio = null,
         )
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GridGap)) {
             PhotoTile(
                 photo = photos[1],
-                shape = corners(Inner, outer, Inner, Inner),
+                shape = corners(Inner, top, Inner, Inner),
                 modifier = Modifier.weight(1f).fillMaxWidth(),
                 aspectRatio = null,
             )
-            val lastShape = corners(Inner, Inner, outer, Inner)
-            Box(Modifier.weight(1f).fillMaxWidth()) {
-                PhotoTile(photos[2], lastShape, Modifier.matchParentSize(), aspectRatio = null)
-                if (hidden > 0) OverflowScrim(hidden, lastShape, Modifier.matchParentSize())
-            }
+            CountedTile(
+                photos[2],
+                corners(Inner, Inner, bottom, Inner),
+                hidden,
+                Modifier.weight(1f),
+            )
         }
+    }
+}
+
+@Composable
+private fun Album(photos: List<MediaUi>, hidden: Int, top: Dp, bottom: Dp, modifier: Modifier) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(GridGap)) {
+        Row(
+            Modifier.fillMaxWidth().height(AlbumTopHeight),
+            horizontalArrangement = Arrangement.spacedBy(GridGap),
+        ) {
+            PhotoTile(
+                photo = photos[0],
+                shape = corners(top, Inner, Inner, Inner),
+                modifier = Modifier.weight(2f).fillMaxHeight(),
+                aspectRatio = null,
+            )
+            PhotoTile(
+                photo = photos[1],
+                shape = corners(Inner, top, Inner, Inner),
+                modifier = Modifier.weight(1f).fillMaxHeight(),
+                aspectRatio = null,
+            )
+        }
+        Row(
+            Modifier.fillMaxWidth().height(AlbumBottomHeight),
+            horizontalArrangement = Arrangement.spacedBy(GridGap),
+        ) {
+            PhotoTile(
+                photo = photos[2],
+                shape = corners(Inner, Inner, Inner, bottom),
+                modifier = Modifier.weight(1f).fillMaxHeight(),
+                aspectRatio = null,
+            )
+            PhotoTile(
+                photo = photos[3],
+                shape = RoundedCornerShape(Inner),
+                modifier = Modifier.weight(1f).fillMaxHeight(),
+                aspectRatio = null,
+            )
+            CountedTile(
+                photos[4],
+                corners(Inner, Inner, bottom, Inner),
+                hidden,
+                Modifier.weight(1f),
+            )
+        }
+    }
+}
+
+/** A cell that may carry a "+N" scrim for the photos left out. */
+@Composable
+private fun CountedTile(photo: MediaUi, shape: Shape, hidden: Int, modifier: Modifier) {
+    Box(modifier.fillMaxWidth().fillMaxHeight()) {
+        PhotoTile(photo, shape, Modifier.matchParentSize(), aspectRatio = null)
+        if (hidden > 0) OverflowScrim(hidden, shape, Modifier.matchParentSize())
     }
 }
 
@@ -137,7 +219,7 @@ private fun PhotoTile(
         status = photo.status,
         shape = shape,
         modifier = modifier,
-        // Mosaic cells take their size from the row, so they pass no ratio.
+        // Grid cells take their size from the rows, so they pass no ratio.
         aspectRatio = aspectRatio,
     )
 }
@@ -173,4 +255,10 @@ private fun TimelinePhotoGridTwoPreview() {
 @Composable
 private fun TimelinePhotoGridSevenPreview() {
     AppTheme { TimelinePhotoGrid(photos = samplePhotos(7)) }
+}
+
+@Preview
+@Composable
+private fun TimelinePhotoGridAlbumPreview() {
+    AppTheme { TimelinePhotoGrid(photos = samplePhotos(12), album = true) }
 }

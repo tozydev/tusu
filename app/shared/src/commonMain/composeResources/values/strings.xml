@@ -258,6 +258,7 @@
     <string name="timeline_day_more_emojis">+%1$d</string>
     <string name="timeline_change_emoji">Change emoji</string>
     <string name="timeline_more_photos">+%1$d</string>
+    <string name="timeline_read_more">Read more</string>
     <!-- Settings -->
     <string name="settings_title">Settings</string>
     <string name="settings_group_display">Display</string>

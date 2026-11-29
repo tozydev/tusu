@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
@@ -202,8 +201,9 @@ private fun TimelineList(
                             onClick = { onEntryClick(row.entry.id) },
                             onLongClick = { onEntryLongClick(row.entry) },
                             labelGroups = labelGroups,
-                            shape = dayCardShape(first, last),
-                            modifier = Modifier.padding(bottom = if (last) 16.dp else 4.dp),
+                            first = first,
+                            last = last,
+                            modifier = Modifier.padding(bottom = if (last) 8.dp else 4.dp),
                         )
                     }
                 }
@@ -327,14 +327,3 @@ private fun previewDayEmojis(): Map<LocalDate, List<String>> =
     sampleTimelineEntries()
         .groupBy { it.localDate }
         .mapValues { (_, entries) -> entries.mapNotNull { it.emoji } }
-
-private val CardOuter = 28.dp
-private val CardInner = 8.dp
-
-private fun dayCardShape(first: Boolean, last: Boolean) =
-    RoundedCornerShape(
-        topStart = if (first) CardOuter else CardInner,
-        topEnd = if (first) CardOuter else CardInner,
-        bottomEnd = if (last) CardOuter else CardInner,
-        bottomStart = if (last) CardOuter else CardInner,
-    )

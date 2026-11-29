@@ -35,7 +35,9 @@ internal data class PlannedEntry(
 
 private const val SEED = 20_261_115L
 internal const val SAMPLE_DAYS = 365
-private const val MEDIA_ONLY_ENTRIES = 2
+// Enough photo-only entries that the feed shows a lone photo, a mosaic and an album.
+private const val MEDIA_ONLY_ENTRIES = 5
+private const val MAX_MEDIA_ONLY_PHOTOS = 8
 
 private const val EMOJI_PERCENT = 40
 private const val LABELED_PERCENT = 50
@@ -85,7 +87,8 @@ internal fun planSampleEntries(labelCount: Int, images: List<SampleImage>): List
         val emoji = SampleContent.emoji.random(random).takeIf { random.chance(EMOJI_PERCENT) }
         val location = if (random.chance(LOCATED_PERCENT)) random.pickLocation() else null
         val labelSlots =
-            if (labelCount > 0 && random.chance(LABELED_PERCENT)) {
+            // Photos alone stay unlabelled, so they show as photo cards in the feed.
+            if (!isMediaOnly && labelCount > 0 && random.chance(LABELED_PERCENT)) {
                 random.pickLabelSlots(labelCount)
             } else {
                 emptyList()
@@ -93,7 +96,7 @@ internal fun planSampleEntries(labelCount: Int, images: List<SampleImage>): List
         val photoCount =
             when {
                 images.isEmpty() -> 0
-                isMediaOnly -> random.nextInt(1, 4)
+                isMediaOnly -> random.nextInt(1, MAX_MEDIA_ONLY_PHOTOS + 1)
                 random.chance(PHOTO_PERCENT) -> random.pickPhotoCount()
                 else -> 0
             }

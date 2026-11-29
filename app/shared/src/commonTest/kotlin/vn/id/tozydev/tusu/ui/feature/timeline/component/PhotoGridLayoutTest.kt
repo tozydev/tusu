@@ -20,5 +20,11 @@ class PhotoGridLayoutTest :
                 photoGridLayout(4) shouldBe PhotoGridLayout.Mosaic(hidden = 1)
                 photoGridLayout(8) shouldBe PhotoGridLayout.Mosaic(hidden = 5)
             }
+
+            test("an album of photos alone shows five cells from five photos on") {
+                photoGridLayout(4, album = true) shouldBe PhotoGridLayout.Mosaic(hidden = 1)
+                photoGridLayout(5, album = true) shouldBe PhotoGridLayout.Album(hidden = 0)
+                photoGridLayout(12, album = true) shouldBe PhotoGridLayout.Album(hidden = 7)
+            }
         },
     )

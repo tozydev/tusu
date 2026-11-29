@@ -24,6 +24,7 @@ fun RichTextContent(
     modifier: Modifier = Modifier,
     maxLines: Int = Int.MAX_VALUE,
     style: TextStyle = MaterialTheme.typography.bodyLarge,
+    onOverflowChange: ((Boolean) -> Unit)? = null,
 ) {
     val text =
         remember(body, fallbackText) {
@@ -39,6 +40,7 @@ fun RichTextContent(
         style = style,
         maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,
+        onTextLayout = { result -> onOverflowChange?.invoke(result.hasVisualOverflow) },
     )
 }
 
