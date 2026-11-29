@@ -34,9 +34,9 @@ import vn.id.tozydev.tusu.ui.theme.AppTheme
 private const val NoEmojiMark = "•"
 
 /**
- * One day of the month grid as a tile: the day number over the emoji of its latest entry. Days
- * with entries sit on a tonal tile, today on a warm one, and the selected day turns into a filled
- * pill. Future days are dimmed.
+ * One day of the month grid as a tile: the day number over the emoji of its latest entry. Days with
+ * entries sit on a tonal tile, today on a warm one, and the selected day turns into a filled pill.
+ * Future days are dimmed.
  */
 @Composable
 fun CalendarDayCell(

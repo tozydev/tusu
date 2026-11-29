@@ -11,9 +11,10 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import vn.id.tozydev.tusu.domain.model.MediaType
+import vn.id.tozydev.tusu.domain.repository.EntryRepository
 import vn.id.tozydev.tusu.domain.repository.MediaFileStore
 import vn.id.tozydev.tusu.domain.repository.MediaRepository
 import vn.id.tozydev.tusu.ui.component.toUi
@@ -23,6 +24,7 @@ import vn.id.tozydev.tusu.ui.component.toUi
 @Inject
 class ViewerViewModel(
     private val mediaRepository: MediaRepository,
+    private val entryRepository: EntryRepository,
     private val files: MediaFileStore,
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(ViewerUiState())
@@ -37,10 +39,12 @@ class ViewerViewModel(
         boundEntryId = entryId
         observation?.cancel()
         observation = viewModelScope.launch {
-            mediaRepository
-                .observeEntryMedia(entryId)
-                .map { media ->
+            combine(
+                    mediaRepository.observeEntryMedia(entryId),
+                    entryRepository.observeEntry(entryId),
+                ) { media, entry ->
                     ViewerUiState(
+                        entry = entry,
                         isLoading = false,
                         photos =
                             media

@@ -61,6 +61,9 @@ class AppDateTimeFormatter(
         }
     }
 
+    /** Weekday, day and month name, for example "Thứ Năm, 12 tháng 11". */
+    fun longDay(date: LocalDate): String = render(names.longDayPattern, date)
+
     /** Weekday and date, with the year only outside this year: "Thứ Năm, 12/11". */
     context(clock: Clock, timeZone: TimeZone)
     fun weekdayDate(date: LocalDate): String {

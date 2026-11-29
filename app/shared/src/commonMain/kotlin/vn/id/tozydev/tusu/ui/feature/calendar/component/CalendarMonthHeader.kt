@@ -31,8 +31,8 @@ import vn.id.tozydev.tusu.ui.component.TonalIconButton
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
 /**
- * The [year] in small type over the big [month] name, and the previous and next buttons joined
- * as one group. Tapping the title opens the month picker.
+ * The [year] in small type over the big [month] name, and the previous and next buttons joined as
+ * one group. Tapping the title opens the month picker.
  */
 @Composable
 fun CalendarMonthHeader(

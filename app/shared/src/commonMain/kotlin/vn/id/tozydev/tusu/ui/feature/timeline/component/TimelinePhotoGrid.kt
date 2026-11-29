@@ -67,8 +67,8 @@ internal fun singlePhotoAspectRatio(width: Int?, height: Int?): Float =
     }
 
 /**
- * The photos of one entry as the design's mosaic: the outer corners of the group are round and
- * the inner ones tight. [outer] matches the card the grid sits in.
+ * The photos of one entry as the design's mosaic: the outer corners of the group are round and the
+ * inner ones tight. [outer] matches the card the grid sits in.
  */
 @Composable
 fun TimelinePhotoGrid(photos: List<MediaUi>, modifier: Modifier = Modifier, outer: Dp = Outer) {

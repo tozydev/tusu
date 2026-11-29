@@ -57,9 +57,9 @@ private const val MaxThumbs = 3
 private val ThumbSize = 64.dp
 
 /**
- * One entry of the selected day as a compact card: emoji, time and place, the start of the text,
- * a few photo thumbnails, the first voice note and the labels. The text shows more lines while
- * the panel is [expanded]. The whole card opens the entry.
+ * One entry of the selected day as a compact card: emoji, time and place, the start of the text, a
+ * few photo thumbnails, the first voice note and the labels. The text shows more lines while the
+ * panel is [expanded]. The whole card opens the entry.
  */
 @Composable
 fun CalendarEntryRow(
@@ -72,9 +72,10 @@ fun CalendarEntryRow(
 ) {
     val entry = item.entry
     val formatter = LocalAppDateTimeFormatter.current
-    val time = remember(entry.occurredAt, entry.timeZone) {
-        context(entry.timeZone) { formatter.time(entry.occurredAt) }
-    }
+    val time =
+        remember(entry.occurredAt, entry.timeZone) {
+            context(entry.timeZone) { formatter.time(entry.occurredAt) }
+        }
     Surface(
         onClick = onClick,
         shape = shape,
@@ -188,7 +189,9 @@ private fun VoiceChip(voice: MediaUi) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Box(
-                Modifier.size(28.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary),
+                Modifier.size(28.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.primary),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(

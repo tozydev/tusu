@@ -5,8 +5,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -18,8 +21,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import vn.id.tozydev.tusu.generated.resources.Res
+import vn.id.tozydev.tusu.generated.resources.ic_timeline_24px
 import vn.id.tozydev.tusu.generated.resources.media_open_entry
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
@@ -34,28 +40,48 @@ fun LibraryCaption(
     modifier: Modifier = Modifier,
 ) {
     Surface(
-        shape = RoundedCornerShape(24.dp),
-        color = Color.Black.copy(alpha = 0.6f),
+        shape = RoundedCornerShape(28.dp),
+        color = ViewerSurface,
         contentColor = Color.White,
         modifier = modifier.fillMaxWidth(),
     ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(
+            Modifier.padding(start = 16.dp, end = 14.dp, top = 14.dp, bottom = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
             if (emoji != null || text.isNotBlank()) {
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.Top,
                 ) {
-                    emoji?.let { Text(text = it, style = MaterialTheme.typography.titleMedium) }
+                    emoji?.let { Text(text = it, fontSize = 22.sp) }
                     Text(
                         text = text,
                         style = MaterialTheme.typography.bodyMedium,
+                        color = Color.White.copy(alpha = 0.92f),
                         maxLines = MaxCaptionLines,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
-            FilledTonalButton(onClick = onOpenEntry, modifier = Modifier.align(Alignment.End)) {
-                Text(stringResource(Res.string.media_open_entry), fontWeight = FontWeight.Bold)
+            FilledTonalButton(
+                onClick = onOpenEntry,
+                colors =
+                    ButtonDefaults.filledTonalButtonColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    ),
+            ) {
+                Icon(
+                    painter = painterResource(Res.drawable.ic_timeline_24px),
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Text(
+                    stringResource(Res.string.media_open_entry),
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(start = 8.dp),
+                )
             }
         }
     }

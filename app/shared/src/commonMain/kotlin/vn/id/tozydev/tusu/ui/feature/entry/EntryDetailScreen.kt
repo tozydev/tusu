@@ -4,17 +4,18 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -32,14 +33,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.toLocalDateTime
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
 import vn.id.tozydev.tusu.domain.model.LabelGroup
-import vn.id.tozydev.tusu.generated.resources.Res
-import vn.id.tozydev.tusu.generated.resources.entry_more_actions
-import vn.id.tozydev.tusu.generated.resources.ic_more_vert_24px
 import vn.id.tozydev.tusu.ui.component.DateTimePickerDialog
 import vn.id.tozydev.tusu.ui.component.LabelChip
 import vn.id.tozydev.tusu.ui.component.LocationCard
@@ -79,24 +76,21 @@ fun EntryDetailScreen(
     // Past the carousel the top bar takes over the emoji and date, and the photos shrink to tiles.
     val collapsed by remember { derivedStateOf { scrollState.value > collapseAt } }
     val dateTime = entryDateTime(state)
-    Surface(modifier = modifier.fillMaxSize()) {
+    Surface(
+        modifier = modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+    ) {
         Column(Modifier.fillMaxSize().safeDrawingPadding()) {
+            val ready = !state.isLoading && !state.isGone
             EntryDetailTopBar(
                 onBack = onBack,
                 title =
                     if (collapsed && dateTime != null) {
                         { CollapsedTitle(emoji = state.emoji, dateTime = dateTime) }
                     } else null,
-            ) {
-                if (!state.isLoading && !state.isGone) {
-                    IconButton(onClick = { moreOpen = true }) {
-                        Icon(
-                            painter = painterResource(Res.drawable.ic_more_vert_24px),
-                            contentDescription = stringResource(Res.string.entry_more_actions),
-                        )
-                    }
-                }
-            }
+                onEdit = if (ready) onEditClick else null,
+                onMore = if (ready) ({ moreOpen = true }) else null,
+            )
             when {
                 state.isLoading -> EntryDetailLoading(Modifier.weight(1f))
                 // The route closes the screen once the entry is gone.
@@ -107,7 +101,6 @@ fun EntryDetailScreen(
                     }
                     EntryDetailContent(
                         state = state,
-                        dateTime = dateTime,
                         scrollState = scrollState,
                         labelGroups = labelGroups,
                         onPhotoClick = onPhotoClick,
@@ -173,21 +166,44 @@ private fun EntryDetailLoading(modifier: Modifier = Modifier) {
 @Composable
 private fun EntryDetailContent(
     state: EntryDetailUiState,
-    dateTime: String?,
     scrollState: ScrollState,
     labelGroups: List<LabelGroup>,
     onPhotoClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(
-        modifier = modifier.fillMaxWidth().verticalScroll(scrollState),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        if (state.photos.isNotEmpty()) {
-            EntryPhotoCarousel(photos = state.photos, onPhotoClick = onPhotoClick)
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val viewport = maxHeight
+        Column(modifier = Modifier.fillMaxWidth().verticalScroll(scrollState)) {
+            if (state.photos.isNotEmpty()) {
+                EntryPhotoCarousel(
+                    photos = state.photos,
+                    onPhotoClick = onPhotoClick,
+                    modifier = Modifier.padding(top = 4.dp),
+                )
+            }
+            // The text sits on a raised panel; it fills the rest of the screen so it never floats.
+            Surface(
+                shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                modifier =
+                    Modifier.fillMaxWidth()
+                        .padding(top = if (state.photos.isNotEmpty()) 12.dp else 4.dp)
+                        .heightIn(min = viewport),
+            ) {
+                EntryDetailBody(state = state, labelGroups = labelGroups)
+            }
         }
-        if (dateTime != null) {
-            EntryDetailHeader(dateTime = dateTime, emoji = state.emoji)
+    }
+}
+
+@Composable
+private fun EntryDetailBody(state: EntryDetailUiState, labelGroups: List<LabelGroup>) {
+    Column(
+        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 40.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp),
+    ) {
+        entryHeaderLines(state)?.let { (day, timeAndYear) ->
+            EntryDetailHeader(day = day, timeAndYear = timeAndYear, emoji = state.emoji)
         }
         if (state.labels.isNotEmpty()) {
             val otherColor = MaterialTheme.colorScheme.outline
@@ -196,25 +212,20 @@ private fun EntryDetailContent(
                     labelChipsOf(state.labels, labelGroups, otherColor)
                 }
             FlowRow(
-                modifier = Modifier.padding(horizontal = 20.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 chips.forEach { LabelChip(it) }
             }
         }
-        if (state.voices.isNotEmpty()) {
-            EntryVoiceGroup(
-                voices = state.voices,
-                modifier = Modifier.padding(horizontal = 20.dp),
-            )
-        }
+        if (state.voices.isNotEmpty()) EntryVoiceGroup(voices = state.voices)
         // Empty text is hidden completely; textPlain is derived from the body on save.
         if (state.textPlain.isNotBlank()) {
             RichTextContent(
                 body = state.body,
                 fallbackText = state.textPlain,
-                modifier = Modifier.padding(horizontal = 20.dp),
+                style =
+                    MaterialTheme.typography.bodyLarge.copy(fontSize = 17.sp, lineHeight = 28.sp),
             )
         }
         state.location?.let { location ->
@@ -223,10 +234,20 @@ private fun EntryDetailContent(
                 address = location.address,
                 mapSnapshotPath = location.mapSnapshotPath,
                 hasCoordinates = location.coordinates != null,
-                modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
             )
         }
     }
+}
+
+/** "Thứ Năm, 12 tháng 11" and "07:15 · 2026", in the zone the entry was written in. */
+@Composable
+private fun entryHeaderLines(state: EntryDetailUiState): Pair<String, String>? {
+    val formatter = LocalAppDateTimeFormatter.current
+    val occurredAt = state.occurredAt ?: return null
+    val timeZone = state.timeZone ?: return null
+    val date = occurredAt.toLocalDateTime(timeZone).date
+    return formatter.longDay(date) to
+        "${context(timeZone) { formatter.time(occurredAt) }} · ${date.year}"
 }
 
 @Preview

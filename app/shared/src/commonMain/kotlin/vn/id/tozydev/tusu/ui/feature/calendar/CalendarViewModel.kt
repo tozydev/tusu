@@ -55,7 +55,10 @@ class CalendarViewModel(
                     // The month flow can run ahead of its days for a moment; keep them matched.
                     days = days.filter { it.date.yearMonth == month }.associateBy { it.date },
                     dayEntries =
-                        entries.filter { !it.isDeleted }.reversed().map { it.toCalendarEntry(files) },
+                        entries
+                            .filter { !it.isDeleted }
+                            .reversed()
+                            .map { it.toCalendarEntry(files) },
                     labelGroups = groups,
                 )
             }

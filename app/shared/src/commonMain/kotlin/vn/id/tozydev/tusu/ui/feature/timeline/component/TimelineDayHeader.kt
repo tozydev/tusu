@@ -36,7 +36,10 @@ fun TimelineDayHeader(
     emojis: List<String>,
     modifier: Modifier = Modifier,
 ) {
-    Surface(modifier = modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surfaceContainerLow) {
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+    ) {
         Row(
             modifier =
                 Modifier.fillMaxWidth()
@@ -75,9 +78,7 @@ private fun DayEmojis(emojis: List<String>, modifier: Modifier = Modifier) {
             horizontalArrangement = Arrangement.spacedBy(2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            emojis.take(MaxHeaderEmojis).forEach { emoji ->
-                Text(text = emoji, fontSize = 18.sp)
-            }
+            emojis.take(MaxHeaderEmojis).forEach { emoji -> Text(text = emoji, fontSize = 18.sp) }
             val hidden = emojis.size - MaxHeaderEmojis
             if (hidden > 0) {
                 Text(

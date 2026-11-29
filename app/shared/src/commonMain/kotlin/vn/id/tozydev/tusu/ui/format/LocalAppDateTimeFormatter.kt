@@ -15,6 +15,7 @@ import vn.id.tozydev.tusu.generated.resources.date_months_short
 import vn.id.tozydev.tusu.generated.resources.date_pattern_day_header
 import vn.id.tozydev.tusu.generated.resources.date_pattern_day_header_with_year
 import vn.id.tozydev.tusu.generated.resources.date_pattern_full_date_time
+import vn.id.tozydev.tusu.generated.resources.date_pattern_long_day
 import vn.id.tozydev.tusu.generated.resources.date_pattern_month_title
 import vn.id.tozydev.tusu.generated.resources.date_pm
 import vn.id.tozydev.tusu.generated.resources.date_today
@@ -45,6 +46,7 @@ fun rememberAppDateTimeFormatter(
             dayHeaderWithYearPattern = stringResource(Res.string.date_pattern_day_header_with_year),
             monthTitlePattern = stringResource(Res.string.date_pattern_month_title),
             fullDateTimePattern = stringResource(Res.string.date_pattern_full_date_time),
+            longDayPattern = stringResource(Res.string.date_pattern_long_day),
         )
     return remember(names, timeFormat, dateFormat) {
         AppDateTimeFormatter(names, timeFormat, dateFormat)

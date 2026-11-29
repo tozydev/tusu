@@ -19,6 +19,8 @@ data class DateTimeNames(
     val dayHeaderWithYearPattern: String,
     val monthTitlePattern: String,
     val fullDateTimePattern: String,
+    /** Weekday, day and month name without the year, for the entry detail header. */
+    val longDayPattern: String = "{weekday}, {day} {monthName}",
 ) {
     init {
         require(weekdays.size == 7) { "Expected 7 weekday names, got ${weekdays.size}" }

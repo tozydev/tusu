@@ -28,11 +28,14 @@ fun LibraryViewerRoute(
         remember(state.isLoading) {
             state.photos.indexOfFirst { it.id == mediaId }.coerceAtLeast(0)
         }
+    val title = viewerTitleOf(entry)
     ViewerScreen(
         state = state,
         startIndex = startIndex,
         onClose = onClose,
         onPageChange = viewModel::onPageChange,
+        title = title.day,
+        time = title.time,
         caption = { captionModifier ->
             entry?.let { current ->
                 LibraryCaption(

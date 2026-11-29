@@ -19,5 +19,13 @@ fun ViewerRoute(
     val viewModel = metroViewModel<ViewerViewModel>()
     LaunchedEffect(entryId) { viewModel.bind(entryId) }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    ViewerScreen(state = state, startIndex = startIndex, onClose = onClose, modifier = modifier)
+    val title = viewerTitleOf(state.entry)
+    ViewerScreen(
+        state = state,
+        startIndex = startIndex,
+        onClose = onClose,
+        title = title.day,
+        time = title.time,
+        modifier = modifier,
+    )
 }

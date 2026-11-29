@@ -71,13 +71,14 @@ fun TimelineEntryRow(
             context(entry.timeZone) { formatter.time(entry.occurredAt) }
         }
     val photosOnly =
-        entry.textPlain.isBlank() && voices.isEmpty() && photos.isNotEmpty() &&
+        entry.textPlain.isBlank() &&
+            voices.isEmpty() &&
+            photos.isNotEmpty() &&
             entry.labels.isEmpty()
     Surface(
         shape = shape,
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
-        modifier =
-            modifier.fillMaxWidth().padding(horizontal = 12.dp),
+        modifier = modifier.fillMaxWidth().padding(horizontal = 12.dp),
     ) {
         val clickable =
             Modifier.combinedClickable(

@@ -78,7 +78,10 @@ fun CalendarScreen(
         }
     }
     var picking by rememberSaveable { mutableStateOf(false) }
-    Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surfaceContainerLow) {
+    Surface(
+        modifier = modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+    ) {
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             CalendarMonthHeader(
                 year = state.month.year.toString(),
@@ -166,7 +169,8 @@ private fun CalendarDayList(
                     )
                 }
             }
-            itemsIndexed(state.dayEntries, key = { _, it -> it.entry.id.toString() }) { index, item ->
+            itemsIndexed(state.dayEntries, key = { _, it -> it.entry.id.toString() }) { index, item
+                ->
                 CalendarEntryRow(
                     item = item,
                     labelGroups = state.labelGroups,
