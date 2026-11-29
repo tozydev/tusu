@@ -1,18 +1,21 @@
 package vn.id.tozydev.tusu.ui.feature.labels
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,11 +34,13 @@ import vn.id.tozydev.tusu.domain.model.LabelGroup
 import vn.id.tozydev.tusu.domain.model.LabelSelection
 import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.action_back
+import vn.id.tozydev.tusu.generated.resources.ic_add_24px
 import vn.id.tozydev.tusu.generated.resources.ic_arrow_back_24px
 import vn.id.tozydev.tusu.generated.resources.label_delete_confirm
 import vn.id.tozydev.tusu.generated.resources.label_group_delete_confirm
 import vn.id.tozydev.tusu.generated.resources.labels_add_group
 import vn.id.tozydev.tusu.generated.resources.labels_title
+import vn.id.tozydev.tusu.ui.component.TonalIconButton
 import vn.id.tozydev.tusu.ui.feature.labels.component.ConfirmDeleteDialog
 import vn.id.tozydev.tusu.ui.feature.labels.component.GroupColors
 import vn.id.tozydev.tusu.ui.feature.labels.component.GroupForm
@@ -76,33 +81,51 @@ private sealed interface LabelsDialog {
 fun LabelsScreen(state: LabelsUiState, actions: LabelsActions, modifier: Modifier = Modifier) {
     var dialog by remember { mutableStateOf<LabelsDialog?>(null) }
     val liveGroupIds = state.groups.map { it.id }.toSet()
-    Surface(modifier = modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize().safeDrawingPadding()) {
-            LabelsTopBar(onBack = actions.onBack, onNewGroup = { dialog = LabelsDialog.NewGroup })
-            LazyColumn(Modifier.fillMaxSize()) {
-                items(state.groups, key = { it.id.toString() }) { group ->
-                    LabelGroupSection(
-                        group = group,
-                        labels =
-                            state.labels
-                                .filter { it.groupId == group.id }
-                                .sortedBy { it.sortOrder },
-                        onLabelClick = { dialog = LabelsDialog.EditLabel(it) },
-                        onNewLabel = { dialog = LabelsDialog.NewLabel(group.id) },
-                        onGroupClick = { dialog = LabelsDialog.EditGroup(group) },
-                    )
+    Surface(
+        modifier = modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+    ) {
+        Box(Modifier.fillMaxSize().safeDrawingPadding()) {
+            Column(Modifier.fillMaxSize()) {
+                LabelsTopBar(onBack = actions.onBack)
+                LazyColumn(
+                    Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(bottom = 104.dp),
+                ) {
+                    items(state.groups, key = { it.id.toString() }) { group ->
+                        LabelGroupSection(
+                            group = group,
+                            labels =
+                                state.labels
+                                    .filter { it.groupId == group.id }
+                                    .sortedBy { it.sortOrder },
+                            onLabelClick = { dialog = LabelsDialog.EditLabel(it) },
+                            onNewLabel = { dialog = LabelsDialog.NewLabel(group.id) },
+                            onGroupClick = { dialog = LabelsDialog.EditGroup(group) },
+                        )
+                    }
+                    item(key = "other") {
+                        LabelGroupSection(
+                            group = null,
+                            labels =
+                                state.labels
+                                    .filter { it.groupId == null || it.groupId !in liveGroupIds }
+                                    .sortedBy { it.sortOrder },
+                            onLabelClick = { dialog = LabelsDialog.EditLabel(it) },
+                            onNewLabel = { dialog = LabelsDialog.NewLabel(null) },
+                        )
+                    }
                 }
-                item(key = "other") {
-                    LabelGroupSection(
-                        group = null,
-                        labels =
-                            state.labels
-                                .filter { it.groupId == null || it.groupId !in liveGroupIds }
-                                .sortedBy { it.sortOrder },
-                        onLabelClick = { dialog = LabelsDialog.EditLabel(it) },
-                        onNewLabel = { dialog = LabelsDialog.NewLabel(null) },
-                    )
-                }
+            }
+            FloatingActionButton(
+                onClick = { dialog = LabelsDialog.NewGroup },
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
+            ) {
+                Icon(
+                    painter = painterResource(Res.drawable.ic_add_24px),
+                    contentDescription = stringResource(Res.string.labels_add_group),
+                )
             }
         }
     }
@@ -115,27 +138,23 @@ fun LabelsScreen(state: LabelsUiState, actions: LabelsActions, modifier: Modifie
 }
 
 @Composable
-private fun LabelsTopBar(
-    onBack: () -> Unit,
-    onNewGroup: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    androidx.compose.foundation.layout.Row(
-        modifier = modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp),
+private fun LabelsTopBar(onBack: () -> Unit, modifier: Modifier = Modifier) {
+    Row(
+        modifier =
+            modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        IconButton(onClick = onBack) {
-            Icon(
-                painter = painterResource(Res.drawable.ic_arrow_back_24px),
-                contentDescription = stringResource(Res.string.action_back),
-            )
-        }
+        TonalIconButton(
+            icon = painterResource(Res.drawable.ic_arrow_back_24px),
+            contentDescription = stringResource(Res.string.action_back),
+            onClick = onBack,
+        )
         Text(
             text = stringResource(Res.string.labels_title),
-            style = MaterialTheme.typography.titleLarge,
+            style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier.weight(1f),
         )
-        TextButton(onClick = onNewGroup) { Text(stringResource(Res.string.labels_add_group)) }
     }
 }
 

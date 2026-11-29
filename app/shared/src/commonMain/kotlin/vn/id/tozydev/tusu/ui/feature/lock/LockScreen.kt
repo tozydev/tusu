@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -39,6 +38,7 @@ import vn.id.tozydev.tusu.generated.resources.lock_prompt
 import vn.id.tozydev.tusu.generated.resources.lock_prompt_pin
 import vn.id.tozydev.tusu.generated.resources.lock_too_many_attempts
 import vn.id.tozydev.tusu.generated.resources.lock_wrong_pin
+import vn.id.tozydev.tusu.ui.component.EmojiBadgeShape
 import vn.id.tozydev.tusu.ui.component.PinDots
 import vn.id.tozydev.tusu.ui.component.PinPad
 import vn.id.tozydev.tusu.ui.format.asString
@@ -81,7 +81,7 @@ private fun LockHeader(state: LockUiState, modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Surface(
-            shape = RoundedCornerShape(28.dp),
+            shape = EmojiBadgeShape,
             color = MaterialTheme.colorScheme.primary,
             contentColor = MaterialTheme.colorScheme.onPrimary,
         ) {

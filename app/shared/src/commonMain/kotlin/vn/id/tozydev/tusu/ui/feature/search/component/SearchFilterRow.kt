@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
@@ -91,12 +93,16 @@ fun SearchFilterRow(
                     } else {
                         null
                     },
+                // Filled white chips with small corners, as in the design; emoji chips are round.
+                shape = if (large) CircleShape else RoundedCornerShape(10.dp),
+                border = null,
                 colors =
-                    chip.tint?.let {
-                        FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = it.copy(alpha = 0.35f),
-                        )
-                    } ?: FilterChipDefaults.filterChipColors(),
+                    FilterChipDefaults.filterChipColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                        selectedContainerColor =
+                            chip.tint?.copy(alpha = 0.35f)
+                                ?: MaterialTheme.colorScheme.secondaryContainer,
+                    ),
                 modifier = Modifier.semantics { contentDescription = description },
             )
         }

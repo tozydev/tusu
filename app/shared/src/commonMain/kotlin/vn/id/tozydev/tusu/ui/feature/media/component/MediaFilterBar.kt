@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
@@ -48,9 +49,13 @@ fun MediaFilterBar(
                         filters.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
                         else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
                     },
-                colors = ToggleButtonDefaults.tonalToggleButtonColors(),
+                colors =
+                    ToggleButtonDefaults.toggleButtonColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        contentColor = MaterialTheme.colorScheme.onSurface,
+                    ),
                 modifier =
-                    Modifier.weight(1f).heightIn(min = 44.dp).semantics { role = Role.RadioButton },
+                    Modifier.weight(1f).heightIn(min = 40.dp).semantics { role = Role.RadioButton },
             ) {
                 Text(stringResource(filter.label), fontWeight = FontWeight.Bold)
             }

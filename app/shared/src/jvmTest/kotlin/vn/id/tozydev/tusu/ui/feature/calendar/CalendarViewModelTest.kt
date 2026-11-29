@@ -53,7 +53,7 @@ class CalendarViewModelTest :
     FunSpec(
         {
             @OptIn(ExperimentalCoroutinesApi::class)
-            test("selecting a day shows its month and its entries in time order") {
+            test("selecting a day shows its month and its entries, newest first") {
                 // viewModelScope runs on Dispatchers.Main, which a JVM test does not have.
                 Dispatchers.setMain(UnconfinedTestDispatcher())
                 val tempDir =
@@ -94,8 +94,8 @@ class CalendarViewModelTest :
                             }
                         }
                     state.month shouldBe YearMonth(2026, 11)
-                    state.dayEntries.map { it.textPlain } shouldContainExactly
-                        listOf("morning", "evening")
+                    state.dayEntries.map { it.entry.textPlain } shouldContainExactly
+                        listOf("evening", "morning")
                     state.days.getValue(day).emoji shouldBe "🌙"
                     state.days.getValue(day).entryCount shouldBe 2
                     state.days.getValue(LocalDate(2026, 11, 11)).entryCount shouldBe 1

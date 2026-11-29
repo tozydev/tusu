@@ -75,7 +75,10 @@ fun SearchScreen(
     actions: SearchActions,
     modifier: Modifier = Modifier,
 ) {
-    Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surfaceContainer) {
+    Surface(
+        modifier = modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+    ) {
         Column(Modifier.fillMaxSize().safeDrawingPadding()) {
             SearchTopBar(
                 query = state.selection.query,
@@ -89,7 +92,7 @@ fun SearchScreen(
             )
             Surface(
                 shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-                color = MaterialTheme.colorScheme.surface,
+                color = MaterialTheme.colorScheme.surfaceContainerLowest,
                 modifier = Modifier.fillMaxSize(),
             ) {
                 SearchBody(state = state, results = results, actions = actions)

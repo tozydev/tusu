@@ -59,7 +59,7 @@ import vn.id.tozydev.tusu.ui.feature.composer.component.ComposerToolbar
 import vn.id.tozydev.tusu.ui.feature.composer.component.ComposerTopBar
 import vn.id.tozydev.tusu.ui.feature.composer.component.ComposerVoiceList
 import vn.id.tozydev.tusu.ui.feature.composer.component.LabelPickerSheet
-import vn.id.tozydev.tusu.ui.feature.composer.component.LocationPickerSheet
+import vn.id.tozydev.tusu.ui.feature.composer.component.LocationPicker
 import vn.id.tozydev.tusu.ui.feature.composer.component.RecordingBar
 import vn.id.tozydev.tusu.ui.feature.composer.component.RichTextFormatBar
 import vn.id.tozydev.tusu.ui.feature.composer.component.attachActions
@@ -271,7 +271,7 @@ private fun ComposerSheets(
     onTimeDialogClose: () -> Unit,
 ) {
     if (locationSheetOpen) {
-        LocationPickerSheet(
+        LocationPicker(
             current = state.location,
             recent = state.recentLocations,
             onUseCurrent = actions.onUseCurrentLocation,

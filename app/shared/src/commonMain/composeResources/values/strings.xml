@@ -211,6 +211,15 @@
     <string name="location_name_label">Place name</string>
     <string name="location_name_apply">Use this name</string>
     <string name="location_recent">Recent</string>
+    <string name="location_suggested">Suggested</string>
+    <string name="location_current_hint">Find where you are now</string>
+    <string name="location_attached">Attached now</string>
+    <string name="location_free_name">Free name</string>
+    <string name="location_free_name_hint">Use this name, without coordinates or a map</string>
+    <string name="location_search_hint">Search places or type a name</string>
+    <string name="location_none">No place</string>
+    <string name="location_use_this">Use this place</string>
+    <string name="location_pick_one">Pick a place</string>
     <string name="composer_remove_photo">Remove photo</string>
     <string name="composer_change_time">Change date and time</string>
     <string name="composer_change_date_label">Change the date, now %1$s</string>

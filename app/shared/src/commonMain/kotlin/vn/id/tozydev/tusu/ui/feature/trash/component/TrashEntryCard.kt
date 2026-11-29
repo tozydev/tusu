@@ -116,8 +116,7 @@ private fun TrashEntryPreview(entry: Entry, thumbnail: MediaUi?, modifier: Modif
             }
             Text(
                 text = entry.textPlain.ifBlank { stringResource(Res.string.trash_no_text) },
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodyLarge,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )

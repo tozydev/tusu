@@ -208,7 +208,16 @@
     <string name="location_use_current">Dùng vị trí hiện tại</string>
     <string name="location_name_label">Tên địa điểm</string>
     <string name="location_name_apply">Dùng tên này</string>
-    <string name="location_recent">Gần đây</string>
+    <string name="location_recent">Dùng gần đây</string>
+    <string name="location_suggested">Gợi ý</string>
+    <string name="location_current_hint">Tìm nơi bạn đang ở</string>
+    <string name="location_attached">Đang gắn</string>
+    <string name="location_free_name">Tên tự do</string>
+    <string name="location_free_name_hint">Dùng tên này, không có toạ độ hay bản đồ</string>
+    <string name="location_search_hint">Tìm địa điểm hoặc gõ tên</string>
+    <string name="location_none">Không gắn</string>
+    <string name="location_use_this">Dùng vị trí này</string>
+    <string name="location_pick_one">Chọn một vị trí</string>
     <string name="composer_remove_photo">Bỏ ảnh</string>
     <string name="composer_change_time">Đổi ngày giờ</string>
     <string name="composer_change_date_label">Đổi ngày, hiện là %1$s</string>

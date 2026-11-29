@@ -4,12 +4,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
@@ -60,7 +62,10 @@ fun MediaScreen(
     onEntryClick: (entryId: Uuid) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Surface(modifier = modifier.fillMaxSize()) {
+    Surface(
+        modifier = modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+    ) {
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             Text(
                 text = stringResource(Res.string.media_title),
@@ -137,8 +142,8 @@ private fun MediaGrid(
         columns = GridCells.Fixed(GridColumns),
         modifier = modifier.fillMaxSize().padding(horizontal = 12.dp),
         contentPadding = contentPadding,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
+        verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
         for (index in 0 until items.itemCount) {
             when (val row = items.peek(index)) {
@@ -149,13 +154,29 @@ private fun MediaGrid(
                         contentType = "month",
                     ) {
                         items[index]
-                        Text(
-                            text =
-                                formatter.monthTitle(LocalDate(row.month.year, row.month.month, 1)),
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.ExtraBold,
-                            modifier = Modifier.padding(start = 6.dp, top = 18.dp, bottom = 6.dp),
-                        )
+                        val first = LocalDate(row.month.year, row.month.month, 1)
+                        Row(
+                            modifier =
+                                Modifier.padding(
+                                    start = 6.dp,
+                                    end = 6.dp,
+                                    top = 18.dp,
+                                    bottom = 6.dp,
+                                ),
+                            verticalAlignment = Alignment.Bottom,
+                        ) {
+                            Text(
+                                text = formatter.monthName(first),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.ExtraBold,
+                                modifier = Modifier.weight(1f),
+                            )
+                            Text(
+                                text = row.month.year.toString(),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
                 is MediaGridItem.Tile ->
                     item(key = row.media.id.toString(), contentType = "tile") {
@@ -166,6 +187,7 @@ private fun MediaGrid(
                             status = row.media.status,
                             durationText = row.media.duration?.let(formatter::duration),
                             waveform = row.media.waveform,
+                            shape = RoundedCornerShape(8.dp),
                             onClick = { onTileClick(row) },
                         )
                     }
