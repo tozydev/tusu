@@ -2,7 +2,7 @@ package vn.id.tozydev.tusu.ui.feature.viewer
 
 import androidx.compose.runtime.Immutable
 import vn.id.tozydev.tusu.domain.model.Entry
-import vn.id.tozydev.tusu.ui.component.MediaUi
+import vn.id.tozydev.tusu.ui.component.media.MediaUi
 
 /** Photos of one entry in album order; [isLoading] stays true until the first load arrives. */
 @Immutable

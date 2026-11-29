@@ -41,12 +41,9 @@ import vn.id.tozydev.tusu.generated.resources.timeline_empty_description
 import vn.id.tozydev.tusu.generated.resources.timeline_empty_title
 import vn.id.tozydev.tusu.generated.resources.timeline_load_error_description
 import vn.id.tozydev.tusu.generated.resources.timeline_load_error_title
-import vn.id.tozydev.tusu.ui.component.EmojiBadge
-import vn.id.tozydev.tusu.ui.component.EmojiPickerRoute
 import vn.id.tozydev.tusu.ui.component.EmptyState
-import vn.id.tozydev.tusu.ui.component.LocalMessageHostState
-import vn.id.tozydev.tusu.ui.component.MessageHostState
-import vn.id.tozydev.tusu.ui.component.UiMessage
+import vn.id.tozydev.tusu.ui.component.emoji.EmojiBadge
+import vn.id.tozydev.tusu.ui.component.emoji.EmojiPickerRoute
 import vn.id.tozydev.tusu.ui.feature.timeline.component.TimelineAppendFooter
 import vn.id.tozydev.tusu.ui.feature.timeline.component.TimelineDayHeader
 import vn.id.tozydev.tusu.ui.feature.timeline.component.TimelineEntryRow
@@ -55,6 +52,9 @@ import vn.id.tozydev.tusu.ui.feature.timeline.component.samplePhotos
 import vn.id.tozydev.tusu.ui.feature.timeline.component.sampleTimelineEntries
 import vn.id.tozydev.tusu.ui.format.LocalAppDateTimeFormatter
 import vn.id.tozydev.tusu.ui.format.UiText
+import vn.id.tozydev.tusu.ui.message.LocalMessageHostState
+import vn.id.tozydev.tusu.ui.message.MessageHostState
+import vn.id.tozydev.tusu.ui.message.UiMessage
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
 @Composable

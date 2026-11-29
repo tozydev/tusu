@@ -38,9 +38,9 @@ import vn.id.tozydev.tusu.generated.resources.lock_prompt
 import vn.id.tozydev.tusu.generated.resources.lock_prompt_pin
 import vn.id.tozydev.tusu.generated.resources.lock_too_many_attempts
 import vn.id.tozydev.tusu.generated.resources.lock_wrong_pin
-import vn.id.tozydev.tusu.ui.component.EmojiBadgeShape
-import vn.id.tozydev.tusu.ui.component.PinDots
-import vn.id.tozydev.tusu.ui.component.PinPad
+import vn.id.tozydev.tusu.ui.component.emoji.EmojiBadgeShape
+import vn.id.tozydev.tusu.ui.component.pin.PinDots
+import vn.id.tozydev.tusu.ui.component.pin.PinPad
 import vn.id.tozydev.tusu.ui.format.asString
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 

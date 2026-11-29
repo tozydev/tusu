@@ -5,7 +5,7 @@ import kotlin.time.Instant
 import kotlinx.datetime.TimeZone
 import vn.id.tozydev.tusu.domain.model.EntryLocation
 import vn.id.tozydev.tusu.domain.model.Label
-import vn.id.tozydev.tusu.ui.component.MediaUi
+import vn.id.tozydev.tusu.ui.component.media.MediaUi
 
 @Immutable
 data class EntryDetailUiState(

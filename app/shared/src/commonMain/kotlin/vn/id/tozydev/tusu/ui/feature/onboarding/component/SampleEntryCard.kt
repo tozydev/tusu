@@ -37,8 +37,8 @@ import vn.id.tozydev.tusu.generated.resources.onboarding_sample_text
 import vn.id.tozydev.tusu.generated.resources.onboarding_sample_text_bold
 import vn.id.tozydev.tusu.generated.resources.onboarding_sample_time
 import vn.id.tozydev.tusu.generated.resources.timeline_more_photos
-import vn.id.tozydev.tusu.ui.component.LabelChip
-import vn.id.tozydev.tusu.ui.component.LabelChipData
+import vn.id.tozydev.tusu.ui.component.label.LabelChip
+import vn.id.tozydev.tusu.ui.component.label.LabelChipData
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
 private val PhotoEnd = 16.dp

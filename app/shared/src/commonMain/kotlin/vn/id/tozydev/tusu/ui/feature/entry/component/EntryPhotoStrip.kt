@@ -10,8 +10,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import vn.id.tozydev.tusu.ui.component.MediaThumbnail
-import vn.id.tozydev.tusu.ui.component.MediaUi
+import vn.id.tozydev.tusu.ui.component.media.MediaThumbnail
+import vn.id.tozydev.tusu.ui.component.media.MediaUi
 import vn.id.tozydev.tusu.ui.feature.entry.sampleEntryPhotos
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 

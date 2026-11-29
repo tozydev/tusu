@@ -24,10 +24,10 @@ import vn.id.tozydev.tusu.generated.resources.backup_imported
 import vn.id.tozydev.tusu.generated.resources.backup_imported_missing
 import vn.id.tozydev.tusu.platform.openBackupSink
 import vn.id.tozydev.tusu.platform.openBackupSource
-import vn.id.tozydev.tusu.ui.component.AppMessages
-import vn.id.tozydev.tusu.ui.component.UiMessage
 import vn.id.tozydev.tusu.ui.format.UiText
 import vn.id.tozydev.tusu.ui.format.toUiText
+import vn.id.tozydev.tusu.ui.message.AppMessages
+import vn.id.tozydev.tusu.ui.message.UiMessage
 
 /** What the backup is busy with, if anything. */
 enum class BackupTask {

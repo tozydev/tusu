@@ -69,12 +69,12 @@ import vn.id.tozydev.tusu.platform.LocationProvider
 import vn.id.tozydev.tusu.platform.MediaJobQueue
 import vn.id.tozydev.tusu.platform.label
 import vn.id.tozydev.tusu.text.matchLabelHashtags
-import vn.id.tozydev.tusu.ui.component.AppMessages
-import vn.id.tozydev.tusu.ui.component.UiMessage
-import vn.id.tozydev.tusu.ui.component.UiMessageAction
-import vn.id.tozydev.tusu.ui.component.toUi
+import vn.id.tozydev.tusu.ui.component.media.toUi
 import vn.id.tozydev.tusu.ui.format.UiText
 import vn.id.tozydev.tusu.ui.format.toUiText
+import vn.id.tozydev.tusu.ui.message.AppMessages
+import vn.id.tozydev.tusu.ui.message.UiMessage
+import vn.id.tozydev.tusu.ui.message.UiMessageAction
 import vn.id.tozydev.tusu.ui.platform.PickedPhoto
 import vn.id.tozydev.tusu.util.AutoSaver
 import vn.id.tozydev.tusu.util.SaveState

@@ -35,8 +35,8 @@ import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.search_meta_photo
 import vn.id.tozydev.tusu.generated.resources.search_meta_voice
 import vn.id.tozydev.tusu.text.highlightRanges
-import vn.id.tozydev.tusu.ui.component.LabelChipRow
-import vn.id.tozydev.tusu.ui.component.labelChipsOf
+import vn.id.tozydev.tusu.ui.component.label.LabelChipRow
+import vn.id.tozydev.tusu.ui.component.label.labelChipsOf
 import vn.id.tozydev.tusu.ui.format.LocalAppDateTimeFormatter
 import vn.id.tozydev.tusu.ui.format.ProvideAppDateTimeFormatter
 import vn.id.tozydev.tusu.ui.theme.AppTheme

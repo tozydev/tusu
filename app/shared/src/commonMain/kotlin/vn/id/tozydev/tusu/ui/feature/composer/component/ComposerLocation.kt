@@ -31,9 +31,9 @@ import vn.id.tozydev.tusu.generated.resources.composer_suggested_location
 import vn.id.tozydev.tusu.generated.resources.ic_close_24px
 import vn.id.tozydev.tusu.generated.resources.ic_location_on_24px
 import vn.id.tozydev.tusu.generated.resources.location_locating
-import vn.id.tozydev.tusu.ui.component.CompactMapTile
-import vn.id.tozydev.tusu.ui.component.LocationCard
 import vn.id.tozydev.tusu.ui.component.dashedBorder
+import vn.id.tozydev.tusu.ui.component.place.CompactMapTile
+import vn.id.tozydev.tusu.ui.component.place.LocationCard
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
 /**

@@ -34,9 +34,9 @@ import vn.id.tozydev.tusu.domain.model.withRecentSearch
 import vn.id.tozydev.tusu.domain.repository.EntryRepository
 import vn.id.tozydev.tusu.domain.repository.LabelRepository
 import vn.id.tozydev.tusu.domain.repository.SettingsRepository
-import vn.id.tozydev.tusu.ui.component.AppMessages
-import vn.id.tozydev.tusu.ui.component.UiMessage
 import vn.id.tozydev.tusu.ui.format.toUiText
+import vn.id.tozydev.tusu.ui.message.AppMessages
+import vn.id.tozydev.tusu.ui.message.UiMessage
 
 private val QUERY_DEBOUNCE = 250.milliseconds
 

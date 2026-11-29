@@ -59,10 +59,10 @@ import vn.id.tozydev.tusu.generated.resources.label_move_down
 import vn.id.tozydev.tusu.generated.resources.label_move_up
 import vn.id.tozydev.tusu.generated.resources.label_new
 import vn.id.tozydev.tusu.generated.resources.label_selection_single
-import vn.id.tozydev.tusu.ui.component.EmojiBadgeShape
-import vn.id.tozydev.tusu.ui.component.LabelChip
-import vn.id.tozydev.tusu.ui.component.LabelChipData
+import vn.id.tozydev.tusu.ui.component.emoji.EmojiBadgeShape
 import vn.id.tozydev.tusu.ui.component.groupedItemShape
+import vn.id.tozydev.tusu.ui.component.label.LabelChip
+import vn.id.tozydev.tusu.ui.component.label.LabelChipData
 import vn.id.tozydev.tusu.ui.feature.labels.moved
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 import vn.id.tozydev.tusu.ui.theme.PillShape

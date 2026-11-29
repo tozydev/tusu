@@ -11,8 +11,8 @@ import kotlin.time.Duration.Companion.seconds
 import kotlin.uuid.Uuid
 import vn.id.tozydev.tusu.domain.model.MediaStatus
 import vn.id.tozydev.tusu.domain.model.MediaType
-import vn.id.tozydev.tusu.ui.component.MediaUi
-import vn.id.tozydev.tusu.ui.component.VoicePlayer
+import vn.id.tozydev.tusu.ui.component.media.MediaUi
+import vn.id.tozydev.tusu.ui.component.media.VoicePlayer
 import vn.id.tozydev.tusu.ui.format.ProvideAppDateTimeFormatter
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 

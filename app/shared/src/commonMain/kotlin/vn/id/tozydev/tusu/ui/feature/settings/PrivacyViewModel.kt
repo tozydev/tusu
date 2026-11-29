@@ -23,11 +23,11 @@ import vn.id.tozydev.tusu.generated.resources.pin_lock_off
 import vn.id.tozydev.tusu.generated.resources.pin_mismatch
 import vn.id.tozydev.tusu.generated.resources.pin_set
 import vn.id.tozydev.tusu.platform.AppLock
-import vn.id.tozydev.tusu.ui.component.AppMessages
-import vn.id.tozydev.tusu.ui.component.PinStep
-import vn.id.tozydev.tusu.ui.component.UiMessage
+import vn.id.tozydev.tusu.ui.component.pin.PinStep
 import vn.id.tozydev.tusu.ui.format.UiText
 import vn.id.tozydev.tusu.ui.format.toUiText
+import vn.id.tozydev.tusu.ui.message.AppMessages
+import vn.id.tozydev.tusu.ui.message.UiMessage
 
 /** Settings → Privacy: the app lock, its PIN and biometric unlock. Results are posted. */
 @ContributesIntoMap(AppScope::class)

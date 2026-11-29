@@ -1,7 +1,7 @@
 package vn.id.tozydev.tusu.ui.feature.trash
 
 import vn.id.tozydev.tusu.domain.model.Entry
-import vn.id.tozydev.tusu.ui.component.MediaUi
+import vn.id.tozydev.tusu.ui.component.media.MediaUi
 
 data class TrashUiState(
     val isLoading: Boolean = true,

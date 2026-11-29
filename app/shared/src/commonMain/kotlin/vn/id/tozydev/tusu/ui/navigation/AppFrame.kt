@@ -22,8 +22,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import vn.id.tozydev.tusu.ui.component.EmptyState
-import vn.id.tozydev.tusu.ui.component.MessageHost
-import vn.id.tozydev.tusu.ui.component.MessageHostState
+import vn.id.tozydev.tusu.ui.message.MessageHost
+import vn.id.tozydev.tusu.ui.message.MessageHostState
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
 private val BarBottomMargin = 20.dp

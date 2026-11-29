@@ -23,9 +23,9 @@ import vn.id.tozydev.tusu.domain.repository.AppLockRepository
 import vn.id.tozydev.tusu.domain.repository.LabelRepository
 import vn.id.tozydev.tusu.domain.repository.SettingsRepository
 import vn.id.tozydev.tusu.platform.AppInfo
-import vn.id.tozydev.tusu.ui.component.AppMessages
-import vn.id.tozydev.tusu.ui.component.UiMessage
 import vn.id.tozydev.tusu.ui.format.toUiText
+import vn.id.tozydev.tusu.ui.message.AppMessages
+import vn.id.tozydev.tusu.ui.message.UiMessage
 
 /** Every settings page reads and writes through this; a failed write is posted as a message. */
 @ContributesIntoMap(AppScope::class)

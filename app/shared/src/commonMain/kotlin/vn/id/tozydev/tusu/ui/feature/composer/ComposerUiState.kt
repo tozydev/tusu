@@ -6,7 +6,7 @@ import kotlinx.datetime.TimeZone
 import vn.id.tozydev.tusu.domain.model.EntryLocation
 import vn.id.tozydev.tusu.domain.model.Label
 import vn.id.tozydev.tusu.domain.model.LabelGroup
-import vn.id.tozydev.tusu.ui.component.MediaUi
+import vn.id.tozydev.tusu.ui.component.media.MediaUi
 import vn.id.tozydev.tusu.ui.format.UiText
 
 data class ComposerUiState(

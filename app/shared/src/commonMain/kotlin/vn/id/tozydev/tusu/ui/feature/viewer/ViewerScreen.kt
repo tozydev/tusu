@@ -40,7 +40,7 @@ import vn.id.tozydev.tusu.generated.resources.viewer_page_indicator
 import vn.id.tozydev.tusu.generated.resources.viewer_previous
 import vn.id.tozydev.tusu.generated.resources.viewer_subtitle
 import vn.id.tozydev.tusu.ui.component.EmptyState
-import vn.id.tozydev.tusu.ui.component.MediaUi
+import vn.id.tozydev.tusu.ui.component.media.MediaUi
 import vn.id.tozydev.tusu.ui.feature.viewer.component.PhotoPages
 import vn.id.tozydev.tusu.ui.feature.viewer.component.ViewerBackground
 import vn.id.tozydev.tusu.ui.feature.viewer.component.ViewerFilmstrip

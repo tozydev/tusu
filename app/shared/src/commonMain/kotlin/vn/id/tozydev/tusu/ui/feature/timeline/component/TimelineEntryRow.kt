@@ -34,12 +34,12 @@ import vn.id.tozydev.tusu.domain.model.LabelGroup
 import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.timeline_change_emoji
 import vn.id.tozydev.tusu.generated.resources.timeline_read_more
-import vn.id.tozydev.tusu.ui.component.EmojiBadge
-import vn.id.tozydev.tusu.ui.component.LabelChipRow
-import vn.id.tozydev.tusu.ui.component.MediaUi
 import vn.id.tozydev.tusu.ui.component.RichTextContent
-import vn.id.tozydev.tusu.ui.component.VoicePlayer
-import vn.id.tozydev.tusu.ui.component.labelChipsOf
+import vn.id.tozydev.tusu.ui.component.emoji.EmojiBadge
+import vn.id.tozydev.tusu.ui.component.label.LabelChipRow
+import vn.id.tozydev.tusu.ui.component.label.labelChipsOf
+import vn.id.tozydev.tusu.ui.component.media.MediaUi
+import vn.id.tozydev.tusu.ui.component.media.VoicePlayer
 import vn.id.tozydev.tusu.ui.format.LocalAppDateTimeFormatter
 import vn.id.tozydev.tusu.ui.format.ProvideAppDateTimeFormatter
 import vn.id.tozydev.tusu.ui.theme.AppTheme

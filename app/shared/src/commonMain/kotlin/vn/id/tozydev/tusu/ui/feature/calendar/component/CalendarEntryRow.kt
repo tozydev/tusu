@@ -40,11 +40,11 @@ import vn.id.tozydev.tusu.domain.model.MediaType
 import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.ic_play_arrow_24px
 import vn.id.tozydev.tusu.generated.resources.timeline_more_photos
-import vn.id.tozydev.tusu.ui.component.LabelChipRow
-import vn.id.tozydev.tusu.ui.component.MediaThumbnail
-import vn.id.tozydev.tusu.ui.component.MediaUi
-import vn.id.tozydev.tusu.ui.component.Waveform
-import vn.id.tozydev.tusu.ui.component.labelChipsOf
+import vn.id.tozydev.tusu.ui.component.label.LabelChipRow
+import vn.id.tozydev.tusu.ui.component.label.labelChipsOf
+import vn.id.tozydev.tusu.ui.component.media.MediaThumbnail
+import vn.id.tozydev.tusu.ui.component.media.MediaUi
+import vn.id.tozydev.tusu.ui.component.media.Waveform
 import vn.id.tozydev.tusu.ui.feature.calendar.CalendarEntry
 import vn.id.tozydev.tusu.ui.format.LocalAppDateTimeFormatter
 import vn.id.tozydev.tusu.ui.format.ProvideAppDateTimeFormatter

@@ -25,11 +25,11 @@ import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.trash_deleted
 import vn.id.tozydev.tusu.generated.resources.trash_emptied
 import vn.id.tozydev.tusu.generated.resources.trash_restored
-import vn.id.tozydev.tusu.ui.component.AppMessages
-import vn.id.tozydev.tusu.ui.component.UiMessage
-import vn.id.tozydev.tusu.ui.component.toUi
+import vn.id.tozydev.tusu.ui.component.media.toUi
 import vn.id.tozydev.tusu.ui.format.UiText
 import vn.id.tozydev.tusu.ui.format.toUiText
+import vn.id.tozydev.tusu.ui.message.AppMessages
+import vn.id.tozydev.tusu.ui.message.UiMessage
 
 /** The trash: restore one entry, delete one for good, or empty it. Results are posted. */
 @ContributesIntoMap(AppScope::class)

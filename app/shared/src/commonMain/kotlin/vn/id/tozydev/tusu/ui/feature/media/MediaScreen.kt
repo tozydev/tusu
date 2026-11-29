@@ -43,9 +43,9 @@ import vn.id.tozydev.tusu.generated.resources.media_empty_description
 import vn.id.tozydev.tusu.generated.resources.media_empty_title
 import vn.id.tozydev.tusu.generated.resources.media_load_error
 import vn.id.tozydev.tusu.generated.resources.media_title
-import vn.id.tozydev.tusu.ui.component.EmojiBadge
 import vn.id.tozydev.tusu.ui.component.EmptyState
-import vn.id.tozydev.tusu.ui.component.MediaThumbnail
+import vn.id.tozydev.tusu.ui.component.emoji.EmojiBadge
+import vn.id.tozydev.tusu.ui.component.media.MediaThumbnail
 import vn.id.tozydev.tusu.ui.feature.media.component.MediaFilterBar
 import vn.id.tozydev.tusu.ui.format.LocalAppDateTimeFormatter
 import vn.id.tozydev.tusu.ui.format.ProvideAppDateTimeFormatter

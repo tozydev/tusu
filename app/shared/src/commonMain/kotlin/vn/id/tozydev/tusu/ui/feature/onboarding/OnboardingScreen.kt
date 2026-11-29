@@ -21,7 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import vn.id.tozydev.tusu.ui.component.PinDialog
+import vn.id.tozydev.tusu.ui.component.pin.PinDialog
 import vn.id.tozydev.tusu.ui.feature.onboarding.component.EntryPage
 import vn.id.tozydev.tusu.ui.feature.onboarding.component.OnboardingFooter
 import vn.id.tozydev.tusu.ui.feature.onboarding.component.OnboardingTopBar

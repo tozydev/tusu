@@ -9,7 +9,7 @@ import kotlinx.datetime.YearMonth
 import vn.id.tozydev.tusu.domain.model.Media
 import vn.id.tozydev.tusu.domain.model.MediaStatus
 import vn.id.tozydev.tusu.domain.model.MediaType
-import vn.id.tozydev.tusu.ui.component.MediaUi
+import vn.id.tozydev.tusu.ui.component.media.MediaUi
 
 private val HCM = TimeZone.of("Asia/Ho_Chi_Minh")
 

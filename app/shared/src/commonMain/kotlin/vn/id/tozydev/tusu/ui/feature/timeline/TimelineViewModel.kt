@@ -27,10 +27,10 @@ import vn.id.tozydev.tusu.domain.model.toDraft
 import vn.id.tozydev.tusu.domain.repository.EntryRepository
 import vn.id.tozydev.tusu.domain.repository.LabelRepository
 import vn.id.tozydev.tusu.domain.repository.MediaFileStore
-import vn.id.tozydev.tusu.ui.component.AppMessages
-import vn.id.tozydev.tusu.ui.component.UiMessage
-import vn.id.tozydev.tusu.ui.component.toUi
+import vn.id.tozydev.tusu.ui.component.media.toUi
 import vn.id.tozydev.tusu.ui.format.toUiText
+import vn.id.tozydev.tusu.ui.message.AppMessages
+import vn.id.tozydev.tusu.ui.message.UiMessage
 
 @ContributesIntoMap(AppScope::class)
 @ViewModelKey(TimelineViewModel::class)

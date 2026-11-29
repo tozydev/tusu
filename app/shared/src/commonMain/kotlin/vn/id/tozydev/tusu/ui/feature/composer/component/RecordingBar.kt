@@ -41,7 +41,7 @@ import vn.id.tozydev.tusu.generated.resources.composer_recording_cancel
 import vn.id.tozydev.tusu.generated.resources.composer_recording_stop
 import vn.id.tozydev.tusu.generated.resources.ic_delete_24px
 import vn.id.tozydev.tusu.generated.resources.ic_stop_24px
-import vn.id.tozydev.tusu.ui.component.Waveform
+import vn.id.tozydev.tusu.ui.component.media.Waveform
 import vn.id.tozydev.tusu.ui.feature.composer.RecordingUi
 import vn.id.tozydev.tusu.ui.format.LocalAppDateTimeFormatter
 import vn.id.tozydev.tusu.ui.format.ProvideAppDateTimeFormatter

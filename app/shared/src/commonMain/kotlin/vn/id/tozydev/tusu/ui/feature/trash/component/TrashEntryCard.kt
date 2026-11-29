@@ -36,8 +36,8 @@ import vn.id.tozydev.tusu.generated.resources.trash_delete_forever
 import vn.id.tozydev.tusu.generated.resources.trash_due
 import vn.id.tozydev.tusu.generated.resources.trash_no_text
 import vn.id.tozydev.tusu.generated.resources.trash_restore
-import vn.id.tozydev.tusu.ui.component.MediaThumbnail
-import vn.id.tozydev.tusu.ui.component.MediaUi
+import vn.id.tozydev.tusu.ui.component.media.MediaThumbnail
+import vn.id.tozydev.tusu.ui.component.media.MediaUi
 import vn.id.tozydev.tusu.ui.format.LocalAppDateTimeFormatter
 import vn.id.tozydev.tusu.ui.format.ProvideAppDateTimeFormatter
 import vn.id.tozydev.tusu.ui.theme.AppTheme

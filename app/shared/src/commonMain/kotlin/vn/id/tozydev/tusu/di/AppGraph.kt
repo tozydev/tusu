@@ -15,8 +15,8 @@ import vn.id.tozydev.tusu.domain.usecase.PurgeExpiredTrashUseCase
 import vn.id.tozydev.tusu.platform.ImageCompressor
 import vn.id.tozydev.tusu.platform.MediaJobQueue
 import vn.id.tozydev.tusu.platform.TrashPurgeScheduler
-import vn.id.tozydev.tusu.ui.component.AppMessages
 import vn.id.tozydev.tusu.ui.feature.lock.AppLockGate
+import vn.id.tozydev.tusu.ui.message.AppMessages
 
 /**
  * The accessors keep every platform graph validating the whole data layer, because Metro only

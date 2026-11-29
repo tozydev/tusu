@@ -12,9 +12,9 @@ import kotlinx.datetime.LocalDate
 import vn.id.tozydev.tusu.domain.error.LocationError
 import vn.id.tozydev.tusu.domain.error.MediaError
 import vn.id.tozydev.tusu.domain.model.AppPermission
-import vn.id.tozydev.tusu.ui.component.OnBackgroundEffect
-import vn.id.tozydev.tusu.ui.component.SavedPlacesViewModel
 import vn.id.tozydev.tusu.ui.component.WritingPrompt
+import vn.id.tozydev.tusu.ui.component.place.SavedPlacesViewModel
+import vn.id.tozydev.tusu.ui.feature.composer.component.OnBackgroundEffect
 import vn.id.tozydev.tusu.ui.platform.rememberCameraLauncher
 import vn.id.tozydev.tusu.ui.platform.rememberPermissionRequester
 import vn.id.tozydev.tusu.ui.platform.rememberPhotoPickerLauncher

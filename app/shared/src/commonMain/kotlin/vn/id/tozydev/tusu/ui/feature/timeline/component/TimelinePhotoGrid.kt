@@ -25,8 +25,8 @@ import org.jetbrains.compose.resources.stringResource
 import vn.id.tozydev.tusu.domain.model.MediaType
 import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.timeline_more_photos
-import vn.id.tozydev.tusu.ui.component.MediaThumbnail
-import vn.id.tozydev.tusu.ui.component.MediaUi
+import vn.id.tozydev.tusu.ui.component.media.MediaThumbnail
+import vn.id.tozydev.tusu.ui.component.media.MediaUi
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
 private val GridGap = 4.dp

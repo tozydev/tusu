@@ -26,7 +26,7 @@ import org.jetbrains.compose.resources.stringResource
 import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.media_photo
 import vn.id.tozydev.tusu.generated.resources.viewer_page_indicator
-import vn.id.tozydev.tusu.ui.component.MediaUi
+import vn.id.tozydev.tusu.ui.component.media.MediaUi
 import vn.id.tozydev.tusu.ui.feature.entry.sampleEntryPhotos
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 import vn.id.tozydev.tusu.ui.theme.PillShape

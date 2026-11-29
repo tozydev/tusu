@@ -16,7 +16,6 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.scene.Scene
 import androidx.navigation3.ui.NavDisplay
-import vn.id.tozydev.tusu.ui.component.LocalMessageHostState
 import vn.id.tozydev.tusu.ui.feature.calendar.CalendarRoute
 import vn.id.tozydev.tusu.ui.feature.composer.ComposerRoute
 import vn.id.tozydev.tusu.ui.feature.entry.EntryDetailRoute
@@ -30,6 +29,7 @@ import vn.id.tozydev.tusu.ui.feature.timeline.TimelineRoute
 import vn.id.tozydev.tusu.ui.feature.trash.TrashRoute
 import vn.id.tozydev.tusu.ui.feature.viewer.LibraryViewerRoute
 import vn.id.tozydev.tusu.ui.feature.viewer.ViewerRoute
+import vn.id.tozydev.tusu.ui.message.LocalMessageHostState
 
 /**
  * The navigation host and app frame, or onboarding while [showOnboarding]. Needs

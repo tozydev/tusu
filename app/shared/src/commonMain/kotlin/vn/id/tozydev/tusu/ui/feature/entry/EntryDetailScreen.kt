@@ -37,11 +37,11 @@ import androidx.compose.ui.unit.sp
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.toLocalDateTime
 import vn.id.tozydev.tusu.domain.model.LabelGroup
-import vn.id.tozydev.tusu.ui.component.DateTimePickerDialog
-import vn.id.tozydev.tusu.ui.component.LabelChip
-import vn.id.tozydev.tusu.ui.component.LocationCard
 import vn.id.tozydev.tusu.ui.component.RichTextContent
-import vn.id.tozydev.tusu.ui.component.labelChipsOf
+import vn.id.tozydev.tusu.ui.component.datetime.DateTimePickerDialog
+import vn.id.tozydev.tusu.ui.component.label.LabelChip
+import vn.id.tozydev.tusu.ui.component.label.labelChipsOf
+import vn.id.tozydev.tusu.ui.component.place.LocationCard
 import vn.id.tozydev.tusu.ui.feature.entry.component.EntryDetailHeader
 import vn.id.tozydev.tusu.ui.feature.entry.component.EntryDetailTopBar
 import vn.id.tozydev.tusu.ui.feature.entry.component.EntryMoreSheet

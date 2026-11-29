@@ -21,7 +21,7 @@ import vn.id.tozydev.tusu.domain.model.MediaType
 import vn.id.tozydev.tusu.domain.repository.EntryRepository
 import vn.id.tozydev.tusu.domain.repository.MediaFileStore
 import vn.id.tozydev.tusu.domain.repository.MediaRepository
-import vn.id.tozydev.tusu.ui.component.toUi
+import vn.id.tozydev.tusu.ui.component.media.toUi
 
 /** Every photo of the library, newest first, with the entry of the photo on screen. */
 @ContributesIntoMap(AppScope::class)

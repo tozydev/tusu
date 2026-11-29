@@ -2,7 +2,7 @@ package vn.id.tozydev.tusu.ui.feature.timeline
 
 import kotlinx.datetime.LocalDate
 import vn.id.tozydev.tusu.domain.model.Entry
-import vn.id.tozydev.tusu.ui.component.MediaUi
+import vn.id.tozydev.tusu.ui.component.media.MediaUi
 
 /** One row of the timeline feed: a day header, or an entry. */
 sealed interface TimelineItem {

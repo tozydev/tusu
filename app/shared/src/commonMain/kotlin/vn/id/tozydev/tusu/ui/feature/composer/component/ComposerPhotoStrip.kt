@@ -30,8 +30,8 @@ import vn.id.tozydev.tusu.domain.model.MediaType
 import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.composer_remove_photo
 import vn.id.tozydev.tusu.generated.resources.ic_close_24px
-import vn.id.tozydev.tusu.ui.component.MediaThumbnail
-import vn.id.tozydev.tusu.ui.component.MediaUi
+import vn.id.tozydev.tusu.ui.component.media.MediaThumbnail
+import vn.id.tozydev.tusu.ui.component.media.MediaUi
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
 /**

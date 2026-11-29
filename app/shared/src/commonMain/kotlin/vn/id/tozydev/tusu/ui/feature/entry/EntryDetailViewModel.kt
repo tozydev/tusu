@@ -32,12 +32,12 @@ import vn.id.tozydev.tusu.domain.repository.MediaFileStore
 import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.action_undo
 import vn.id.tozydev.tusu.generated.resources.entry_deleted_message
-import vn.id.tozydev.tusu.ui.component.AppMessages
-import vn.id.tozydev.tusu.ui.component.UiMessage
-import vn.id.tozydev.tusu.ui.component.UiMessageAction
-import vn.id.tozydev.tusu.ui.component.toUi
+import vn.id.tozydev.tusu.ui.component.media.toUi
 import vn.id.tozydev.tusu.ui.format.UiText
 import vn.id.tozydev.tusu.ui.format.toUiText
+import vn.id.tozydev.tusu.ui.message.AppMessages
+import vn.id.tozydev.tusu.ui.message.UiMessage
+import vn.id.tozydev.tusu.ui.message.UiMessageAction
 
 @ContributesIntoMap(AppScope::class)
 @ViewModelKey(EntryDetailViewModel::class)

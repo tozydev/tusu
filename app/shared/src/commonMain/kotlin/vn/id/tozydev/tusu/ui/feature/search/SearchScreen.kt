@@ -47,8 +47,8 @@ import vn.id.tozydev.tusu.generated.resources.search_load_error
 import vn.id.tozydev.tusu.generated.resources.search_results
 import vn.id.tozydev.tusu.generated.resources.search_row_emoji
 import vn.id.tozydev.tusu.generated.resources.search_row_media
-import vn.id.tozydev.tusu.ui.component.EmojiBadge
 import vn.id.tozydev.tusu.ui.component.EmptyState
+import vn.id.tozydev.tusu.ui.component.emoji.EmojiBadge
 import vn.id.tozydev.tusu.ui.component.groupedItemShape
 import vn.id.tozydev.tusu.ui.feature.search.component.RecentSearches
 import vn.id.tozydev.tusu.ui.feature.search.component.SearchChip

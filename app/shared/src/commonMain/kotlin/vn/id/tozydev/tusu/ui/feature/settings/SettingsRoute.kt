@@ -13,7 +13,7 @@ import org.jetbrains.compose.resources.stringResource
 import vn.id.tozydev.tusu.domain.model.LocationMode
 import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.backup_file_name
-import vn.id.tozydev.tusu.ui.component.SavedPlacesViewModel
+import vn.id.tozydev.tusu.ui.component.place.SavedPlacesViewModel
 
 /** The main settings list. */
 @Composable

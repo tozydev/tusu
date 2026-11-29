@@ -19,8 +19,8 @@ import vn.id.tozydev.tusu.domain.model.MediaType
 import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.composer_remove_voice
 import vn.id.tozydev.tusu.generated.resources.ic_close_24px
-import vn.id.tozydev.tusu.ui.component.MediaUi
-import vn.id.tozydev.tusu.ui.component.VoicePlayer
+import vn.id.tozydev.tusu.ui.component.media.MediaUi
+import vn.id.tozydev.tusu.ui.component.media.VoicePlayer
 import vn.id.tozydev.tusu.ui.format.ProvideAppDateTimeFormatter
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 

@@ -8,7 +8,7 @@ import kotlinx.datetime.TimeZone
 import vn.id.tozydev.tusu.domain.model.Entry
 import vn.id.tozydev.tusu.domain.model.MediaStatus
 import vn.id.tozydev.tusu.domain.model.MediaType
-import vn.id.tozydev.tusu.ui.component.MediaUi
+import vn.id.tozydev.tusu.ui.component.media.MediaUi
 
 private val PreviewStart = Instant.parse("2026-11-11T03:00:00Z")
 

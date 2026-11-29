@@ -11,7 +11,7 @@ import kotlin.uuid.Uuid
 import kotlinx.datetime.TimeZone
 import vn.id.tozydev.tusu.domain.model.MediaStatus
 import vn.id.tozydev.tusu.domain.model.MediaType
-import vn.id.tozydev.tusu.ui.component.MediaUi
+import vn.id.tozydev.tusu.ui.component.media.MediaUi
 
 /** Fixed photos for `@Preview`s only; their paths are empty, so no image loads. */
 internal fun sampleEntryPhotos(count: Int): List<MediaUi> =

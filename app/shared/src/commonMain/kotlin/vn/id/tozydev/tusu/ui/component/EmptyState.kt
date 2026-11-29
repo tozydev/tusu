@@ -17,6 +17,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import vn.id.tozydev.tusu.ui.component.emoji.EmojiBadge
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
 /**

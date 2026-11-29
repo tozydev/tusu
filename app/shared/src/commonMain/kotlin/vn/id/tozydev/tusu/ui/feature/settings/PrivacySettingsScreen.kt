@@ -16,7 +16,7 @@ import vn.id.tozydev.tusu.generated.resources.privacy_change_pin
 import vn.id.tozydev.tusu.generated.resources.privacy_lock
 import vn.id.tozydev.tusu.generated.resources.privacy_lock_description
 import vn.id.tozydev.tusu.generated.resources.settings_privacy
-import vn.id.tozydev.tusu.ui.component.PinDialog
+import vn.id.tozydev.tusu.ui.component.pin.PinDialog
 import vn.id.tozydev.tusu.ui.feature.settings.component.SettingsLinkRow
 import vn.id.tozydev.tusu.ui.feature.settings.component.SettingsScaffold
 import vn.id.tozydev.tusu.ui.feature.settings.component.SettingsSection

@@ -1,7 +1,7 @@
 package vn.id.tozydev.tusu.ui.feature.settings
 
 import vn.id.tozydev.tusu.domain.model.AppLockConfig
-import vn.id.tozydev.tusu.ui.component.PinStep
+import vn.id.tozydev.tusu.ui.component.pin.PinStep
 import vn.id.tozydev.tusu.ui.format.UiText
 
 data class PrivacyUiState(

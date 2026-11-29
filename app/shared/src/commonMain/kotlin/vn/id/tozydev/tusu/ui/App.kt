@@ -15,11 +15,11 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import vn.id.tozydev.tusu.di.AppGraph
 import vn.id.tozydev.tusu.domain.model.AppSettings
-import vn.id.tozydev.tusu.ui.component.LocalMessageHostState
-import vn.id.tozydev.tusu.ui.component.MessageEffect
-import vn.id.tozydev.tusu.ui.component.MessageHostState
 import vn.id.tozydev.tusu.ui.feature.lock.LockGate
 import vn.id.tozydev.tusu.ui.format.ProvideAppDateTimeFormatter
+import vn.id.tozydev.tusu.ui.message.LocalMessageHostState
+import vn.id.tozydev.tusu.ui.message.MessageEffect
+import vn.id.tozydev.tusu.ui.message.MessageHostState
 import vn.id.tozydev.tusu.ui.navigation.AppNavigation
 import vn.id.tozydev.tusu.ui.platform.ProvideAppLanguage
 import vn.id.tozydev.tusu.ui.platform.newAppImageLoader

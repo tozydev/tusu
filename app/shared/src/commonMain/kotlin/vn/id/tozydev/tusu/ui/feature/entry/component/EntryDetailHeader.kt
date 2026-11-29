@@ -16,7 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import vn.id.tozydev.tusu.ui.component.EmojiBadge
+import vn.id.tozydev.tusu.ui.component.emoji.EmojiBadge
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
 /** The entry's emoji in its cookie, the [day] as a heading and the [timeAndYear] under it. */

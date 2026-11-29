@@ -6,7 +6,7 @@ import kotlinx.datetime.YearMonth
 import kotlinx.datetime.toLocalDateTime
 import kotlinx.datetime.yearMonth
 import vn.id.tozydev.tusu.domain.model.Media
-import vn.id.tozydev.tusu.ui.component.MediaUi
+import vn.id.tozydev.tusu.ui.component.media.MediaUi
 
 /** One cell of the library grid: a month header spanning the row, or a media tile. */
 sealed interface MediaGridItem {

@@ -9,10 +9,10 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import vn.id.tozydev.tusu.domain.model.AppLockConfig
-import vn.id.tozydev.tusu.ui.component.AppMessages
-import vn.id.tozydev.tusu.ui.component.PinStep
+import vn.id.tozydev.tusu.ui.component.pin.PinStep
 import vn.id.tozydev.tusu.ui.feature.lock.FakeAppLock
 import vn.id.tozydev.tusu.ui.feature.lock.FakeAppLockRepository
+import vn.id.tozydev.tusu.ui.message.AppMessages
 
 @OptIn(ExperimentalCoroutinesApi::class)
 private fun withViewModel(

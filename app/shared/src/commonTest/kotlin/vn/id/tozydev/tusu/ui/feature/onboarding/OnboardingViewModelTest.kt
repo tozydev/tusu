@@ -11,11 +11,11 @@ import kotlinx.coroutines.test.setMain
 import vn.id.tozydev.tusu.domain.error.PermissionError
 import vn.id.tozydev.tusu.domain.model.AppPermission
 import vn.id.tozydev.tusu.domain.model.LocationMode
-import vn.id.tozydev.tusu.ui.component.AppMessages
-import vn.id.tozydev.tusu.ui.component.PinStep
+import vn.id.tozydev.tusu.ui.component.pin.PinStep
 import vn.id.tozydev.tusu.ui.feature.composer.FakeSettingsRepository
 import vn.id.tozydev.tusu.ui.feature.lock.FakeAppLock
 import vn.id.tozydev.tusu.ui.feature.lock.FakeAppLockRepository
+import vn.id.tozydev.tusu.ui.message.AppMessages
 
 private class Fixture(biometrics: Boolean) {
     val settings = FakeSettingsRepository()

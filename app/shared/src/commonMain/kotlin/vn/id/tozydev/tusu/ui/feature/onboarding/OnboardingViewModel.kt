@@ -24,13 +24,13 @@ import vn.id.tozydev.tusu.generated.resources.action_open_settings
 import vn.id.tozydev.tusu.generated.resources.pin_mismatch
 import vn.id.tozydev.tusu.generated.resources.pin_set
 import vn.id.tozydev.tusu.platform.AppLock
-import vn.id.tozydev.tusu.ui.component.AppMessages
-import vn.id.tozydev.tusu.ui.component.PinStep
-import vn.id.tozydev.tusu.ui.component.UiMessage
-import vn.id.tozydev.tusu.ui.component.UiMessageAction
 import vn.id.tozydev.tusu.ui.component.WritingPrompt
+import vn.id.tozydev.tusu.ui.component.pin.PinStep
 import vn.id.tozydev.tusu.ui.format.UiText
 import vn.id.tozydev.tusu.ui.format.toUiText
+import vn.id.tozydev.tusu.ui.message.AppMessages
+import vn.id.tozydev.tusu.ui.message.UiMessage
+import vn.id.tozydev.tusu.ui.message.UiMessageAction
 
 /**
  * The first-run pages. The location and lock switches write the real settings at once, so the

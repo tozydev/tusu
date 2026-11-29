@@ -31,10 +31,10 @@ import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.composer_emoji_description
 import vn.id.tozydev.tusu.generated.resources.composer_labels
 import vn.id.tozydev.tusu.generated.resources.ic_sell_24px
-import vn.id.tozydev.tusu.ui.component.EmojiBadge
-import vn.id.tozydev.tusu.ui.component.LabelChip
-import vn.id.tozydev.tusu.ui.component.LabelChipData
 import vn.id.tozydev.tusu.ui.component.dashedBorder
+import vn.id.tozydev.tusu.ui.component.emoji.EmojiBadge
+import vn.id.tozydev.tusu.ui.component.label.LabelChip
+import vn.id.tozydev.tusu.ui.component.label.LabelChipData
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
 private val AddShape = RoundedCornerShape(11.dp)
