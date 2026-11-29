@@ -22,7 +22,6 @@ import org.jetbrains.compose.resources.stringResource
 import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.time_picker_entry_time
 import vn.id.tozydev.tusu.generated.resources.time_picker_now
-import vn.id.tozydev.tusu.ui.component.text
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
 /**

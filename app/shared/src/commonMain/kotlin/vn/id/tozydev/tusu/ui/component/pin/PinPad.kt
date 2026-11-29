@@ -32,7 +32,6 @@ import vn.id.tozydev.tusu.generated.resources.ic_fingerprint_24px
 import vn.id.tozydev.tusu.generated.resources.lock_delete_digit
 import vn.id.tozydev.tusu.generated.resources.lock_pin_keypad
 import vn.id.tozydev.tusu.generated.resources.lock_use_biometrics
-import vn.id.tozydev.tusu.ui.component.text
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
 private val KeySize = 76.dp

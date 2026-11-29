@@ -43,7 +43,6 @@ import vn.id.tozydev.tusu.generated.resources.emoji_picker_title
 import vn.id.tozydev.tusu.generated.resources.emoji_remove
 import vn.id.tozydev.tusu.generated.resources.emoji_search_empty
 import vn.id.tozydev.tusu.generated.resources.emoji_search_hint
-import vn.id.tozydev.tusu.ui.component.text
 
 private val CellSize = 48.dp
 private val GridMaxHeight = 320.dp

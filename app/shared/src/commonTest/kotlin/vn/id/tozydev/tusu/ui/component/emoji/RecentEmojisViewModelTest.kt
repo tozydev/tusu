@@ -17,7 +17,6 @@ import vn.id.tozydev.tusu.domain.error.Outcome
 import vn.id.tozydev.tusu.domain.error.SettingsError
 import vn.id.tozydev.tusu.domain.model.AppSettings
 import vn.id.tozydev.tusu.domain.repository.SettingsRepository
-import vn.id.tozydev.tusu.ui.component.text
 import vn.id.tozydev.tusu.ui.format.toUiText
 import vn.id.tozydev.tusu.ui.message.AppMessages
 

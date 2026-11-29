@@ -34,7 +34,6 @@ import vn.id.tozydev.tusu.generated.resources.ic_play_arrow_24px
 import vn.id.tozydev.tusu.generated.resources.ic_refresh_24px
 import vn.id.tozydev.tusu.generated.resources.media_failed_retry
 import vn.id.tozydev.tusu.generated.resources.media_processing
-import vn.id.tozydev.tusu.ui.component.text
 
 private const val WaveformBars = 14
 private const val ScrimAlpha = 0.45f

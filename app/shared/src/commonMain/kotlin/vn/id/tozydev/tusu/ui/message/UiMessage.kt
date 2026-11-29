@@ -4,7 +4,6 @@ import androidx.compose.runtime.Immutable
 import kotlin.time.Duration
 import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.action_retry
-import vn.id.tozydev.tusu.ui.component.text
 import vn.id.tozydev.tusu.ui.format.UiText
 
 /**

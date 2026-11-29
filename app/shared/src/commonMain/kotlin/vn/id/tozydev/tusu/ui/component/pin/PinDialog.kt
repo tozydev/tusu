@@ -28,7 +28,6 @@ import vn.id.tozydev.tusu.generated.resources.action_cancel
 import vn.id.tozydev.tusu.generated.resources.pin_confirm_title
 import vn.id.tozydev.tusu.generated.resources.pin_current_title
 import vn.id.tozydev.tusu.generated.resources.pin_new_title
-import vn.id.tozydev.tusu.ui.component.text
 import vn.id.tozydev.tusu.ui.format.UiText
 import vn.id.tozydev.tusu.ui.format.asString
 import vn.id.tozydev.tusu.ui.theme.AppTheme

@@ -21,7 +21,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.materialkolor.hct.Hct
 import vn.id.tozydev.tusu.domain.model.ThemeMode
-import vn.id.tozydev.tusu.ui.component.text
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
 private val ChipShape = RoundedCornerShape(10.dp)

@@ -23,7 +23,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
-import vn.id.tozydev.tusu.ui.component.text
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
 /** The large tile of the entry detail; the composer uses a compact one. */

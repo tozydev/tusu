@@ -30,7 +30,6 @@ import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.emoji_badge_add
 import vn.id.tozydev.tusu.generated.resources.ic_add_reaction_24px
 import vn.id.tozydev.tusu.ui.component.dashedBorder
-import vn.id.tozydev.tusu.ui.component.text
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
 private const val EmojiScale = 0.52f

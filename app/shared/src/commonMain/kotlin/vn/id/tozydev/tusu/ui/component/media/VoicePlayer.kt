@@ -44,7 +44,6 @@ import vn.id.tozydev.tusu.generated.resources.ic_play_arrow_24px
 import vn.id.tozydev.tusu.generated.resources.voice_pause
 import vn.id.tozydev.tusu.generated.resources.voice_play
 import vn.id.tozydev.tusu.generated.resources.voice_playback_failed
-import vn.id.tozydev.tusu.ui.component.text
 import vn.id.tozydev.tusu.ui.format.LocalAppDateTimeFormatter
 import vn.id.tozydev.tusu.ui.format.ProvideAppDateTimeFormatter
 import vn.id.tozydev.tusu.ui.theme.AppTheme

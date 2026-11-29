@@ -70,7 +70,6 @@ import vn.id.tozydev.tusu.generated.resources.date_yesterday
 import vn.id.tozydev.tusu.generated.resources.ic_chevron_left_24px
 import vn.id.tozydev.tusu.generated.resources.ic_chevron_right_24px
 import vn.id.tozydev.tusu.ui.component.emoji.EmojiBadgeShape
-import vn.id.tozydev.tusu.ui.component.text
 import vn.id.tozydev.tusu.ui.format.LocalAppDateTimeFormatter
 import vn.id.tozydev.tusu.ui.format.ProvideAppDateTimeFormatter
 import vn.id.tozydev.tusu.ui.theme.AppTheme
