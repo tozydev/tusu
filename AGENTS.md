@@ -84,15 +84,18 @@ tusu/
 │       │   │   │              (entry/, media/, label/, place/): Entity, Dao, Mapper
 │       │   │   ├── repository/ Repository implementations
 │       │   │   ├── media/     MediaStore, MediaJobQueue
-│       │   │   └── backup/    BackupPayload, ZipExporter, ZipImporter
+│       │   │   └── backup/    BackupPayload, BackupExporter, BackupImporter, EntryMarkdown
 │       │   ├── platform/      Interfaces + expect: AudioRecorder, ImageCompressor, AppLock, Reminder…
 │       │   ├── text/          Rich text JSON ↔ plain text, diacritic folding, #hashtag parsing
 │       │   ├── util/
 │       │   └── ui/
-│       │       ├── navigation/  theme/  component/  format/
+│       │       ├── navigation/  theme/  format/
+│       │       ├── message/   AppMessages, UiMessage, MessageHost: one-off messages to the user
+│       │       ├── component/ Shared primitives at the root; one sub-package per area:
+│       │       │              datetime/ emoji/ label/ media/ pin/ place/
 │       │       ├── platform/  Composable expect: CameraLauncher, Coil setup
 │       │       └── feature/   timeline/ composer/ calendar/ media/ viewer/ entry/ search/
-│       │                      location/ labels/ trash/ settings/ lock/ onboarding/
+│       │                      labels/ trash/ settings/ lock/ onboarding/
 │       ├── androidMain/       actual implementations, DatabaseBuilder
 │       ├── jvmMain/           Mock/no-op actuals
 │       └── commonTest/        Mirrors commonMain packages; sample data lives here
@@ -155,7 +158,9 @@ tusu/
 - One public top-level class per file; file name matches the class.
 - Naming: `XxxScreen`, `XxxViewModel`, `XxxUiState`, `XxxRepository`, `XxxRepositoryImpl`, `XxxDao`,
   `XxxEntity`, `XxxUseCase` (called via `operator fun invoke`).
-- A feature folder holds its screen, ViewModel, UI state and a `component/` subfolder.
+- A feature folder holds its screen, ViewModel, UI state and a `component/` subfolder. When a
+  ViewModel does several things, its parts go in a `session/` subfolder (see `composer/session/`)
+  and the ViewModel only hands events to them.
 - `UiState` is an immutable `data class` exposed as `StateFlow`; events are plain ViewModel
   functions.
 
