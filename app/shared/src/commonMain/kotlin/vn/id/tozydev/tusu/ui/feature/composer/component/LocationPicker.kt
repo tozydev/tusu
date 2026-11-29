@@ -72,18 +72,10 @@ import vn.id.tozydev.tusu.generated.resources.location_suggested
 import vn.id.tozydev.tusu.generated.resources.location_use_current
 import vn.id.tozydev.tusu.generated.resources.location_use_this
 import vn.id.tozydev.tusu.generated.resources.places_title
-import vn.id.tozydev.tusu.text.foldDiacritics
 import vn.id.tozydev.tusu.ui.component.TonalIconButton
 import vn.id.tozydev.tusu.ui.component.groupedItemShape
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 import vn.id.tozydev.tusu.ui.theme.PillShape
-
-/** What is ticked in the list; saved as a string so it survives rotation. */
-private const val PickCurrent = "current"
-private const val PickAttached = "attached"
-private const val PickFree = "free"
-private const val PickRecent = "recent:"
-private const val PickSaved = "saved:"
 
 /**
  * Sets the place of an entry on a full screen: a search field that also takes a free name, then the
@@ -100,39 +92,15 @@ fun LocationPicker(
     saved: List<Place> = emptyList(),
 ) {
     var query by rememberSaveable { mutableStateOf("") }
-    var picked by rememberSaveable {
-        mutableStateOf(if (current != null) PickAttached else PickCurrent)
+    var pickedKey by rememberSaveable {
+        mutableStateOf(if (current != null) PlaceChoice.Attached.key else PlaceChoice.Current.key)
     }
+    val picked = PlaceChoice.fromKey(pickedKey)
     val trimmed = query.trim()
-    val folded = trimmed.foldDiacritics()
-    val places =
-        recent
-            .filter { it != current }
-            .filter {
-                folded.isEmpty() ||
-                    "${it.name} ${it.address.orEmpty()}".foldDiacritics().contains(folded)
-            }
-    val savedPlaces = saved.filter {
-        folded.isEmpty() || "${it.name} ${it.address.orEmpty()}".foldDiacritics().contains(folded)
-    }
+    val options = PlaceOptions.of(recent, current, saved, trimmed)
     fun apply() {
-        when {
-            picked == PickCurrent -> onUseCurrent()
-            picked == PickAttached -> onPick(current)
-            picked == PickFree && trimmed.isNotEmpty() -> onPick(EntryLocation(name = trimmed))
-            picked.startsWith(PickRecent) ->
-                places.getOrNull(picked.removePrefix(PickRecent).toInt())?.let(onPick)
-            picked.startsWith(PickSaved) ->
-                savedPlaces.getOrNull(picked.removePrefix(PickSaved).toInt())?.let {
-                    onPick(
-                        EntryLocation(
-                            name = it.name,
-                            address = it.address,
-                            coordinates = it.coordinates,
-                        ),
-                    )
-                }
-        }
+        if (picked == PlaceChoice.Current) onUseCurrent()
+        else options.locationOf(picked, freeName = trimmed)?.let(onPick)
         onDismiss()
     }
     Dialog(
@@ -146,7 +114,8 @@ fun LocationPicker(
                     value = query,
                     onValueChange = {
                         query = it
-                        picked = if (it.isBlank()) PickCurrent else PickFree
+                        pickedKey =
+                            if (it.isBlank()) PlaceChoice.Current.key else PlaceChoice.Free.key
                     },
                 )
                 LazyColumn(
@@ -155,10 +124,10 @@ fun LocationPicker(
                         PaddingValues(start = 8.dp, end = 8.dp, top = 14.dp, bottom = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(3.dp),
                 ) {
-                    placeSections(trimmed, current, savedPlaces, places, picked) { picked = it }
+                    placeSections(trimmed, options, picked) { pickedKey = it.key }
                 }
                 PickerActions(
-                    canApply = picked != PickFree || trimmed.isNotEmpty(),
+                    canApply = picked != PlaceChoice.Free || trimmed.isNotEmpty(),
                     onNone = {
                         onPick(null)
                         onDismiss()
@@ -172,11 +141,9 @@ fun LocationPicker(
 
 private fun LazyListScope.placeSections(
     query: String,
-    current: EntryLocation?,
-    saved: List<Place>,
-    places: List<EntryLocation>,
-    picked: String,
-    onPick: (String) -> Unit,
+    options: PlaceOptions,
+    picked: PlaceChoice,
+    onPick: (PlaceChoice) -> Unit,
 ) {
     if (query.isNotEmpty()) {
         item { SectionTitle(Res.string.location_free_name) }
@@ -185,12 +152,13 @@ private fun LazyListScope.placeSections(
                 icon = Res.drawable.ic_location_on_24px,
                 name = "“$query”",
                 detail = stringResource(Res.string.location_free_name_hint),
-                selected = picked == PickFree,
+                selected = picked == PlaceChoice.Free,
                 shape = RoundedCornerShape(24.dp),
-                onClick = { onPick(PickFree) },
+                onClick = { onPick(PlaceChoice.Free) },
             )
         }
     }
+    val current = options.current
     val suggested = if (current != null) 2 else 1
     item { SectionTitle(Res.string.location_suggested) }
     item {
@@ -198,9 +166,9 @@ private fun LazyListScope.placeSections(
             icon = Res.drawable.ic_my_location_24px,
             name = stringResource(Res.string.location_use_current),
             detail = stringResource(Res.string.location_current_hint),
-            selected = picked == PickCurrent,
+            selected = picked == PlaceChoice.Current,
             shape = groupedItemShape(0, suggested),
-            onClick = { onPick(PickCurrent) },
+            onClick = { onPick(PlaceChoice.Current) },
             tone = MaterialTheme.colorScheme.primaryContainer,
         )
     }
@@ -210,40 +178,40 @@ private fun LazyListScope.placeSections(
                 icon = Res.drawable.ic_location_on_24px,
                 name = current.name,
                 detail = current.address ?: stringResource(Res.string.location_attached),
-                selected = picked == PickAttached,
+                selected = picked == PlaceChoice.Attached,
                 shape = groupedItemShape(1, suggested),
-                onClick = { onPick(PickAttached) },
+                onClick = { onPick(PlaceChoice.Attached) },
                 tone = MaterialTheme.colorScheme.tertiaryContainer,
             )
         }
     }
-    if (saved.isNotEmpty()) {
+    if (options.saved.isNotEmpty()) {
         item { SectionTitle(Res.string.places_title) }
-        saved.forEachIndexed { index, place ->
+        options.saved.forEachIndexed { index, place ->
             item {
                 PlaceRow(
                     icon = Res.drawable.ic_location_on_24px,
                     name = place.name,
                     detail = place.address,
-                    selected = picked == "$PickSaved$index",
-                    shape = groupedItemShape(index, saved.size),
-                    onClick = { onPick("$PickSaved$index") },
+                    selected = picked == PlaceChoice.Saved(index),
+                    shape = groupedItemShape(index, options.saved.size),
+                    onClick = { onPick(PlaceChoice.Saved(index)) },
                     tone = MaterialTheme.colorScheme.tertiaryContainer,
                 )
             }
         }
     }
-    if (places.isNotEmpty()) {
+    if (options.recent.isNotEmpty()) {
         item { SectionTitle(Res.string.location_recent) }
-        places.forEachIndexed { index, place ->
+        options.recent.forEachIndexed { index, place ->
             item {
                 PlaceRow(
                     icon = Res.drawable.ic_location_on_24px,
                     name = place.name,
                     detail = place.address,
-                    selected = picked == "$PickRecent$index",
-                    shape = groupedItemShape(index, places.size),
-                    onClick = { onPick("$PickRecent$index") },
+                    selected = picked == PlaceChoice.Recent(index),
+                    shape = groupedItemShape(index, options.recent.size),
+                    onClick = { onPick(PlaceChoice.Recent(index)) },
                 )
             }
         }
