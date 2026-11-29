@@ -1,11 +1,13 @@
 package vn.id.tozydev.tusu.ui.feature.composer.component
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.AssistChip
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -14,6 +16,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.painterResource
@@ -29,6 +33,7 @@ import vn.id.tozydev.tusu.generated.resources.ic_location_on_24px
 import vn.id.tozydev.tusu.generated.resources.location_locating
 import vn.id.tozydev.tusu.ui.component.CompactMapTile
 import vn.id.tozydev.tusu.ui.component.LocationCard
+import vn.id.tozydev.tusu.ui.component.dashedBorder
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
 /**
@@ -86,20 +91,35 @@ fun ComposerLocation(
     }
 }
 
+private val AddShape = RoundedCornerShape(16.dp)
+
+/** A dashed "add" button, as the design draws every way to add something. */
 @Composable
 private fun LocationChip(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    AssistChip(
-        onClick = onClick,
-        label = { Text(text, maxLines = 1) },
-        leadingIcon = {
-            Icon(
-                painter = painterResource(Res.drawable.ic_location_on_24px),
-                contentDescription = null,
-                modifier = Modifier.size(18.dp),
-            )
-        },
-        modifier = modifier,
-    )
+    Row(
+        modifier =
+            modifier
+                .height(44.dp)
+                .clip(AddShape)
+                .dashedBorder(AddShape, MaterialTheme.colorScheme.outlineVariant)
+                .clickable(role = Role.Button, onClick = onClick)
+                .padding(horizontal = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Icon(
+            painter = painterResource(Res.drawable.ic_location_on_24px),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(18.dp),
+        )
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+        )
+    }
 }
 
 @Composable

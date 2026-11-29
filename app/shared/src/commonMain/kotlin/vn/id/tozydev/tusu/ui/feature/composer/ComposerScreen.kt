@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -29,8 +30,10 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.mohamedrejeb.richeditor.model.RichTextState
+import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
+import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.painterResource
@@ -40,8 +43,9 @@ import vn.id.tozydev.tusu.domain.model.MediaType
 import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.composer_show_keyboard
 import vn.id.tozydev.tusu.generated.resources.ic_keyboard_24px
-import vn.id.tozydev.tusu.ui.component.DateTimePickerDialog
 import vn.id.tozydev.tusu.ui.component.EmojiPickerRoute
+import vn.id.tozydev.tusu.ui.component.EntryDatePickerDialog
+import vn.id.tozydev.tusu.ui.component.EntryTimePickerDialog
 import vn.id.tozydev.tusu.ui.component.MediaUi
 import vn.id.tozydev.tusu.ui.component.WritingPrompt
 import vn.id.tozydev.tusu.ui.component.labelChipsOf
@@ -78,6 +82,7 @@ fun ComposerScreen(
     var emojiSheetOpen by rememberSaveable { mutableStateOf(false) }
     var labelSheetOpen by rememberSaveable { mutableStateOf(false) }
     var locationSheetOpen by rememberSaveable { mutableStateOf(false) }
+    var dateDialogOpen by rememberSaveable { mutableStateOf(false) }
     var timeDialogOpen by rememberSaveable { mutableStateOf(false) }
     val focusRequester = remember { FocusRequester() }
     val editable = !state.isLoading && state.loadError == null && !state.isReadOnly
@@ -94,7 +99,10 @@ fun ComposerScreen(
             onRecord = actions.onRecord,
             onAddLocation = if (state.location == null) ({ locationSheetOpen = true }) else null,
         )
-    Surface(modifier = modifier.fillMaxSize()) {
+    Surface(
+        modifier = modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+    ) {
         Box(Modifier.fillMaxSize().safeDrawingPadding()) {
             ComposerContent(
                 state = state,
@@ -109,6 +117,7 @@ fun ComposerScreen(
                 onEmojiClick = { emojiSheetOpen = true },
                 onLabelsClick = { labelSheetOpen = true },
                 onLocationClick = { locationSheetOpen = true },
+                onDateClick = { dateDialogOpen = true },
                 onTimeClick = { timeDialogOpen = true },
                 prompt = prompt,
             )
@@ -127,10 +136,12 @@ fun ComposerScreen(
         emojiSheetOpen = emojiSheetOpen,
         labelSheetOpen = labelSheetOpen,
         locationSheetOpen = locationSheetOpen,
+        dateDialogOpen = dateDialogOpen,
         timeDialogOpen = timeDialogOpen,
         onEmojiSheetClose = { emojiSheetOpen = false },
         onLabelSheetClose = { labelSheetOpen = false },
         onLocationSheetClose = { locationSheetOpen = false },
+        onDateDialogClose = { dateDialogOpen = false },
         onTimeDialogClose = { timeDialogOpen = false },
     )
 }
@@ -150,6 +161,7 @@ private fun ComposerContent(
     onEmojiClick: () -> Unit,
     onLabelsClick: () -> Unit,
     onLocationClick: () -> Unit,
+    onDateClick: () -> Unit,
     onTimeClick: () -> Unit,
     prompt: WritingPrompt?,
     modifier: Modifier = Modifier,
@@ -161,6 +173,7 @@ private fun ComposerContent(
             saveIndicator = state.saveIndicator,
             onClose = actions.onClose,
             onRetrySave = actions.onRetrySave,
+            onDateClick = onDateClick,
             onTimeClick = onTimeClick,
             timeEnabled = editable,
             modifier = Modifier.fillMaxWidth(),
@@ -169,59 +182,74 @@ private fun ComposerContent(
             onUndo = actions.onUndo,
             onRedo = actions.onRedo,
         )
-        if (editable) {
-            val otherColor = MaterialTheme.colorScheme.outline
-            val chips =
-                remember(state.selectedLabelIds, state.labels, state.labelGroups, otherColor) {
-                    labelChipsOf(
-                        state.labels.filter { it.id in state.selectedLabelIds },
-                        state.labelGroups,
-                        otherColor,
+        // Everything under the top bar sits on one white card, as in the design.
+        Surface(
+            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLowest,
+            modifier = Modifier.weight(1f).fillMaxWidth().padding(top = 4.dp),
+        ) {
+            Column(Modifier.fillMaxSize()) {
+                if (editable) {
+                    val otherColor = MaterialTheme.colorScheme.outline
+                    val chips =
+                        remember(
+                            state.selectedLabelIds,
+                            state.labels,
+                            state.labelGroups,
+                            otherColor,
+                        ) {
+                            labelChipsOf(
+                                state.labels.filter { it.id in state.selectedLabelIds },
+                                state.labelGroups,
+                                otherColor,
+                            )
+                        }
+                    ComposerEmojiRow(
+                        emoji = state.emoji,
+                        onClick = onEmojiClick,
+                        labels = chips,
+                        onLabelsClick = onLabelsClick,
+                    )
+                    // Pinned with the emoji row: the editor scrolls itself into view when it takes
+                    // focus, which would push a place at the top of the scrolling part out of
+                    // sight.
+                    ComposerLocation(
+                        location = state.location,
+                        isLocating = state.isLocating,
+                        suggestedLocation = state.suggestedLocation,
+                        onOpen = onLocationClick,
+                        onRemove = { actions.onLocationChange(null) },
+                        onAcceptSuggestion = actions.onLocationChange,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                     )
                 }
-            ComposerEmojiRow(
-                emoji = state.emoji,
-                onClick = onEmojiClick,
-                labels = chips,
-                onLabelsClick = onLabelsClick,
-            )
-            // Pinned with the emoji row: the editor scrolls itself into view when it takes
-            // focus, which would push a place at the top of the scrolling part out of sight.
-            ComposerLocation(
-                location = state.location,
-                isLocating = state.isLocating,
-                suggestedLocation = state.suggestedLocation,
-                onOpen = onLocationClick,
-                onRemove = { actions.onLocationChange(null) },
-                onAcceptSuggestion = actions.onLocationChange,
-                modifier = Modifier.padding(horizontal = 20.dp),
-            )
-        }
-        ComposerBody(
-            isLoading = state.isLoading,
-            loadError = state.loadError,
-            isReadOnly = state.isReadOnly,
-            readOnlyText = state.readOnlyText,
-            richTextState = richTextState,
-            focusRequester = focusRequester,
-            header = {
-                PhotoStrip(state.photos, actions)
-                VoiceList(state.voices, actions)
-            },
-            prompt = prompt,
-            modifier = Modifier.weight(1f).fillMaxWidth(),
-        )
-        if (editable) {
-            ComposerBottomBar(
-                recording = state.recording,
-                imeVisible = imeVisible,
-                attach = attach,
-                formatOpen = formatOpen,
-                onFormatToggle = onFormatToggle,
-                richTextState = richTextState,
-                focusRequester = focusRequester,
-                actions = actions,
-            )
+                ComposerBody(
+                    isLoading = state.isLoading,
+                    loadError = state.loadError,
+                    isReadOnly = state.isReadOnly,
+                    readOnlyText = state.readOnlyText,
+                    richTextState = richTextState,
+                    focusRequester = focusRequester,
+                    header = {
+                        PhotoStrip(state.photos, actions)
+                        VoiceList(state.voices, actions)
+                    },
+                    prompt = prompt,
+                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                )
+                if (editable) {
+                    ComposerBottomBar(
+                        recording = state.recording,
+                        imeVisible = imeVisible,
+                        attach = attach,
+                        formatOpen = formatOpen,
+                        onFormatToggle = onFormatToggle,
+                        richTextState = richTextState,
+                        focusRequester = focusRequester,
+                        actions = actions,
+                    )
+                }
+            }
         }
     }
 }
@@ -234,10 +262,12 @@ private fun ComposerSheets(
     emojiSheetOpen: Boolean,
     labelSheetOpen: Boolean,
     locationSheetOpen: Boolean,
+    dateDialogOpen: Boolean,
     timeDialogOpen: Boolean,
     onEmojiSheetClose: () -> Unit,
     onLabelSheetClose: () -> Unit,
     onLocationSheetClose: () -> Unit,
+    onDateDialogClose: () -> Unit,
     onTimeDialogClose: () -> Unit,
 ) {
     if (locationSheetOpen) {
@@ -271,12 +301,27 @@ private fun ComposerSheets(
     }
     val occurredAt = state.occurredAt
     val currentTimeZone = state.currentTimeZone
-    if (timeDialogOpen && occurredAt != null && currentTimeZone != null) {
-        // The picker works in the current zone, the same zone the ViewModel converts back with.
-        DateTimePickerDialog(
-            initial = occurredAt.toLocalDateTime(currentTimeZone),
+    if (occurredAt == null || currentTimeZone == null) return
+    // The pickers work in the current zone, the same zone the ViewModel converts back with.
+    val current = occurredAt.toLocalDateTime(currentTimeZone)
+    val now = Clock.System.now().toLocalDateTime(currentTimeZone)
+    if (dateDialogOpen) {
+        EntryDatePickerDialog(
+            initial = current.date,
+            today = now.date,
             onConfirm = {
-                actions.onOccurredAtChange(it)
+                actions.onOccurredAtChange(LocalDateTime(it, current.time))
+                onDateDialogClose()
+            },
+            onDismiss = onDateDialogClose,
+        )
+    }
+    if (timeDialogOpen) {
+        EntryTimePickerDialog(
+            initial = current.time,
+            now = now.time,
+            onConfirm = {
+                actions.onOccurredAtChange(LocalDateTime(current.date, it))
                 onTimeDialogClose()
             },
             onDismiss = onTimeDialogClose,

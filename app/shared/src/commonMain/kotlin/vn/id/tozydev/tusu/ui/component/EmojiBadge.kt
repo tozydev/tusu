@@ -16,12 +16,8 @@ import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.drawOutline
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -100,26 +96,10 @@ fun EmojiBadge(
 }
 
 @Composable
-private fun dashedOutline(shape: Shape): Modifier {
-    val color = MaterialTheme.colorScheme.outline
-    val density = LocalDensity.current
-    return Modifier.drawBehind {
-        val stroke = with(density) { 1.5.dp.toPx() }
-        drawOutline(
-            outline = shape.createOutline(size, layoutDirection, density),
-            color = color,
-            style =
-                Stroke(
-                    width = stroke,
-                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(stroke * 4, stroke * 3)),
-                ),
-        )
-    }
-}
-
-@Composable
 private fun EmojiBadgeContent(emoji: String?, size: Dp, shape: Shape) {
-    val outline = if (emoji == null) dashedOutline(shape) else Modifier
+    val outline =
+        if (emoji == null) Modifier.dashedBorder(shape, MaterialTheme.colorScheme.outline)
+        else Modifier
     Box(Modifier.fillMaxSize().then(outline), contentAlignment = Alignment.Center) {
         if (emoji != null) {
             val fontSize = with(LocalDensity.current) { (size * EmojiScale).toSp() }

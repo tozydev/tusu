@@ -94,6 +94,12 @@
     <string name="action_ok">OK</string>
     <string name="action_cancel">Cancel</string>
     <string name="date_time_picker_time_title">Select time</string>
+    <string name="date_picker_entry_day">Entry date</string>
+    <string name="date_picker_day_before">2 days ago</string>
+    <string name="date_picker_last_week">A week ago</string>
+    <string name="time_picker_entry_time">Entry time</string>
+    <string name="time_picker_now">Now</string>
+    <string name="date_picker_future">%1$s, not yet</string>
     <plurals name="label_group_single_notice">
         <item quantity="one">%1$d entry still has several labels from this group; it stays as it is.</item>
         <item quantity="other">%1$d entries still have several labels from this group; they stay as they are.</item>
@@ -207,6 +213,8 @@
     <string name="location_recent">Recent</string>
     <string name="composer_remove_photo">Remove photo</string>
     <string name="composer_change_time">Change date and time</string>
+    <string name="composer_change_date_label">Change the date, now %1$s</string>
+    <string name="composer_change_time_label">Change the time, now %1$s</string>
     <string name="composer_format_toggle">Aa</string>
     <string name="composer_format_description">Text formatting</string>
     <string name="format_bold">Bold</string>

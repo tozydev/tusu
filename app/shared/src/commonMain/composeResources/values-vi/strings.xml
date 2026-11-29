@@ -94,6 +94,12 @@
     <string name="action_ok">OK</string>
     <string name="action_cancel">Huỷ</string>
     <string name="date_time_picker_time_title">Chọn giờ</string>
+    <string name="date_picker_entry_day">Ngày của entry</string>
+    <string name="date_picker_day_before">Hôm kia</string>
+    <string name="date_picker_last_week">Tuần trước</string>
+    <string name="time_picker_entry_time">Giờ của entry</string>
+    <string name="time_picker_now">Bây giờ</string>
+    <string name="date_picker_future">%1$s, chưa tới</string>
     <plurals name="label_group_single_notice">
         <item quantity="other">%1$d entry đang có nhiều nhãn trong nhóm này; các entry đó giữ nguyên.</item>
     </plurals>
@@ -205,6 +211,8 @@
     <string name="location_recent">Gần đây</string>
     <string name="composer_remove_photo">Bỏ ảnh</string>
     <string name="composer_change_time">Đổi ngày giờ</string>
+    <string name="composer_change_date_label">Đổi ngày, hiện là %1$s</string>
+    <string name="composer_change_time_label">Đổi giờ, hiện là %1$s</string>
     <string name="composer_format_toggle">Aa</string>
     <string name="composer_format_description">Định dạng chữ</string>
     <string name="format_bold">Đậm</string>
