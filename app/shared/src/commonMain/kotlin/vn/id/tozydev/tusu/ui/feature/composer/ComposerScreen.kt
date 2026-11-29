@@ -43,6 +43,7 @@ import vn.id.tozydev.tusu.generated.resources.ic_keyboard_24px
 import vn.id.tozydev.tusu.ui.component.DateTimePickerDialog
 import vn.id.tozydev.tusu.ui.component.EmojiPickerRoute
 import vn.id.tozydev.tusu.ui.component.MediaUi
+import vn.id.tozydev.tusu.ui.component.WritingPrompt
 import vn.id.tozydev.tusu.ui.component.labelChipsOf
 import vn.id.tozydev.tusu.ui.feature.composer.component.AttachAction
 import vn.id.tozydev.tusu.ui.feature.composer.component.ComposerBody
@@ -71,6 +72,7 @@ fun ComposerScreen(
     richTextState: RichTextState,
     actions: ComposerActions,
     modifier: Modifier = Modifier,
+    prompt: WritingPrompt? = null,
 ) {
     var formatOpen by rememberSaveable { mutableStateOf(false) }
     var emojiSheetOpen by rememberSaveable { mutableStateOf(false) }
@@ -108,6 +110,7 @@ fun ComposerScreen(
                 onLabelsClick = { labelSheetOpen = true },
                 onLocationClick = { locationSheetOpen = true },
                 onTimeClick = { timeDialogOpen = true },
+                prompt = prompt,
             )
             // Over the content, so opening the menu does not push the editor up.
             if (editable && state.recording == null && !imeVisible) {
@@ -148,6 +151,7 @@ private fun ComposerContent(
     onLabelsClick: () -> Unit,
     onLocationClick: () -> Unit,
     onTimeClick: () -> Unit,
+    prompt: WritingPrompt?,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier.fillMaxSize()) {
@@ -204,6 +208,7 @@ private fun ComposerContent(
                 PhotoStrip(state.photos, actions)
                 VoiceList(state.voices, actions)
             },
+            prompt = prompt,
             modifier = Modifier.weight(1f).fillMaxWidth(),
         )
         if (editable) {

@@ -13,17 +13,22 @@ import vn.id.tozydev.tusu.domain.error.LocationError
 import vn.id.tozydev.tusu.domain.error.MediaError
 import vn.id.tozydev.tusu.domain.model.AppPermission
 import vn.id.tozydev.tusu.ui.component.OnBackgroundEffect
+import vn.id.tozydev.tusu.ui.component.WritingPrompt
 import vn.id.tozydev.tusu.ui.platform.rememberCameraLauncher
 import vn.id.tozydev.tusu.ui.platform.rememberPermissionRequester
 import vn.id.tozydev.tusu.ui.platform.rememberPhotoPickerLauncher
 
-/** Writes a new entry (dated [date] when given), or edits [entryId]; [onClose] leaves it. */
+/**
+ * Writes a new entry (dated [date] when given, started from [prompt] when given), or edits
+ * [entryId]; [onClose] leaves it.
+ */
 @Composable
 fun ComposerRoute(
     entryId: Uuid?,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
     date: LocalDate? = null,
+    prompt: WritingPrompt? = null,
 ) {
     val viewModel = metroViewModel<ComposerViewModel>()
     LaunchedEffect(entryId) { viewModel.bind(entryId, date) }
@@ -93,5 +98,6 @@ fun ComposerRoute(
                 onCreateLabel = viewModel::onCreateLabel,
             ),
         modifier = modifier,
+        prompt = prompt,
     )
 }

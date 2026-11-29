@@ -3,6 +3,7 @@ package vn.id.tozydev.tusu.ui.navigation
 import androidx.navigation3.runtime.NavKey
 import kotlin.uuid.Uuid
 import kotlinx.datetime.LocalDate
+import vn.id.tozydev.tusu.ui.component.WritingPrompt
 import vn.id.tozydev.tusu.ui.feature.settings.SettingsPage
 
 // The back stack is [Timeline, <other tab>?, Search?, EntryDetail?, Composer? | Viewer?], or
@@ -54,9 +55,13 @@ fun MutableList<NavKey>.openSearch(): Boolean {
 }
 
 /** Opens the composer over a tab or the entry detail; returns false from any other route. */
-fun MutableList<NavKey>.openComposer(entryId: Uuid? = null, date: LocalDate? = null): Boolean {
+fun MutableList<NavKey>.openComposer(
+    entryId: Uuid? = null,
+    date: LocalDate? = null,
+    prompt: WritingPrompt? = null,
+): Boolean {
     if (!canOpenOverContent()) return false
-    add(AppRoute.Composer(entryId, date))
+    add(AppRoute.Composer(entryId, date, prompt))
     return true
 }
 

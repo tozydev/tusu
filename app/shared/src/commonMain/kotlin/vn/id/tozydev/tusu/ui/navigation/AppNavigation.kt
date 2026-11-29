@@ -1,5 +1,6 @@
 package vn.id.tozydev.tusu.ui.navigation
 
+import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -21,6 +22,7 @@ import vn.id.tozydev.tusu.ui.feature.composer.ComposerRoute
 import vn.id.tozydev.tusu.ui.feature.entry.EntryDetailRoute
 import vn.id.tozydev.tusu.ui.feature.labels.LabelsRoute
 import vn.id.tozydev.tusu.ui.feature.media.MediaRoute
+import vn.id.tozydev.tusu.ui.feature.onboarding.OnboardingRoute
 import vn.id.tozydev.tusu.ui.feature.search.SearchRoute
 import vn.id.tozydev.tusu.ui.feature.settings.SettingsPageRoute
 import vn.id.tozydev.tusu.ui.feature.settings.SettingsRoute
@@ -29,9 +31,12 @@ import vn.id.tozydev.tusu.ui.feature.trash.TrashRoute
 import vn.id.tozydev.tusu.ui.feature.viewer.LibraryViewerRoute
 import vn.id.tozydev.tusu.ui.feature.viewer.ViewerRoute
 
-/** The navigation host and app frame. Needs [LocalMessageHostState] to be provided. */
+/**
+ * The navigation host and app frame, or onboarding while [showOnboarding]. Needs
+ * [LocalMessageHostState] to be provided.
+ */
 @Composable
-fun AppNavigation(modifier: Modifier = Modifier) {
+fun AppNavigation(showOnboarding: Boolean, modifier: Modifier = Modifier) {
     val backStack = rememberNavBackStack(AppRouteSavedStateConfiguration, AppRoute.Timeline)
     val currentTab = backStack.currentTab
     // Keeps the bar's selection while it animates out over a non-tab destination.
@@ -40,13 +45,20 @@ fun AppNavigation(modifier: Modifier = Modifier) {
 
     AppFrame(
         selectedTab = currentTab ?: lastTab,
-        barVisible = backStack.showsNavigationBar,
+        barVisible = !showOnboarding && backStack.showsNavigationBar,
         onTabSelect = { backStack.selectTab(it) },
         onNewEntryClick = { backStack.openComposer() },
         messageHostState = LocalMessageHostState.current,
         modifier = modifier,
     ) { contentPadding ->
-        AppNavDisplay(backStack = backStack, contentPadding = contentPadding)
+        Crossfade(targetState = showOnboarding) { onboarding ->
+            if (onboarding) {
+                // The back stack stays above, so the composer opened here waits underneath.
+                OnboardingRoute(onWriteFirst = { backStack.openComposer(prompt = it) })
+            } else {
+                AppNavDisplay(backStack = backStack, contentPadding = contentPadding)
+            }
+        }
     }
 }
 
@@ -115,6 +127,7 @@ private fun AppNavDisplay(
                     ComposerRoute(
                         entryId = route.entryId,
                         date = route.date,
+                        prompt = route.prompt,
                         onClose = { backStack.navigateBack() },
                     )
                 }

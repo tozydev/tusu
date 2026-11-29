@@ -1,4 +1,4 @@
-package vn.id.tozydev.tusu.ui.feature.settings.component
+package vn.id.tozydev.tusu.ui.component
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -28,18 +28,17 @@ import vn.id.tozydev.tusu.generated.resources.action_cancel
 import vn.id.tozydev.tusu.generated.resources.pin_confirm_title
 import vn.id.tozydev.tusu.generated.resources.pin_current_title
 import vn.id.tozydev.tusu.generated.resources.pin_new_title
-import vn.id.tozydev.tusu.ui.component.PinDots
-import vn.id.tozydev.tusu.ui.component.PinPad
-import vn.id.tozydev.tusu.ui.feature.settings.PinFlow
-import vn.id.tozydev.tusu.ui.feature.settings.PinPurpose
-import vn.id.tozydev.tusu.ui.feature.settings.PinStep
+import vn.id.tozydev.tusu.ui.format.UiText
 import vn.id.tozydev.tusu.ui.format.asString
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
 /** Full-screen PIN entry for setting, confirming or checking the app lock PIN. */
 @Composable
 fun PinDialog(
-    flow: PinFlow,
+    step: PinStep,
+    entered: String,
+    error: UiText?,
+    isWorking: Boolean,
     onDigit: (Char) -> Unit,
     onDelete: () -> Unit,
     onCancel: () -> Unit,
@@ -48,13 +47,16 @@ fun PinDialog(
         onDismissRequest = onCancel,
         properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
-        PinDialogContent(flow, onDigit, onDelete, onCancel)
+        PinDialogContent(step, entered, error, isWorking, onDigit, onDelete, onCancel)
     }
 }
 
 @Composable
 private fun PinDialogContent(
-    flow: PinFlow,
+    step: PinStep,
+    entered: String,
+    error: UiText?,
+    isWorking: Boolean,
     onDigit: (Char) -> Unit,
     onDelete: () -> Unit,
     onCancel: () -> Unit,
@@ -67,20 +69,20 @@ private fun PinDialogContent(
             verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
         ) {
             Text(
-                text = stringResource(flow.step.title),
+                text = stringResource(step.title),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.ExtraBold,
                 textAlign = TextAlign.Center,
             )
-            PinDots(filled = flow.entered.length, length = PIN_LENGTH, isError = flow.error != null)
+            PinDots(filled = entered.length, length = PIN_LENGTH, isError = error != null)
             Text(
-                text = flow.error?.asString().orEmpty(),
+                text = error?.asString().orEmpty(),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.error,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
-            PinPad(onDigit = onDigit, onDelete = onDelete, enabled = !flow.isWorking)
+            PinPad(onDigit = onDigit, onDelete = onDelete, enabled = !isWorking)
             TextButton(onClick = onCancel) { Text(stringResource(Res.string.action_cancel)) }
         }
     }
@@ -99,7 +101,10 @@ private val PinStep.title
 private fun PinDialogContentPreview() {
     AppTheme {
         PinDialogContent(
-            flow = PinFlow(PinPurpose.ENABLE, PinStep.NEW, entered = "12"),
+            step = PinStep.NEW,
+            entered = "12",
+            error = null,
+            isWorking = false,
             onDigit = {},
             onDelete = {},
             onCancel = {},

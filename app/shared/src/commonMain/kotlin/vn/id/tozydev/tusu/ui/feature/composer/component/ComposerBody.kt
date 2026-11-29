@@ -14,6 +14,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.mohamedrejeb.richeditor.model.RichTextState
 import vn.id.tozydev.tusu.ui.component.EmptyState
+import vn.id.tozydev.tusu.ui.component.WritingPrompt
 import vn.id.tozydev.tusu.ui.format.UiText
 import vn.id.tozydev.tusu.ui.format.asString
 import vn.id.tozydev.tusu.ui.theme.AppTheme
@@ -29,6 +30,7 @@ fun ComposerBody(
     focusRequester: FocusRequester,
     header: @Composable () -> Unit,
     modifier: Modifier = Modifier,
+    prompt: WritingPrompt? = null,
 ) {
     Box(modifier = modifier) {
         when {
@@ -42,6 +44,7 @@ fun ComposerBody(
                     focusRequester = focusRequester,
                     header = header,
                     modifier = Modifier.fillMaxSize(),
+                    prompt = prompt,
                 )
         }
     }

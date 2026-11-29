@@ -16,7 +16,7 @@ import vn.id.tozydev.tusu.generated.resources.privacy_change_pin
 import vn.id.tozydev.tusu.generated.resources.privacy_lock
 import vn.id.tozydev.tusu.generated.resources.privacy_lock_description
 import vn.id.tozydev.tusu.generated.resources.settings_privacy
-import vn.id.tozydev.tusu.ui.feature.settings.component.PinDialog
+import vn.id.tozydev.tusu.ui.component.PinDialog
 import vn.id.tozydev.tusu.ui.feature.settings.component.SettingsLinkRow
 import vn.id.tozydev.tusu.ui.feature.settings.component.SettingsScaffold
 import vn.id.tozydev.tusu.ui.feature.settings.component.SettingsSection
@@ -90,7 +90,10 @@ fun PrivacySettingsScreen(
     }
     state.pinFlow?.let { flow ->
         PinDialog(
-            flow = flow,
+            step = flow.step,
+            entered = flow.entered,
+            error = flow.error,
+            isWorking = flow.isWorking,
             onDigit = actions.onPinDigit,
             onDelete = actions.onPinDelete,
             onCancel = actions.onPinCancel,

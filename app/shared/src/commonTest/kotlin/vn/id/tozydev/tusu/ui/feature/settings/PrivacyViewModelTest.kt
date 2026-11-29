@@ -10,6 +10,7 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import vn.id.tozydev.tusu.domain.model.AppLockConfig
 import vn.id.tozydev.tusu.ui.component.AppMessages
+import vn.id.tozydev.tusu.ui.component.PinStep
 import vn.id.tozydev.tusu.ui.feature.lock.FakeAppLock
 import vn.id.tozydev.tusu.ui.feature.lock.FakeAppLockRepository
 

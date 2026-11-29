@@ -11,6 +11,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.setSingletonImageLoaderFactory
 import dev.zacsweers.metrox.viewmodel.LocalMetroViewModelFactory
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import vn.id.tozydev.tusu.di.AppGraph
 import vn.id.tozydev.tusu.domain.model.AppSettings
 import vn.id.tozydev.tusu.ui.component.LocalMessageHostState
@@ -27,6 +29,13 @@ import vn.id.tozydev.tusu.ui.theme.AppTheme
 fun App(appGraph: AppGraph, modifier: Modifier = Modifier) {
     setSingletonImageLoaderFactory { context -> newAppImageLoader(context, appGraph.cacheDir) }
     val settings by appGraph.settingsRepository.settings.collectAsStateWithLifecycle(AppSettings())
+    val onboardingCompleted by
+        remember(appGraph) {
+                appGraph.settingsRepository.settings
+                    .map { it.isOnboardingCompleted }
+                    .distinctUntilChanged()
+            }
+            .collectAsStateWithLifecycle(null)
     CompositionLocalProvider(LocalMetroViewModelFactory provides appGraph.metroViewModelFactory) {
         ProvideAppLanguage(settings.language) {
             ProvideAppDateTimeFormatter(settings.timeFormat, settings.dateFormat) {
@@ -38,7 +47,11 @@ fun App(appGraph: AppGraph, modifier: Modifier = Modifier) {
                     CompositionLocalProvider(LocalMessageHostState provides messageHostState) {
                         MessageEffect(appGraph.appMessages.messages, messageHostState)
                         Surface(modifier = modifier.fillMaxSize()) {
-                            LockGate(appGraph.appLockGate) { AppNavigation() }
+                            LockGate(appGraph.appLockGate) {
+                                // Null until read, so the timeline never flashes before
+                                // onboarding on the first start.
+                                onboardingCompleted?.let { AppNavigation(showOnboarding = !it) }
+                            }
                         }
                     }
                 }

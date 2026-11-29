@@ -29,9 +29,14 @@ import org.jetbrains.compose.resources.stringResource
 import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.composer_placeholder_feeling
 import vn.id.tozydev.tusu.generated.resources.composer_placeholder_learned
+import vn.id.tozydev.tusu.ui.component.WritingPrompt
+import vn.id.tozydev.tusu.ui.component.text
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
-/** The rich text editor; it takes focus when shown so the keyboard opens at once. */
+/**
+ * The rich text editor; it takes focus when shown so the keyboard opens at once. An empty editor
+ * shows [prompt] when given, else one of two general prompts.
+ */
 @OptIn(ExperimentalRichTextApi::class)
 @Composable
 fun ComposerEditor(
@@ -39,13 +44,17 @@ fun ComposerEditor(
     focusRequester: FocusRequester,
     header: @Composable () -> Unit,
     modifier: Modifier = Modifier,
+    prompt: WritingPrompt? = null,
 ) {
     // Picked once per opening, so the prompt does not change while the user is writing.
     val placeholderIndex = rememberSaveable { Random.nextInt(2) }
     val placeholder =
         stringResource(
-            if (placeholderIndex == 0) Res.string.composer_placeholder_feeling
-            else Res.string.composer_placeholder_learned,
+            when {
+                prompt != null -> prompt.text
+                placeholderIndex == 0 -> Res.string.composer_placeholder_feeling
+                else -> Res.string.composer_placeholder_learned
+            },
         )
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
 

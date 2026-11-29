@@ -24,6 +24,7 @@ import vn.id.tozydev.tusu.generated.resources.pin_mismatch
 import vn.id.tozydev.tusu.generated.resources.pin_set
 import vn.id.tozydev.tusu.platform.AppLock
 import vn.id.tozydev.tusu.ui.component.AppMessages
+import vn.id.tozydev.tusu.ui.component.PinStep
 import vn.id.tozydev.tusu.ui.component.UiMessage
 import vn.id.tozydev.tusu.ui.format.UiText
 import vn.id.tozydev.tusu.ui.format.toUiText
