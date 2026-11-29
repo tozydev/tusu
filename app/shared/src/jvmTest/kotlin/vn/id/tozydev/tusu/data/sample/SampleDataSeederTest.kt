@@ -186,15 +186,15 @@ class SampleDataSeederTest :
                 }
             }
 
-            test("every entry has text or photos, and two have only photos") {
+            test("every entry has text or photos, and five have only photos and no labels") {
                 withSeeder { f ->
                     f.seeder.seedIfEmpty()
                     val entries = f.allEntries()
 
                     entries.all { it.textPlain.isNotBlank() || it.media.isNotEmpty() } shouldBe true
-                    entries.count { it.textPlain.isBlank() } shouldBe 2
-                    entries.filter { it.textPlain.isBlank() }.all { it.media.isNotEmpty() } shouldBe
-                        true
+                    val photosOnly = entries.filter { it.textPlain.isBlank() }
+                    photosOnly.size shouldBe 5
+                    photosOnly.all { it.media.isNotEmpty() && it.labels.isEmpty() } shouldBe true
                 }
             }
 
