@@ -35,10 +35,10 @@ class PrivacyViewModelTest :
             test("turning the lock on asks for a new PIN twice and stores it") {
                 withViewModel { vm, repo ->
                     vm.onLockToggle(true)
-                    vm.uiState.value.pinFlow?.step shouldBe PinStep.NEW
+                    vm.uiState.value.pinFlow?.entry?.step shouldBe PinStep.NEW
 
                     vm.type("1234")
-                    vm.uiState.value.pinFlow?.step shouldBe PinStep.CONFIRM
+                    vm.uiState.value.pinFlow?.entry?.step shouldBe PinStep.CONFIRM
                     vm.type("1234")
 
                     vm.uiState.value.pinFlow shouldBe null
@@ -54,8 +54,8 @@ class PrivacyViewModelTest :
                     vm.type("4321")
 
                     val flow = vm.uiState.value.pinFlow
-                    flow?.step shouldBe PinStep.NEW
-                    flow?.error shouldNotBe null
+                    flow?.entry?.step shouldBe PinStep.NEW
+                    flow?.entry?.error shouldNotBe null
                     repo.pin shouldBe null
                 }
             }
@@ -64,10 +64,10 @@ class PrivacyViewModelTest :
                 val repo = FakeAppLockRepository(AppLockConfig(isEnabled = true), pin = "2468")
                 withViewModel(repo) { vm, _ ->
                     vm.onLockToggle(false)
-                    vm.uiState.value.pinFlow?.step shouldBe PinStep.CURRENT
+                    vm.uiState.value.pinFlow?.entry?.step shouldBe PinStep.CURRENT
 
                     vm.type("0000")
-                    vm.uiState.value.pinFlow?.error shouldNotBe null
+                    vm.uiState.value.pinFlow?.entry?.error shouldNotBe null
                     repo.config.value.isEnabled shouldBe true
 
                     vm.type("2468")
@@ -81,7 +81,7 @@ class PrivacyViewModelTest :
                 withViewModel(repo) { vm, _ ->
                     vm.onChangePin()
                     vm.type("2468")
-                    vm.uiState.value.pinFlow?.step shouldBe PinStep.NEW
+                    vm.uiState.value.pinFlow?.entry?.step shouldBe PinStep.NEW
                     vm.type("1357")
                     vm.type("1357")
 
@@ -106,7 +106,7 @@ class PrivacyViewModelTest :
                     vm.onLockToggle(true)
                     vm.type("12")
                     vm.onPinDelete()
-                    vm.uiState.value.pinFlow?.entered shouldBe "1"
+                    vm.uiState.value.pinFlow?.entry?.entered shouldBe "1"
                 }
             }
         },

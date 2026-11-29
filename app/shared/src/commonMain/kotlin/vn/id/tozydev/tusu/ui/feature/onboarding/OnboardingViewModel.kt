@@ -16,15 +16,14 @@ import vn.id.tozydev.tusu.domain.error.Outcome
 import vn.id.tozydev.tusu.domain.error.PermissionError
 import vn.id.tozydev.tusu.domain.error.SettingsError
 import vn.id.tozydev.tusu.domain.model.LocationMode
-import vn.id.tozydev.tusu.domain.model.PIN_LENGTH
 import vn.id.tozydev.tusu.domain.repository.AppLockRepository
 import vn.id.tozydev.tusu.domain.repository.SettingsRepository
 import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.action_open_settings
-import vn.id.tozydev.tusu.generated.resources.pin_mismatch
 import vn.id.tozydev.tusu.generated.resources.pin_set
 import vn.id.tozydev.tusu.platform.AppLock
 import vn.id.tozydev.tusu.ui.component.WritingPrompt
+import vn.id.tozydev.tusu.ui.component.pin.PinEntry
 import vn.id.tozydev.tusu.ui.component.pin.PinStep
 import vn.id.tozydev.tusu.ui.format.UiText
 import vn.id.tozydev.tusu.ui.format.toUiText
@@ -106,7 +105,7 @@ class OnboardingViewModel(
     /** Turning on asks for a new PIN. Turning off needs no PIN: the user has just unlocked. */
     fun onLockToggle(enabled: Boolean) {
         if (enabled) {
-            _uiState.update { it.copy(pinSetup = PinSetup()) }
+            _uiState.update { it.copy(pinSetup = PinEntry(PinStep.NEW)) }
         } else {
             viewModelScope.launch { report(appLockRepository.disable()) }
         }
@@ -114,22 +113,19 @@ class OnboardingViewModel(
 
     fun onPinDigit(digit: Char) {
         val setup = _uiState.value.pinSetup ?: return
-        if (setup.isWorking || setup.entered.length >= PIN_LENGTH) return
-        val entered = setup.entered + digit
-        updateSetup { it.copy(entered = entered, error = null) }
-        if (entered.length < PIN_LENGTH) return
-        when (setup.step) {
-            PinStep.CONFIRM ->
-                if (entered == setup.newPin) {
-                    savePin(entered)
-                } else {
-                    updateSetup { PinSetup(error = UiText.of(Res.string.pin_mismatch)) }
-                }
-            else -> updateSetup { PinSetup(step = PinStep.CONFIRM, newPin = entered) }
+        when (val result = setup.type(digit)) {
+            PinEntry.Result.Ignored -> Unit
+            is PinEntry.Result.Typing -> updateSetup { result.entry }
+            is PinEntry.Result.Confirmed -> {
+                updateSetup { it.copy(entered = result.pin) }
+                savePin(result.pin)
+            }
+            // Only a new PIN is asked for here.
+            is PinEntry.Result.CheckCurrent -> error("Onboarding never asks for the current PIN")
         }
     }
 
-    fun onPinDelete() = updateSetup { it.copy(entered = it.entered.dropLast(1)) }
+    fun onPinDelete() = updateSetup { it.deleted() }
 
     fun onPinCancel() = _uiState.update { it.copy(pinSetup = null) }
 
@@ -170,7 +166,7 @@ class OnboardingViewModel(
         if (outcome is Outcome.Failure) appMessages.post(UiMessage(outcome.error.toUiText()))
     }
 
-    private fun updateSetup(transform: (PinSetup) -> PinSetup) = _uiState.update { state ->
+    private fun updateSetup(transform: (PinEntry) -> PinEntry) = _uiState.update { state ->
         state.copy(pinSetup = state.pinSetup?.let(transform))
     }
 }

@@ -14,15 +14,14 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import vn.id.tozydev.tusu.domain.error.Outcome
 import vn.id.tozydev.tusu.domain.error.SettingsError
-import vn.id.tozydev.tusu.domain.model.PIN_LENGTH
 import vn.id.tozydev.tusu.domain.repository.AppLockRepository
 import vn.id.tozydev.tusu.generated.resources.Res
 import vn.id.tozydev.tusu.generated.resources.lock_wrong_pin
 import vn.id.tozydev.tusu.generated.resources.pin_changed
 import vn.id.tozydev.tusu.generated.resources.pin_lock_off
-import vn.id.tozydev.tusu.generated.resources.pin_mismatch
 import vn.id.tozydev.tusu.generated.resources.pin_set
 import vn.id.tozydev.tusu.platform.AppLock
+import vn.id.tozydev.tusu.ui.component.pin.PinEntry
 import vn.id.tozydev.tusu.ui.component.pin.PinStep
 import vn.id.tozydev.tusu.ui.format.UiText
 import vn.id.tozydev.tusu.ui.format.toUiText
@@ -53,13 +52,13 @@ class PrivacyViewModel(
     /** Turning on asks for a new PIN; turning off asks for the current one. */
     fun onLockToggle(enabled: Boolean) {
         val flow =
-            if (enabled) PinFlow(PinPurpose.ENABLE, PinStep.NEW)
-            else PinFlow(PinPurpose.DISABLE, PinStep.CURRENT)
+            if (enabled) PinFlow(PinPurpose.ENABLE, PinEntry(PinStep.NEW))
+            else PinFlow(PinPurpose.DISABLE, PinEntry(PinStep.CURRENT))
         _uiState.update { it.copy(pinFlow = flow) }
     }
 
     fun onChangePin() {
-        _uiState.update { it.copy(pinFlow = PinFlow(PinPurpose.CHANGE, PinStep.CURRENT)) }
+        _uiState.update { it.copy(pinFlow = PinFlow(PinPurpose.CHANGE, PinEntry(PinStep.CURRENT))) }
     }
 
     fun onBiometricsToggle(enabled: Boolean) {
@@ -68,41 +67,26 @@ class PrivacyViewModel(
 
     fun onPinDigit(digit: Char) {
         val flow = _uiState.value.pinFlow ?: return
-        if (flow.isWorking || flow.entered.length >= PIN_LENGTH) return
-        val entered = flow.entered + digit
-        updateFlow { it.copy(entered = entered, error = null) }
-        if (entered.length == PIN_LENGTH) submit(flow.copy(entered = entered))
-    }
-
-    fun onPinDelete() = updateFlow { it.copy(entered = it.entered.dropLast(1)) }
-
-    fun onPinCancel() = _uiState.update { it.copy(pinFlow = null) }
-
-    private fun submit(flow: PinFlow) {
-        when (flow.step) {
-            PinStep.CURRENT -> checkCurrent(flow)
-            PinStep.NEW ->
-                updateFlow { it.copy(step = PinStep.CONFIRM, entered = "", newPin = flow.entered) }
-            PinStep.CONFIRM ->
-                if (flow.entered == flow.newPin) {
-                    finish(flow) { repository.setPin(flow.entered) }
-                } else {
-                    updateFlow {
-                        PinFlow(
-                            flow.purpose,
-                            PinStep.NEW,
-                            error = UiText.of(Res.string.pin_mismatch),
-                        )
-                    }
-                }
+        when (val result = flow.entry.type(digit)) {
+            PinEntry.Result.Ignored -> Unit
+            is PinEntry.Result.Typing -> updateEntry { result.entry }
+            is PinEntry.Result.CheckCurrent -> checkCurrent(flow, result.pin)
+            is PinEntry.Result.Confirmed -> {
+                updateEntry { it.copy(entered = result.pin) }
+                finish(flow) { repository.setPin(result.pin) }
+            }
         }
     }
 
-    private fun checkCurrent(flow: PinFlow) {
-        updateFlow { it.copy(isWorking = true) }
+    fun onPinDelete() = updateEntry { it.deleted() }
+
+    fun onPinCancel() = _uiState.update { it.copy(pinFlow = null) }
+
+    private fun checkCurrent(flow: PinFlow, pin: String) {
+        updateEntry { it.copy(entered = pin, isWorking = true) }
         viewModelScope.launch {
-            if (!repository.verifyPin(flow.entered)) {
-                updateFlow {
+            if (!repository.verifyPin(pin)) {
+                updateEntry {
                     it.copy(
                         entered = "",
                         isWorking = false,
@@ -113,13 +97,13 @@ class PrivacyViewModel(
             }
             when (flow.purpose) {
                 PinPurpose.DISABLE -> finish(flow) { repository.disable() }
-                else -> updateFlow { it.copy(step = PinStep.NEW, entered = "", isWorking = false) }
+                else -> updateEntry { PinEntry(PinStep.NEW) }
             }
         }
     }
 
     private fun finish(flow: PinFlow, write: suspend () -> Outcome<Unit, SettingsError>) {
-        updateFlow { it.copy(isWorking = true) }
+        updateEntry { it.copy(isWorking = true) }
         viewModelScope.launch {
             val outcome = write()
             _uiState.update { it.copy(pinFlow = null) }
@@ -140,7 +124,7 @@ class PrivacyViewModel(
         }
     }
 
-    private fun updateFlow(transform: (PinFlow) -> PinFlow) = _uiState.update { state ->
-        state.copy(pinFlow = state.pinFlow?.let(transform))
+    private fun updateEntry(transform: (PinEntry) -> PinEntry) = _uiState.update { state ->
+        state.copy(pinFlow = state.pinFlow?.let { it.copy(entry = transform(it.entry)) })
     }
 }

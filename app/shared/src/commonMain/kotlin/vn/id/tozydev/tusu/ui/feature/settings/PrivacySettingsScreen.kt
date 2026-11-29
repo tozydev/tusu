@@ -90,10 +90,10 @@ fun PrivacySettingsScreen(
     }
     state.pinFlow?.let { flow ->
         PinDialog(
-            step = flow.step,
-            entered = flow.entered,
-            error = flow.error,
-            isWorking = flow.isWorking,
+            step = flow.entry.step,
+            entered = flow.entry.entered,
+            error = flow.entry.error,
+            isWorking = flow.entry.isWorking,
             onDigit = actions.onPinDigit,
             onDelete = actions.onPinDelete,
             onCancel = actions.onPinCancel,
