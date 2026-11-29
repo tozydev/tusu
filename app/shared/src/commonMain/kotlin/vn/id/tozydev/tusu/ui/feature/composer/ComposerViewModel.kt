@@ -52,6 +52,7 @@ import vn.id.tozydev.tusu.domain.model.LocationMode
 import vn.id.tozydev.tusu.domain.model.MediaStatus
 import vn.id.tozydev.tusu.domain.model.MediaType
 import vn.id.tozydev.tusu.domain.model.toDraft
+import vn.id.tozydev.tusu.domain.model.toggledLabels
 import vn.id.tozydev.tusu.domain.repository.EntryRepository
 import vn.id.tozydev.tusu.domain.repository.LabelRepository
 import vn.id.tozydev.tusu.domain.repository.MediaFileStore

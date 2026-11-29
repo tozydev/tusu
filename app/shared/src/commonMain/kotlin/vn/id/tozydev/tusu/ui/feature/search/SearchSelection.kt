@@ -4,13 +4,6 @@ import kotlin.uuid.Uuid
 import vn.id.tozydev.tusu.domain.model.EntryFilter
 import vn.id.tozydev.tusu.domain.model.MediaType
 
-/** A chip of the media row. */
-enum class SearchKind {
-    PHOTO,
-    VOICE,
-    PLACE,
-}
-
 /** What the user typed and picked; every change returns a new value. */
 data class SearchSelection(
     val query: String = "",

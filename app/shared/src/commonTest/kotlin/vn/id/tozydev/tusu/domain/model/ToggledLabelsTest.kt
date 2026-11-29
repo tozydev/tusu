@@ -1,12 +1,9 @@
-package vn.id.tozydev.tusu.ui.feature.composer
+package vn.id.tozydev.tusu.domain.model
 
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
-import vn.id.tozydev.tusu.domain.model.Label
-import vn.id.tozydev.tusu.domain.model.LabelGroup
-import vn.id.tozydev.tusu.domain.model.LabelSelection
 
 private val at = Instant.parse("2026-11-11T03:00:00Z")
 
@@ -23,7 +20,7 @@ private fun group(selection: LabelSelection) =
 private fun label(group: LabelGroup?) =
     Label(id = Uuid.random(), groupId = group?.id, name = "l", sortOrder = 0, updatedAt = at)
 
-class LabelSelectionTest :
+class ToggledLabelsTest :
     FunSpec(
         {
             test("a multi group keeps every chosen label, and a second tap removes one") {

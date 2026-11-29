@@ -1,9 +1,6 @@
-package vn.id.tozydev.tusu.ui.feature.composer
+package vn.id.tozydev.tusu.domain.model
 
 import kotlin.uuid.Uuid
-import vn.id.tozydev.tusu.domain.model.Label
-import vn.id.tozydev.tusu.domain.model.LabelGroup
-import vn.id.tozydev.tusu.domain.model.LabelSelection
 
 /**
  * [selected] after tapping [label]: a chosen label is removed; otherwise it is added, and in a

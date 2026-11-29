@@ -29,12 +29,6 @@ import vn.id.tozydev.tusu.ui.format.toUiText
 import vn.id.tozydev.tusu.ui.message.AppMessages
 import vn.id.tozydev.tusu.ui.message.UiMessage
 
-/** What the backup is busy with, if anything. */
-enum class BackupTask {
-    EXPORT,
-    IMPORT,
-}
-
 /**
  * Export and import of the ZIP backup. They run on the app scope, so leaving the page does not stop
  * one halfway; the result is posted as a message, with a retry on failure.

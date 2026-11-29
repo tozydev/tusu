@@ -50,18 +50,6 @@ import vn.id.tozydev.tusu.ui.feature.labels.component.LabelGroupSection
 import vn.id.tozydev.tusu.ui.feature.labels.component.NewLabelDialog
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
-/** Everything the label screen can ask for. */
-class LabelsActions(
-    val onBack: () -> Unit,
-    val onCreateGroup: (name: String, color: Int, selection: LabelSelection) -> Unit,
-    val onUpdateGroup: (LabelGroup) -> Unit,
-    val onDeleteGroup: (Uuid) -> Unit,
-    val onCreateLabel: (name: String, groupId: Uuid?) -> Unit,
-    val onUpdateLabel: (Label) -> Unit,
-    val onDeleteLabel: (Uuid) -> Unit,
-    val onReorderLabels: (groupId: Uuid?, orderedIds: List<Uuid>) -> Unit = { _, _ -> },
-)
-
 /** The dialog open on the label screen, if any. */
 private sealed interface LabelsDialog {
     data object NewGroup : LabelsDialog

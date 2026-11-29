@@ -24,13 +24,6 @@ import vn.id.tozydev.tusu.domain.repository.MediaFileStore
 import vn.id.tozydev.tusu.domain.repository.MediaRepository
 import vn.id.tozydev.tusu.ui.component.media.toUi
 
-/** Which kind of media the library shows; video joins once it is supported. */
-enum class MediaFilter(val type: MediaType?) {
-    ALL(null),
-    PHOTO(MediaType.PHOTO),
-    VOICE(MediaType.AUDIO),
-}
-
 /** The media library: every ready photo and voice note of live entries, by month. */
 @ContributesIntoMap(AppScope::class)
 @ViewModelKey

@@ -58,20 +58,6 @@ import vn.id.tozydev.tusu.ui.feature.search.component.SearchTopBar
 import vn.id.tozydev.tusu.ui.format.ProvideAppDateTimeFormatter
 import vn.id.tozydev.tusu.ui.theme.AppTheme
 
-/** Everything the search screen can ask for. */
-class SearchActions(
-    val onBack: () -> Unit,
-    val onQueryChange: (String) -> Unit,
-    val onKindToggle: (SearchKind) -> Unit,
-    val onLabelToggle: (groupId: Uuid?, labelId: Uuid) -> Unit,
-    val onEmojiToggle: (String) -> Unit,
-    val onClear: () -> Unit,
-    val onEntryClick: (Uuid) -> Unit,
-    val onSubmit: () -> Unit = {},
-    val onRecentSearch: (String) -> Unit = {},
-    val onClearRecentSearches: () -> Unit = {},
-)
-
 @Composable
 fun SearchScreen(
     state: SearchUiState,
