@@ -27,7 +27,6 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            api(projects.core)
             api(libs.metrox.viewmodel.compose)
             api(libs.kotlinLogging)
 

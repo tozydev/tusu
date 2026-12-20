@@ -14,7 +14,9 @@ pluginManagement {
     }
 }
 
-plugins { id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0" }
+plugins {
+    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+}
 
 dependencyResolutionManagement {
     repositories {
@@ -36,7 +38,3 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 include(":app:androidApp")
 
 include(":app:shared")
-
-include(":core")
-
-include(":server")
