@@ -23,7 +23,6 @@ import kotlin.uuid.Uuid
 )
 data class LabelEntity(
     @PrimaryKey val id: Uuid,
-    /** Null places the label in the built-in "Khác" group. */
     @ColumnInfo(name = "group_id") val groupId: Uuid?,
     val name: String,
     @ColumnInfo(name = "is_hidden") val isHidden: Boolean,

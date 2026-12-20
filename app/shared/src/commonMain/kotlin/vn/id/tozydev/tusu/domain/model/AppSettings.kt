@@ -1,20 +1,19 @@
 package vn.id.tozydev.tusu.domain.model
 
+import androidx.compose.ui.graphics.Color
+
 data class AppSettings(
-    val themeMode: ThemeMode = ThemeMode.SYSTEM,
-    /** ARGB seed of the colour scheme; null follows the system wallpaper where supported. */
-    val seedColor: Int? = null,
-    val language: AppLanguage = AppLanguage.SYSTEM,
-    val timeFormat: TimeFormat = TimeFormat.H24,
-    val dateFormat: DateFormat = DateFormat.DAY_MONTH_YEAR,
-    val locationMode: LocationMode = LocationMode.ALWAYS,
-    val mediaQuality: MediaQuality = MediaQuality.BALANCED,
-    /** Keep the uncompressed file next to the compressed one. */
-    val keepOriginalMedia: Boolean = false,
-    val isReminderEnabled: Boolean = false,
+    val themeMode: ThemeMode = ThemeMode.System,
+    val themeColor: ThemeColor = ThemeColor.Tusu,
     val isOnboardingCompleted: Boolean = false,
-    /** Emojis picked lately, most recent first; see [withRecentEmoji]. */
-    val recentEmojis: List<String> = emptyList(),
-    /** Searches the user ran lately, most recent first; see [withRecentSearch]. */
-    val recentSearches: List<String> = emptyList(),
 )
+
+enum class ThemeMode {
+    System,
+    Light,
+    Dark,
+}
+
+enum class ThemeColor(val seedColor: Color) {
+    Tusu(Color(0xFF3A9338)),
+}

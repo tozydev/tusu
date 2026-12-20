@@ -7,27 +7,29 @@ plugins {
     alias(libs.plugins.metro)
 }
 
-kotlin { compilerOptions { jvmTarget = JvmTarget.JVM_25 } }
+kotlin {
+    compilerOptions {
+        jvmTarget = JvmTarget.fromTarget(libs.versions.java.get())
+    }
+}
 
 dependencies {
     implementation(projects.app.shared)
 
-    // Named by TusuApplication: its Configuration.Provider type and the coroutine launch on the
-    // app scope come from these libraries, which the shared module keeps off this classpath.
-    implementation(libs.androidx.work.runtime)
-    implementation(libs.kotlinx.coroutines.core)
-
     implementation(libs.compose.uiToolingPreview)
     implementation(libs.androidx.activity.compose)
-    // MainActivity is a FragmentActivity because the biometric prompt needs one.
-    implementation(libs.androidx.biometric)
 
     debugImplementation(libs.compose.uiTooling)
 }
 
 android {
     namespace = "vn.id.tozydev.tusu"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdk {
+        version =
+            release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+    }
 
     defaultConfig {
         applicationId = "vn.id.tozydev.tusu"
@@ -36,9 +38,15 @@ android {
         versionCode = calculateVersionCode(version.toString())
         versionName = version.toString()
     }
-    packaging { resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" } }
-    buildFeatures { buildConfig = true }
-
+    packaging {
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        }
+    }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
     signingConfigs {
         create("release") {
             val keystoreFile = System.getenv("KEYSTORE_FILE")?.let { file(it) }
@@ -52,7 +60,9 @@ android {
     }
 
     buildTypes {
-        debug { applicationIdSuffix = ".debug" }
+        debug {
+            applicationIdSuffix = ".debug"
+        }
         release {
             isMinifyEnabled = false
             val releaseSigning = signingConfigs.findByName("release")
@@ -62,8 +72,9 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_25
-        targetCompatibility = JavaVersion.VERSION_25
+        val javaVersion = JavaVersion.toVersion(libs.versions.java.get())
+        sourceCompatibility = javaVersion
+        targetCompatibility = javaVersion
     }
 }
 

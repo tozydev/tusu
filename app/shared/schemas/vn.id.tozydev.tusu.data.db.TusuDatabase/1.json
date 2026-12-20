@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "95bcedc29959000693bbdf22721ac7a4",
+    "identityHash": "681483b92071b38e355adf1a522b7eea",
     "entities": [
       {
         "tableName": "entries",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `body` TEXT NOT NULL, `text_plain` TEXT NOT NULL, `text_search` TEXT NOT NULL, `emoji` TEXT, `occurred_at` INTEGER NOT NULL, `timezone` TEXT NOT NULL, `local_date` TEXT NOT NULL, `place_name` TEXT, `place_address` TEXT, `latitude` REAL, `longitude` REAL, `map_snapshot_path` TEXT, `created_at` INTEGER NOT NULL, `updated_at` INTEGER NOT NULL, `deleted_at` INTEGER, PRIMARY KEY(`id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `body` TEXT NOT NULL, `emoji` TEXT, `occurred_at` INTEGER NOT NULL, `timezone` TEXT NOT NULL, `local_date` TEXT NOT NULL, `created_at` INTEGER NOT NULL, `updated_at` INTEGER NOT NULL, `deleted_at` INTEGER, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -17,18 +17,6 @@
           {
             "fieldPath": "body",
             "columnName": "body",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "textPlain",
-            "columnName": "text_plain",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "textSearch",
-            "columnName": "text_search",
             "affinity": "TEXT",
             "notNull": true
           },
@@ -54,31 +42,6 @@
             "columnName": "local_date",
             "affinity": "TEXT",
             "notNull": true
-          },
-          {
-            "fieldPath": "placeName",
-            "columnName": "place_name",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "placeAddress",
-            "columnName": "place_address",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "latitude",
-            "columnName": "latitude",
-            "affinity": "REAL"
-          },
-          {
-            "fieldPath": "longitude",
-            "columnName": "longitude",
-            "affinity": "REAL"
-          },
-          {
-            "fieldPath": "mapSnapshotPath",
-            "columnName": "map_snapshot_path",
-            "affinity": "TEXT"
           },
           {
             "fieldPath": "createdAt",
@@ -130,61 +93,8 @@
         ]
       },
       {
-        "tableName": "entries_fts",
-        "createSql": "CREATE VIRTUAL TABLE IF NOT EXISTS `${TABLE_NAME}` USING FTS5(`entry_id` UNINDEXED, `text_search`, `label_names`, `place_name`, tokenize=`unicode61`)",
-        "fields": [
-          {
-            "fieldPath": "entryId",
-            "columnName": "entry_id",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "textSearch",
-            "columnName": "text_search",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "labelNames",
-            "columnName": "label_names",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "placeName",
-            "columnName": "place_name",
-            "affinity": "TEXT",
-            "notNull": true
-          }
-        ],
-        "primaryKey": {
-          "autoGenerate": true,
-          "columnNames": [
-            "rowid"
-          ]
-        },
-        "ftsVersion": "FTS5",
-        "ftsOptions": {
-          "tokenizer": "unicode61",
-          "tokenizerArgs": [],
-          "contentTable": "",
-          "languageIdColumnName": "",
-          "matchInfo": "FTS4",
-          "notIndexedColumns": [
-            "entry_id"
-          ],
-          "prefixSizes": [],
-          "preferredOrder": "ASC",
-          "contentRowId": "",
-          "columnSize": true,
-          "detail": "FULL"
-        },
-        "contentSyncTriggers": []
-      },
-      {
         "tableName": "media",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `entry_id` TEXT NOT NULL, `type` TEXT NOT NULL, `local_path` TEXT NOT NULL, `remote_key` TEXT, `width` INTEGER, `height` INTEGER, `duration_ms` INTEGER, `position` INTEGER NOT NULL, `taken_at` INTEGER, `status` TEXT NOT NULL, `waveform` TEXT NOT NULL, `updated_at` INTEGER NOT NULL, `deleted_at` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`entry_id`) REFERENCES `entries`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `entry_id` TEXT NOT NULL, `type` TEXT NOT NULL, `local_path` TEXT NOT NULL, `width` INTEGER, `height` INTEGER, `sort_order` INTEGER NOT NULL, `taken_at` INTEGER, `updated_at` INTEGER NOT NULL, `deleted_at` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`entry_id`) REFERENCES `entries`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -211,11 +121,6 @@
             "notNull": true
           },
           {
-            "fieldPath": "remoteKey",
-            "columnName": "remote_key",
-            "affinity": "TEXT"
-          },
-          {
             "fieldPath": "width",
             "columnName": "width",
             "affinity": "INTEGER"
@@ -226,13 +131,8 @@
             "affinity": "INTEGER"
           },
           {
-            "fieldPath": "durationMs",
-            "columnName": "duration_ms",
-            "affinity": "INTEGER"
-          },
-          {
-            "fieldPath": "position",
-            "columnName": "position",
+            "fieldPath": "sortOrder",
+            "columnName": "sort_order",
             "affinity": "INTEGER",
             "notNull": true
           },
@@ -240,18 +140,6 @@
             "fieldPath": "takenAt",
             "columnName": "taken_at",
             "affinity": "INTEGER"
-          },
-          {
-            "fieldPath": "status",
-            "columnName": "status",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "waveform",
-            "columnName": "waveform",
-            "affinity": "TEXT",
-            "notNull": true
           },
           {
             "fieldPath": "updatedAt",
@@ -273,14 +161,14 @@
         },
         "indices": [
           {
-            "name": "index_media_entry_id_position",
+            "name": "index_media_entry_id_sort_order",
             "unique": false,
             "columnNames": [
               "entry_id",
-              "position"
+              "sort_order"
             ],
             "orders": [],
-            "createSql": "CREATE INDEX IF NOT EXISTS `index_media_entry_id_position` ON `${TABLE_NAME}` (`entry_id`, `position`)"
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_media_entry_id_sort_order` ON `${TABLE_NAME}` (`entry_id`, `sort_order`)"
           },
           {
             "name": "index_media_type_taken_at",
@@ -312,7 +200,7 @@
       },
       {
         "tableName": "label_groups",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `name` TEXT NOT NULL, `color` INTEGER NOT NULL, `selection` TEXT NOT NULL, `show_in_composer` INTEGER NOT NULL, `is_default` INTEGER NOT NULL, `sort_order` INTEGER NOT NULL, `updated_at` INTEGER NOT NULL, `deleted_at` INTEGER, PRIMARY KEY(`id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `name` TEXT NOT NULL, `color` INTEGER NOT NULL, `selection` TEXT NOT NULL, `is_default` INTEGER NOT NULL, `sort_order` INTEGER NOT NULL, `updated_at` INTEGER NOT NULL, `deleted_at` INTEGER, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -336,12 +224,6 @@
             "fieldPath": "selection",
             "columnName": "selection",
             "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "showInComposer",
-            "columnName": "show_in_composer",
-            "affinity": "INTEGER",
             "notNull": true
           },
           {
@@ -527,67 +409,11 @@
             ]
           }
         ]
-      },
-      {
-        "tableName": "places",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `name` TEXT NOT NULL, `address` TEXT, `latitude` REAL, `longitude` REAL, `sort_order` INTEGER NOT NULL, `updated_at` INTEGER NOT NULL, `deleted_at` INTEGER, PRIMARY KEY(`id`))",
-        "fields": [
-          {
-            "fieldPath": "id",
-            "columnName": "id",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "name",
-            "columnName": "name",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "address",
-            "columnName": "address",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "latitude",
-            "columnName": "latitude",
-            "affinity": "REAL"
-          },
-          {
-            "fieldPath": "longitude",
-            "columnName": "longitude",
-            "affinity": "REAL"
-          },
-          {
-            "fieldPath": "sortOrder",
-            "columnName": "sort_order",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
-          {
-            "fieldPath": "updatedAt",
-            "columnName": "updated_at",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
-          {
-            "fieldPath": "deletedAt",
-            "columnName": "deleted_at",
-            "affinity": "INTEGER"
-          }
-        ],
-        "primaryKey": {
-          "autoGenerate": false,
-          "columnNames": [
-            "id"
-          ]
-        }
       }
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '95bcedc29959000693bbdf22721ac7a4')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '681483b92071b38e355adf1a522b7eea')"
     ]
   }
 }

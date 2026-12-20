@@ -14,7 +14,7 @@ jobs:
     with:
       gradle-args: >-
         ktfmtCheck
-        allTests :server:test
+        allTests
         :app:androidApp:assembleDebug
       upload-artifacts-path: app/androidApp/build/outputs/apk/debug/*.apk
     secrets:

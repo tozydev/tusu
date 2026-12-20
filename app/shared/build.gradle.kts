@@ -17,23 +17,39 @@ kotlin {
 
     android {
         namespace = "vn.id.tozydev.tusu.app.shared"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk {
+            version =
+                release(libs.versions.android.compileSdk.get().toInt()) {
+                    minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+                }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
 
-        compilerOptions { jvmTarget = JvmTarget.JVM_25 }
-        androidResources { enable = true }
-        withHostTest { isIncludeAndroidResources = true }
+        compilerOptions {
+            jvmTarget = JvmTarget.fromTarget(libs.versions.java.get())
+        }
+        androidResources {
+            enable = true
+        }
+        withHostTest {
+            isIncludeAndroidResources = true
+        }
+    }
+
+    compilerOptions {
+        optIn.addAll("androidx.compose.material3.ExperimentalMaterial3ExpressiveApi")
+        freeCompilerArgs.addAll("-Xexpect-actual-classes")
     }
 
     sourceSets {
         commonMain.dependencies {
             api(libs.metrox.viewmodel.compose)
             api(libs.kotlinLogging)
+            api(libs.kotlin.result)
+            api(libs.kotlin.result.coroutines)
 
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.datetime)
-            // The graph's public accessors and factory parameters use these types, so the
-            // androidApp entry point needs them on its compile classpath too.
             api(libs.kotlinx.io.core)
             implementation(libs.kotlinx.serialization.core)
             implementation(libs.kotlinx.serialization.json)
@@ -44,7 +60,7 @@ kotlin {
             implementation(libs.compose.ui)
             implementation(libs.compose.components.resources)
             implementation(libs.compose.uiToolingPreview)
-            implementation(libs.materialKolor)
+            implementation(libs.materialKolor.material3)
 
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
@@ -58,8 +74,6 @@ kotlin {
             implementation(libs.androidx.sqlite.bundled)
             api(libs.androidx.datastore.preferences)
 
-            implementation(libs.okio)
-
             implementation(libs.filekit.core)
             implementation(libs.filekit.dialogs.compose)
             implementation(libs.filekit.coil)
@@ -68,20 +82,9 @@ kotlin {
             implementation(libs.composeMediaPlayer)
             implementation(libs.richeditor.compose)
             implementation(libs.richeditor.compose.json)
-            implementation(libs.compass.geolocation)
-            implementation(libs.compass.geocoder)
         }
         androidMain.dependencies {
             api(libs.metrox.android)
-
-            implementation(libs.androidx.activity.compose)
-
-            implementation(libs.androidx.work.runtime)
-            implementation(libs.androidx.biometric)
-
-            implementation(libs.compass.geolocation.mobile)
-            implementation(libs.compass.geocoder.mobile)
-            implementation(libs.compass.permissions.mobile)
         }
         commonTest.dependencies {
             implementation(libs.kotest.framework.engine)
@@ -90,8 +93,12 @@ kotlin {
             implementation(libs.androidx.room.testing)
             implementation(libs.androidx.paging.testing)
         }
-        jvmTest.dependencies { implementation(libs.kotest.runner.junit6) }
-        getByName("androidHostTest").dependencies { implementation(libs.kotest.runner.junit6) }
+        jvmTest.dependencies {
+            implementation(libs.kotest.runner.junit6)
+        }
+        getByName("androidHostTest").dependencies {
+            implementation(libs.kotest.runner.junit6)
+        }
     }
 }
 
@@ -101,8 +108,14 @@ dependencies {
     add("kspJvm", libs.androidx.room.compiler)
 }
 
-room3 { schemaDirectory("$projectDir/schemas") }
+room3 {
+    schemaDirectory("$projectDir/schemas")
+}
 
-compose.resources { packageOfResClass = "$group.generated.resources" }
+compose.resources {
+    packageOfResClass = "$group.generated.resources"
+}
 
-tasks.withType<Test>().configureEach { useJUnitPlatform() }
+tasks.withType<Test>().configureEach {
+    useJUnitPlatform()
+}

@@ -14,7 +14,6 @@ data class LabelGroupEntity(
     /** ARGB, as in the domain model. */
     val color: Int,
     val selection: LabelSelection,
-    @ColumnInfo(name = "show_in_composer") val showInComposer: Boolean,
     @ColumnInfo(name = "is_default") val isDefault: Boolean,
     @ColumnInfo(name = "sort_order") val sortOrder: Int,
     @ColumnInfo(name = "updated_at") val updatedAt: Instant,
