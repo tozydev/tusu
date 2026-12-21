@@ -26,7 +26,7 @@ description: Kotlin code style for Tusu - ktfmt kotlinlang style, file and type 
 
 ## Stdlib first
 
-- `kotlin.uuid.Uuid` (never `java.util.UUID`), `kotlin.time.Instant` and `kotlin.time.Clock` (never kotlinx-datetime `Instant`/`Clock`). Use `kotlinx-datetime` only for `LocalDate`, `YearMonth`, `TimeZone`, `TimeZoneContext` and formatting.
+- `kotlin.uuid.Uuid` (never `java.util.UUID`), `kotlin.time.Instant`, `kotlin.time.Clock`, and `kotlin.time.Duration` (never kotlinx-datetime `Instant`/`Clock`, and never raw `Int`/`Long` for time intervals or retention periods). Use `kotlinx-datetime` only for `LocalDate`, `YearMonth`, `TimeZone`, `TimeZoneContext` and formatting.
 - Inject `Clock` and `TimeZoneContext` via Metro (`core/di/AppBindings.kt`) rather than calling `Clock.System` in logic, so tests control time.
 
 ## Kotlin rules
