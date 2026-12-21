@@ -5,12 +5,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.zacsweers.metrox.viewmodel.LocalMetroViewModelFactory
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import vn.id.tozydev.tusu.core.designsystem.theme.AppTheme
+import vn.id.tozydev.tusu.core.designsystem.theme.TusuSeedColor
 import vn.id.tozydev.tusu.domain.model.AppSettings
+import vn.id.tozydev.tusu.domain.model.ThemeColor
 import vn.id.tozydev.tusu.domain.model.ThemeMode
 
 @Composable
@@ -38,4 +41,10 @@ private val ThemeMode.isDark: Boolean
             ThemeMode.System -> isSystemInDarkTheme()
             ThemeMode.Light -> false
             ThemeMode.Dark -> true
+        }
+
+private val ThemeColor.seedColor: Color
+    get() =
+        when (this) {
+            ThemeColor.Tusu -> TusuSeedColor
         }

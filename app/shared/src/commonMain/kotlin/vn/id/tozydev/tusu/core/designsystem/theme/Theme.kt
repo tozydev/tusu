@@ -10,7 +10,7 @@ import com.materialkolor.material3.DynamicMaterialExpressiveTheme
 @Composable
 fun AppTheme(
     isDark: Boolean = isSystemInDarkTheme(),
-    seedColor: Color = SeedColor,
+    seedColor: Color = TusuSeedColor,
     content: @Composable () -> Unit,
 ) {
     DynamicMaterialExpressiveTheme(
