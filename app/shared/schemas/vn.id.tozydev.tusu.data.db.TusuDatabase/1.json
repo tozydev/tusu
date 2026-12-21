@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "681483b92071b38e355adf1a522b7eea",
+    "identityHash": "03878c910d219f7129e20c236855fee2",
     "entities": [
       {
         "tableName": "entries",
@@ -94,7 +94,7 @@
       },
       {
         "tableName": "media",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `entry_id` TEXT NOT NULL, `type` TEXT NOT NULL, `local_path` TEXT NOT NULL, `width` INTEGER, `height` INTEGER, `sort_order` INTEGER NOT NULL, `taken_at` INTEGER, `updated_at` INTEGER NOT NULL, `deleted_at` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`entry_id`) REFERENCES `entries`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `entry_id` TEXT NOT NULL, `type` TEXT NOT NULL, `local_path` TEXT NOT NULL, `mime_type` TEXT, `file_size` INTEGER, `width` INTEGER, `height` INTEGER, `sort_order` INTEGER NOT NULL, `taken_at` INTEGER, `updated_at` INTEGER NOT NULL, `deleted_at` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`entry_id`) REFERENCES `entries`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -119,6 +119,16 @@
             "columnName": "local_path",
             "affinity": "TEXT",
             "notNull": true
+          },
+          {
+            "fieldPath": "mimeType",
+            "columnName": "mime_type",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "fileSize",
+            "columnName": "file_size",
+            "affinity": "INTEGER"
           },
           {
             "fieldPath": "width",
@@ -413,7 +423,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '681483b92071b38e355adf1a522b7eea')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '03878c910d219f7129e20c236855fee2')"
     ]
   }
 }

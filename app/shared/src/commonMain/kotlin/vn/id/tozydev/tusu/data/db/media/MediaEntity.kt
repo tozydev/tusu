@@ -32,6 +32,8 @@ data class MediaEntity(
     @ColumnInfo(name = "entry_id") val entryId: Uuid,
     val type: MediaType,
     @ColumnInfo(name = "local_path") val localPath: String,
+    @ColumnInfo(name = "mime_type") val mimeType: String?,
+    @ColumnInfo(name = "file_size") val fileSize: Long?,
     val width: Int?,
     val height: Int?,
     @ColumnInfo(name = "sort_order") val sortOrder: Int,
