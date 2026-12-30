@@ -5,6 +5,7 @@ import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 import vn.id.tozydev.tusu.domain.model.AppSettings
 import vn.id.tozydev.tusu.domain.repository.SettingsRepository
 
@@ -12,6 +13,5 @@ import vn.id.tozydev.tusu.domain.repository.SettingsRepository
 @SingleIn(AppScope::class)
 @Inject
 class SettingsRepositoryImpl : SettingsRepository {
-    override val settings: Flow<AppSettings>
-        get() = TODO("Not yet implemented")
+    override val settings: Flow<AppSettings> = flowOf(AppSettings())
 }

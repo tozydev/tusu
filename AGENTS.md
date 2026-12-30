@@ -27,7 +27,7 @@ This file holds the stack, commands, layout and hard rules; patterns, examples a
 
 ## IDE tools (Android Studio MCP)
 
-When the `studio` MCP server is connected (`mcp__studio__*`; Android Studio open on this project), prefer it over guessing library APIs, web searches and plain text tools. It sees the resolved project model, including dependency source jars, across `app/androidApp` and every KMP target of `app/shared`.
+When the `studio` or `jetbrains_air_ide` MCP server is connected (Android Studio open on this project), prefer it over guessing library APIs, web searches and plain text tools. It sees the resolved project model, including dependency source jars, across `app/androidApp` and every KMP target of `app/shared`.
 
 - **Library sources and APIs:** `search_symbol` with `include_external: true` finds a class or function in dependencies (Compose, Material 3, Room 3, Metro, Navigation 3, `kotlin-result`, FileKit…) and returns its file inside `-sources.jar` per target. Open it with `read_file` (which reads jar entries and decompiles class files); `get_symbol_info` returns signature and KDoc. Read the real source of the version in `gradle/libs.versions.toml` before coding against an API that may have changed.
 - **Dependencies:** `get_project_dependencies` lists resolved libraries and versions; `get_project_modules` lists modules.

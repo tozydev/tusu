@@ -24,12 +24,13 @@ description: Minimal, high-value testing strategy for Tusu - Kotest FunSpec on J
 ## Style: Kotest `FunSpec`
 
 ```kotlin
-class DiacriticFoldingTest :
-    FunSpec({
+class DiacriticFoldingTest : FunSpec() {
+    init {
         test("folds Vietnamese diacritics including đ to d") {
             foldDiacritics("Đà Lạt") shouldBe "da lat"
         }
-    })
+    }
+}
 ```
 
 - Test names are concise English sentences describing behaviour.

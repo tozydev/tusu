@@ -6,11 +6,12 @@ Source of truth is the code and its KDoc; this file indexes the business rules b
 
 - Editable fields: `body` (Compose Rich Editor JSON), `emoji`, `occurredAt`, `timezone`. `localDate` (`occurredAt.toLocalDateTime(timeZone).date`), derived plain/search text, and `updatedAt` are computed on save.
 - Saving upserts the entry and updates any derived search index inside one write transaction; updating labels replaces the entry's label link set.
+- The caller picks the id (`EntryDraft`), so auto-save can repeat; saving a trashed entry keeps it in the trash.
 - Timeline: paged, non-deleted entries, newest `occurredAt` first. Calendar: per-day entries and emojis for a `YearMonth`.
 
 ## Media (`MediaEntity`, `MediaType`, `MediaRepository`, `MediaFileStore`)
 
-- `localPath` is relative to `@MediaDir` (`core/di/Qualifiers.kt`).
+- `localPath` is relative to `@MediaDir` (`core/di/Qualifiers.kt`), shaped `xx/yy/<uuid>.<ext>` (`xxyy` are the last four characters of the UUIDv7); files are copied byte for byte.
 - Album order uses `sortOrder`; `takenAt` records when the photo/media was captured.
 - Library lists non-deleted media of non-deleted entries, newest first, optionally filtered by `MediaType`.
 - Soft-deleting media keeps the underlying file on disk until permanent purge.
@@ -18,7 +19,8 @@ Source of truth is the code and its KDoc; this file indexes the business rules b
 ## Labels (`LabelEntity`, `LabelGroupEntity`, `LabelSelection`, `LabelRepository`)
 
 - Group colour is ARGB (`Int`); ungrouped labels ("Khác") have `groupId = null`.
-- `LabelSelection.Single` enforces at most one label from that group per entry; switching a group from `Multi` to `Single` warns the user if entries already hold multiple labels from it.
+- Names are unique among labels, and separately among groups, ignoring case and diacritics.
+- `LabelSelection.Single` enforces at most one label from that group per entry (the last one passed to `setLabels` wins); switching a group from `Multi` to `Single` warns the user if entries already hold multiple labels from it.
 - `isDefault` marks seeded built-in groups/labels; `isHidden` hides a label from pickers while preserving it on existing entries.
 - `sortOrder` changes only via explicit reorder operations; regular edits leave it untouched.
 - Renaming or deleting a label updates any derived search index for affected entries.
@@ -34,6 +36,7 @@ Source of truth is the code and its KDoc; this file indexes the business rules b
 
 - Retention window is 30 days; remaining days count a started day as left and reach 0 once due.
 - Expired items are purged at app start and periodically in the background.
+- Only a trashed entry can be deleted permanently.
 - Permanent deletion removes database rows first (cascading media and label links), then deletes files; a single file deletion failure is reported without stopping the rest.
 
 ## Settings (`AppSettings`, `SettingsRepository`)

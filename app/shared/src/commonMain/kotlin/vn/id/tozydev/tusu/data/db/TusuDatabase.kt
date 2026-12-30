@@ -7,6 +7,7 @@ import androidx.room3.RoomDatabase
 import androidx.room3.RoomDatabaseConstructor
 import vn.id.tozydev.tusu.data.db.entry.EntryDao
 import vn.id.tozydev.tusu.data.db.entry.EntryEntity
+import vn.id.tozydev.tusu.data.db.entry.EntryFtsEntity
 import vn.id.tozydev.tusu.data.db.label.EntryLabelEntity
 import vn.id.tozydev.tusu.data.db.label.LabelDao
 import vn.id.tozydev.tusu.data.db.label.LabelEntity
@@ -18,12 +19,13 @@ import vn.id.tozydev.tusu.data.db.media.MediaEntity
     entities =
         [
             EntryEntity::class,
+            EntryFtsEntity::class,
             MediaEntity::class,
             LabelGroupEntity::class,
             LabelEntity::class,
             EntryLabelEntity::class,
         ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 @ColumnTypeConverters(Converters::class)

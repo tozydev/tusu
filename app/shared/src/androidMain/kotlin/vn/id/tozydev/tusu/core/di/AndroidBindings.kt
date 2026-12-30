@@ -9,8 +9,6 @@ import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
 import kotlinx.io.files.Path
-import vn.id.tozydev.tusu.core.di.AppDir
-import vn.id.tozydev.tusu.core.di.CacheDir
 import vn.id.tozydev.tusu.data.db.TusuDatabase
 import vn.id.tozydev.tusu.data.db.tusuDatabaseBuilder
 

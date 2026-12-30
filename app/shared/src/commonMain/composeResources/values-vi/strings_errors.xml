@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_entry_not_found">Bài viết này không còn nữa.</string>
+    <string name="error_entry_unreadable_body">Không đọc được nội dung bài viết nên chưa lưu.</string>
+    <string name="error_entry_invalid_time_zone">Không nhận ra múi giờ của bài viết.</string>
+    <string name="error_entry_label_not_found">Nhãn này không còn nữa.</string>
+    <string name="error_entry_files_not_deleted">Đã xoá, nhưng còn %1$d tệp chưa xoá được.</string>
+    <string name="error_entry_storage_failed">Không lưu được bài viết. Hãy thử lại.</string>
+    <string name="error_label_not_found">Nhãn này không còn nữa.</string>
+    <string name="error_label_group_not_found">Nhóm nhãn này không còn nữa.</string>
+    <string name="error_label_blank_name">Hãy nhập tên.</string>
+    <string name="error_label_duplicate_name">Tên này đã được dùng.</string>
+    <string name="error_label_storage_failed">Không lưu được nhãn. Hãy thử lại.</string>
+    <string name="error_media_not_found">Tệp này không còn trong bài viết.</string>
+    <string name="error_media_entry_not_found">Bài viết này không còn nữa.</string>
+    <string name="error_media_import_failed">Không thêm được tệp. Hãy thử lại.</string>
+    <string name="error_media_storage_failed">Không lưu được thay đổi. Hãy thử lại.</string>
+</resources>

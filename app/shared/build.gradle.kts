@@ -67,6 +67,7 @@ kotlin {
             implementation(libs.androidx.lifecycle.viewmodel.navigation3)
             implementation(libs.androidx.navigation3.ui)
             implementation(libs.androidx.navigationevent.compose)
+            api(libs.androidx.paging.common)
             implementation(libs.androidx.paging.compose)
 
             api(libs.androidx.room.runtime)
@@ -118,4 +119,5 @@ compose.resources {
 
 tasks.withType<Test>().configureEach {
     useJUnitPlatform()
+    jvmArgs("--enable-native-access=ALL-UNNAMED")
 }
