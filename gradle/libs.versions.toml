@@ -35,7 +35,7 @@ composeMediaPlayer = "0.11.4"
 composeMultiplatform = "1.13.0"
 material3 = "1.13.0"
 materialKolor = "6.1.0"
-richeditor = "1.3.0"
+richeditor = "1.4.0"
 
 # Data and platform
 androidx-datastore = "1.3.0"
