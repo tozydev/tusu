@@ -4,6 +4,7 @@ import com.github.michaelbull.result.Result
 import com.github.michaelbull.result.fold
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -13,9 +14,10 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/** What the save indicator shows. */
+/** Where the latest submitted value stands. */
 sealed interface SaveState<out E> {
     /** Nothing has been submitted since the saver was created. */
     data object Idle : SaveState<Nothing>
@@ -34,7 +36,8 @@ sealed interface SaveState<out E> {
 }
 
 /**
- * Debounces submitted values and saves them one at a time.
+ * Debounces submitted values and saves them one at a time. Values that keep arriving without a
+ * pause are still saved every [maxWait].
  *
  * A single worker coroutine owns all bookkeeping and processes commands in order. Saves run inside
  * that worker, so they cannot overlap, and no lock is needed. Public calls only enqueue commands,
@@ -43,6 +46,7 @@ sealed interface SaveState<out E> {
 class AutoSaver<T, E>(
     private val scope: CoroutineScope,
     private val debounce: Duration = 500.milliseconds,
+    private val maxWait: Duration = 5.seconds,
     private val save: suspend (T) -> Result<Unit, E>,
 ) {
     private val _state = MutableStateFlow<SaveState<E>>(SaveState.Idle)
@@ -50,11 +54,16 @@ class AutoSaver<T, E>(
 
     private val commands = Channel<Command<T>>(Channel.UNLIMITED)
 
+    // Submissions the worker has not taken yet, so a finished save never claims to be the latest.
+    private val queuedSubmits = MutableStateFlow(0)
+
     // Only the worker reads or writes the fields below.
     private var latest: Latest<T>? = null
     private var pending = false
-    private var timer: Job? = null
+    private var debounceTimer: Job? = null
+    private var maxWaitTimer: Job? = null
     private var timerGeneration = 0
+    private var maxWaitGeneration = 0
 
     init {
         scope.launch { runWorker() }
@@ -62,6 +71,7 @@ class AutoSaver<T, E>(
 
     /** Remembers [value] as the latest one and restarts the debounce timer. */
     fun submit(value: T) {
+        queuedSubmits.update { it + 1 }
         // Fails only after the saver has stopped, when there is nothing left to save.
         commands.trySend(Command.Submit(value))
     }
@@ -95,15 +105,21 @@ class AutoSaver<T, E>(
                 val command = commands.tryReceive().getOrNull() ?: break
                 if (command is Command.Await) command.done.complete(Unit)
             }
-            timer?.cancel()
+            cancelTimers()
         }
     }
 
     private suspend fun handle(command: Command<T>) {
         when (command) {
-            is Command.Submit -> accept(command.value)
+            is Command.Submit -> {
+                queuedSubmits.update { it - 1 }
+                accept(command.value)
+            }
             is Command.TimerFired -> {
                 if (pending && command.generation == timerGeneration) saveLatest()
+            }
+            is Command.MaxWaitElapsed -> {
+                if (pending && command.generation == maxWaitGeneration) saveLatest()
             }
             Command.Flush -> if (pending) saveLatest()
             Command.Retry -> if (_state.value is SaveState.Failed) saveLatest()
@@ -116,15 +132,16 @@ class AutoSaver<T, E>(
 
     private fun accept(value: T) {
         latest = Latest(value)
+        if (!pending) startMaxWaitTimer()
         pending = true
-        startTimer()
+        startDebounceTimer()
         _state.value = SaveState.Pending
     }
 
     private suspend fun saveLatest() {
         val value = latest ?: return
         pending = false
-        cancelTimer()
+        cancelTimers()
         _state.value = SaveState.Saving
         val result =
             try {
@@ -137,26 +154,40 @@ class AutoSaver<T, E>(
                 throw e
             }
         _state.value =
-            result.fold(
-                success = { SaveState.Saved },
-                failure = { SaveState.Failed(it) },
-            )
+            if (queuedSubmits.value > 0) {
+                SaveState.Pending
+            } else {
+                result.fold(
+                    success = { SaveState.Saved },
+                    failure = { SaveState.Failed(it) },
+                )
+            }
     }
 
-    private fun startTimer() {
-        cancelTimer()
-        val generation = timerGeneration
-        timer = scope.launch {
+    private fun startDebounceTimer() {
+        debounceTimer?.cancel()
+        val generation = ++timerGeneration
+        debounceTimer = scope.launch {
             delay(debounce)
             commands.trySend(Command.TimerFired(generation))
         }
     }
 
-    // Bumping the generation makes a timer that already queued its event harmless.
-    private fun cancelTimer() {
-        timer?.cancel()
-        timer = null
+    private fun startMaxWaitTimer() {
+        maxWaitTimer?.cancel()
+        val generation = ++maxWaitGeneration
+        maxWaitTimer = scope.launch {
+            delay(maxWait)
+            commands.trySend(Command.MaxWaitElapsed(generation))
+        }
+    }
+
+    // Bumping the generations makes a timer that already queued its event harmless.
+    private fun cancelTimers() {
+        debounceTimer?.cancel()
+        maxWaitTimer?.cancel()
         timerGeneration++
+        maxWaitGeneration++
     }
 
     private class Latest<V>(val value: V)
@@ -171,5 +202,7 @@ class AutoSaver<T, E>(
         class Await(val done: CompletableDeferred<Unit>) : Command<Nothing>
 
         data class TimerFired(val generation: Int) : Command<Nothing>
+
+        data class MaxWaitElapsed(val generation: Int) : Command<Nothing>
     }
 }

@@ -82,8 +82,8 @@
     <string name="label_hidden_badge">Đã ẩn</string>
     <string name="action_delete">Xoá</string>
     <string name="action_save">Lưu</string>
-    <string name="label_group_delete_confirm">Xoá nhóm này? Nhãn trong nhóm chuyển về Khác và vẫn còn trên mọi entry.</string>
-    <string name="label_delete_confirm">Xoá nhãn này? Nhãn sẽ bị gỡ khỏi mọi entry.</string>
+    <string name="label_group_delete_confirm">Xoá nhóm này? Nhãn trong nhóm chuyển về Khác và vẫn còn trên mọi trang nhật ký.</string>
+    <string name="label_delete_confirm">Xoá nhãn này? Nhãn sẽ bị gỡ khỏi mọi trang nhật ký.</string>
     <string name="labels_manage">Quản lý nhãn</string>
     <string name="emoji_group_recent">Gần đây</string>
     <string name="emoji_group_feelings">Cảm xúc</string>
@@ -97,14 +97,14 @@
     <string name="action_ok">OK</string>
     <string name="action_cancel">Huỷ</string>
     <string name="date_time_picker_time_title">Chọn giờ</string>
-    <string name="date_picker_entry_day">Ngày của entry</string>
+    <string name="date_picker_entry_day">Ngày của trang</string>
     <string name="date_picker_day_before">Hôm kia</string>
     <string name="date_picker_last_week">Tuần trước</string>
-    <string name="time_picker_entry_time">Giờ của entry</string>
+    <string name="time_picker_entry_time">Giờ của trang</string>
     <string name="time_picker_now">Bây giờ</string>
     <string name="date_picker_future">%1$s, chưa tới</string>
     <plurals name="label_group_single_notice">
-        <item quantity="other">%1$d entry đang có nhiều nhãn trong nhóm này; các entry đó giữ nguyên.</item>
+        <item quantity="other">%1$d trang đang có nhiều nhãn trong nhóm này; các trang đó giữ nguyên.</item>
     </plurals>
     <plurals name="label_chip_more_description">
         <item quantity="other">Thêm %1$d nhãn</item>
@@ -120,9 +120,9 @@
     <string name="viewer_next">Ảnh sau</string>
     <string name="viewer_thumbnail">Ảnh %1$d trên %2$d</string>
     <string name="viewer_subtitle">%1$s · %2$s</string>
-    <string name="error_entry_not_found">Entry này không còn tồn tại.</string>
-    <string name="error_entry_unreadable">Không mở được entry này. Entry có thể được lưu bởi phiên bản Tusu mới hơn.</string>
-    <string name="error_entry_storage_failed">Không lưu được. Hãy kiểm tra dung lượng trống rồi thử lại.</string>
+    <string name="error_entry_not_found">Trang nhật ký này không còn tồn tại.</string>
+    <string name="error_entry_unreadable">Không mở được trang nhật ký này. Trang có thể được lưu bởi phiên bản Tusu mới hơn.</string>
+    <string name="error_entry_storage_failed">Không lưu được trang nhật ký. Hãy thử lại.</string>
     <string name="error_label_not_found">Nhãn này không còn tồn tại.</string>
     <string name="error_label_group_not_found">Nhóm nhãn này không còn tồn tại.</string>
     <string name="error_label_blank_name">Nhãn cần có tên.</string>
@@ -132,7 +132,7 @@
     <string name="error_location_unavailable">Không lấy được vị trí. Hãy thử lại sau ít phút.</string>
     <string name="error_permission_denied">Cần được cấp quyền để tiếp tục. Hãy cho phép khi ứng dụng hỏi lại.</string>
     <string name="error_permission_denied_permanently">Quyền đang bị tắt. Hãy cho phép trong cài đặt hệ thống để tiếp tục.</string>
-    <string name="error_media_not_found">Tệp đính kèm này không còn tồn tại.</string>
+    <string name="error_media_not_found">Tệp này không còn trong trang nhật ký.</string>
     <string name="error_media_file_unreadable">Không đọc được tệp. Tệp có thể đã bị di chuyển hoặc xóa.</string>
     <string name="error_media_unsupported_format">Định dạng tệp này chưa được hỗ trợ.</string>
     <string name="error_media_insufficient_storage">Không đủ dung lượng trống để thêm tệp này. Hãy giải phóng bớt dung lượng rồi thử lại.</string>
@@ -142,8 +142,8 @@
     <string name="error_place_not_found">Địa điểm này không còn tồn tại.</string>
     <string name="error_place_blank_name">Địa điểm cần có tên.</string>
     <string name="error_place_storage_failed">Không lưu được địa điểm. Hãy kiểm tra dung lượng trống rồi thử lại.</string>
-    <string name="error_rich_text_malformed">Nội dung của entry này bị hỏng nên không hiển thị được.</string>
-    <string name="error_rich_text_unsupported_version">Entry này được tạo bởi phiên bản Tusu mới hơn. Hãy cập nhật ứng dụng để mở.</string>
+    <string name="error_rich_text_malformed">Nội dung của trang này bị hỏng nên không hiển thị được.</string>
+    <string name="error_rich_text_unsupported_version">Trang này được tạo bởi phiên bản Tusu mới hơn. Hãy cập nhật ứng dụng để mở.</string>
     <string name="error_backup_invalid_archive">Tệp này không phải bản sao lưu của Tusu.</string>
     <string name="error_backup_unsupported_schema">Bản sao lưu này được tạo bởi phiên bản Tusu mới hơn. Hãy cập nhật ứng dụng để khôi phục.</string>
     <string name="error_backup_insufficient_storage">Không đủ dung lượng trống cho bản sao lưu. Hãy giải phóng bớt dung lượng rồi thử lại.</string>
@@ -158,16 +158,17 @@
     <string name="nav_timeline">Timeline</string>
     <string name="nav_calendar">Lịch</string>
     <string name="nav_media">Media</string>
-    <string name="nav_new_entry">Viết entry mới</string>
+    <string name="nav_new_entry">Viết trang mới</string>
     <string name="action_close">Đóng</string>
     <string name="action_back">Quay lại</string>
     <string name="entry_more_actions">Thêm thao tác</string>
     <string name="entry_action_edit">Sửa</string>
+    <string name="entry_placeholder">Màn chi tiết sẽ được bổ sung sau.</string>
     <string name="entry_action_change_time">Đổi ngày giờ</string>
     <string name="entry_action_delete">Xoá</string>
     <string name="entry_created_at">Tạo lúc %1$s</string>
     <string name="entry_updated_at">Sửa lần cuối %1$s</string>
-    <string name="entry_deleted_message">Đã chuyển entry vào Thùng rác</string>
+    <string name="entry_deleted_message">Đã chuyển trang vào Thùng rác</string>
     <string name="calendar_previous_month">Tháng trước</string>
     <string name="calendar_next_month">Tháng sau</string>
     <string name="calendar_day_empty">Ngày này chưa có gì</string>
@@ -183,12 +184,8 @@
     </string-array>
     <string name="composer_placeholder_feeling">Lúc này bạn thấy thế nào?</string>
     <string name="composer_placeholder_learned">Hôm nay học được gì?</string>
-    <string name="composer_read_only_notice">Không sửa được entry này ở phiên bản Tusu hiện tại.</string>
-    <string name="composer_save_saving">Đang lưu</string>
-    <string name="composer_save_saved">Đã lưu</string>
-    <string name="composer_save_retry">Lưu không thành công. Chạm để thử lại.</string>
-    <string name="composer_saved_message">Đã lưu entry</string>
-    <string name="composer_empty_trashed">Entry trống đã vào Thùng rác</string>
+    <string name="composer_read_only_notice">Không sửa được trang này ở phiên bản Tusu hiện tại.</string>
+    <string name="composer_saved_message">Đã lưu trang</string>
     <string name="action_undo">Hoàn tác</string>
     <string name="action_redo">Làm lại</string>
     <string name="composer_emoji_description">Chọn emoji</string>
@@ -246,13 +243,13 @@
     <string name="link_remove">Bỏ liên kết</string>
     <string name="composer_show_keyboard">Hiện bàn phím</string>
     <string name="composer_hide_keyboard">Ẩn bàn phím</string>
-    <string name="composer_add_menu">Thêm vào entry</string>
+    <string name="composer_add_menu">Thêm vào trang</string>
     <string name="timeline_empty_title">Nhật ký đang trống</string>
-    <string name="timeline_empty_description">Bài viết của bạn sẽ hiện ở đây, mới nhất trước.</string>
-    <string name="timeline_load_error_title">Không tải được các entry</string>
-    <string name="timeline_load_error_description">Các entry vẫn an toàn trên máy của bạn. Hãy thử lại sau giây lát.</string>
-    <string name="timeline_append_error">Không tải được các entry cũ hơn.</string>
-    <string name="timeline_empty_action">Viết entry đầu tiên</string>
+    <string name="timeline_empty_description">Các trang nhật ký của bạn sẽ hiện ở đây, mới nhất trước.</string>
+    <string name="timeline_load_error_title">Không tải được các trang nhật ký</string>
+    <string name="timeline_load_error_description">Các trang nhật ký vẫn an toàn trên máy của bạn. Hãy thử lại sau giây lát.</string>
+    <string name="timeline_append_error">Không tải được các trang cũ hơn.</string>
+    <string name="timeline_empty_action">Viết trang đầu tiên</string>
     <string name="timeline_day_more_emojis">+%1$d</string>
     <string name="timeline_change_emoji">Đổi emoji</string>
     <string name="timeline_more_photos">+%1$d</string>
@@ -289,9 +286,9 @@
     <string name="date_format_dmy">dd/mm/yyyy</string>
     <string name="date_format_mdy">mm/dd/yyyy</string>
     <string name="date_format_ymd">yyyy-mm-dd</string>
-    <string name="settings_location_mode">Khi viết entry mới</string>
+    <string name="settings_location_mode">Khi viết trang mới</string>
     <string name="location_mode_always">Luôn gắn</string>
-    <string name="location_mode_always_description">Tự gắn vị trí hiện tại vào entry.</string>
+    <string name="location_mode_always_description">Tự gắn vị trí hiện tại vào trang.</string>
     <string name="location_mode_suggest">Chỉ gợi ý</string>
     <string name="location_mode_suggest_description">Hiện vị trí hiện tại, chạm để gắn.</string>
     <string name="location_mode_off">Tắt</string>
@@ -317,11 +314,11 @@
     <string name="about_tagline">Một nơi yên tĩnh để giữ lại khoảnh khắc.</string>
     <string name="action_search">Tìm kiếm</string>
     <!-- Trash -->
-    <string name="settings_data_trash_summary">Entry đã xoá được giữ 30 ngày</string>
-    <string name="settings_data_section_trash">Entry đã xoá</string>
+    <string name="settings_data_trash_summary">Trang đã xoá được giữ 30 ngày</string>
+    <string name="settings_data_section_trash">Trang đã xoá</string>
     <string name="trash_title">Thùng rác</string>
     <string name="trash_empty_all">Dọn sạch</string>
-    <string name="trash_notice">Entry đã xoá được giữ 30 ngày, sau đó tự xoá vĩnh viễn. Khôi phục thì entry về đúng chỗ cũ trên Timeline.</string>
+    <string name="trash_notice">Trang đã xoá được giữ 30 ngày, sau đó tự xoá vĩnh viễn. Khôi phục thì trang về đúng chỗ cũ trên Timeline.</string>
     <plurals name="trash_days_left">
         <item quantity="one">Còn %1$d ngày</item>
         <item quantity="other">Còn %1$d ngày</item>
@@ -334,15 +331,15 @@
     <string name="trash_restore">Khôi phục</string>
     <string name="trash_delete_forever">Xoá vĩnh viễn</string>
     <string name="trash_empty_title">Thùng rác trống</string>
-    <string name="trash_empty_description">Entry bạn xoá sẽ nằm ở đây 30 ngày.</string>
+    <string name="trash_empty_description">Trang bạn xoá sẽ nằm ở đây 30 ngày.</string>
     <string name="trash_confirm_delete_title">Xoá vĩnh viễn?</string>
-    <string name="trash_confirm_delete_message">Entry này cùng ảnh và voice của nó sẽ bị xoá vĩnh viễn. Không thể hoàn tác.</string>
+    <string name="trash_confirm_delete_message">Trang này cùng ảnh và voice của nó sẽ bị xoá vĩnh viễn. Không thể hoàn tác.</string>
     <string name="trash_confirm_empty_title">Dọn sạch thùng rác?</string>
     <plurals name="trash_confirm_empty_message">
-        <item quantity="one">Tất cả %1$d entry trong thùng rác, kể cả ảnh và voice, sẽ bị xoá vĩnh viễn. Không thể hoàn tác.</item>
-        <item quantity="other">Tất cả %1$d entry trong thùng rác, kể cả ảnh và voice, sẽ bị xoá vĩnh viễn. Không thể hoàn tác.</item>
+        <item quantity="one">Tất cả %1$d trang trong thùng rác, kể cả ảnh và voice, sẽ bị xoá vĩnh viễn. Không thể hoàn tác.</item>
+        <item quantity="other">Tất cả %1$d trang trong thùng rác, kể cả ảnh và voice, sẽ bị xoá vĩnh viễn. Không thể hoàn tác.</item>
     </plurals>
-    <string name="trash_restored">Đã khôi phục entry</string>
+    <string name="trash_restored">Đã khôi phục trang</string>
     <string name="trash_deleted">Đã xoá vĩnh viễn</string>
     <string name="trash_emptied">Đã dọn sạch thùng rác</string>
     <string name="trash_no_text">Không có chữ</string>
@@ -354,13 +351,13 @@
     <string name="search_kind_photo">Ảnh</string>
     <string name="search_kind_voice">Voice</string>
     <string name="search_kind_place">Có vị trí</string>
-    <string name="search_idle_hint">Gõ vài chữ, hoặc chọn media, nhãn, emoji ở trên để lọc. Chọn ở nhiều hàng thì entry phải khớp tất cả. Kết quả tìm trong chữ, tên địa điểm và nhãn.</string>
+    <string name="search_idle_hint">Gõ vài chữ, hoặc chọn media, nhãn, emoji ở trên để lọc. Chọn ở nhiều hàng thì trang phải khớp tất cả. Kết quả tìm trong chữ, tên địa điểm và nhãn.</string>
     <string name="search_recent">Tìm gần đây</string>
     <string name="search_recent_clear">Xoá</string>
     <string name="search_recent_clear_description">Xoá các tìm kiếm gần đây</string>
     <string name="search_results">Kết quả</string>
     <string name="search_clear_filters">Xoá bộ lọc</string>
-    <string name="search_empty_title">Không có entry nào khớp</string>
+    <string name="search_empty_title">Không có trang nào khớp</string>
     <string name="search_empty_description">Thử bỏ bớt bộ lọc hoặc đổi từ khoá.</string>
     <string name="search_filter_description">Lọc %1$s: %2$s</string>
     <string name="search_meta_photo">ảnh</string>
@@ -372,9 +369,9 @@
     <string name="media_filter_photo">Ảnh</string>
     <string name="media_filter_voice">Voice</string>
     <string name="media_empty_title">Chưa có ảnh hay voice nào</string>
-    <string name="media_empty_description">Ảnh và voice bạn thêm vào entry sẽ tụ về đây.</string>
+    <string name="media_empty_description">Ảnh và voice bạn thêm vào nhật ký sẽ tụ về đây.</string>
     <string name="media_load_error">Không tải được thư viện.</string>
-    <string name="media_open_entry">Mở entry</string>
+    <string name="media_open_entry">Mở trang</string>
     <string name="media_tile_open">%1$s, mở</string>
     <!-- App lock -->
     <string name="lock_prompt">Nhập mã PIN hoặc dùng vân tay</string>
@@ -405,14 +402,14 @@
     <!-- Backup -->
     <string name="backup_section">Sao lưu</string>
     <string name="backup_export">Xuất ra file ZIP</string>
-    <string name="backup_export_description">Toàn bộ entry, nhãn, media và mỗi entry dạng Markdown.</string>
+    <string name="backup_export_description">Toàn bộ trang nhật ký, nhãn, media và mỗi trang dạng Markdown.</string>
     <string name="backup_import">Nhập từ file ZIP</string>
-    <string name="backup_import_description">Gộp bản sao lưu Tusu vào nhật ký này; bản sửa sau cùng của entry được giữ.</string>
+    <string name="backup_import_description">Gộp bản sao lưu Tusu vào nhật ký này; bản sửa sau cùng của mỗi trang được giữ.</string>
     <string name="backup_exporting">Đang xuất…</string>
     <string name="backup_importing">Đang nhập…</string>
-    <string name="backup_exported">Đã xuất %1$d entry và %2$d file media</string>
-    <string name="backup_imported">Đã nhập %1$d entry và %2$d file media</string>
-    <string name="backup_imported_missing">Đã nhập %1$d entry và %2$d file media; %3$d file media không có trong bản sao lưu</string>
+    <string name="backup_exported">Đã xuất %1$d trang nhật ký và %2$d file media</string>
+    <string name="backup_imported">Đã nhập %1$d trang nhật ký và %2$d file media</string>
+    <string name="backup_imported_missing">Đã nhập %1$d trang nhật ký và %2$d file media; %3$d file media không có trong bản sao lưu</string>
     <string name="backup_file_name">tusu-sao-luu-%1$s</string>
     <string name="settings_data_summary">Sao lưu · Thùng rác</string>
     <!-- Calendar v2 -->

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="format_task_list">Danh sách việc cần làm</string>
+    <string name="format_quote">Trích dẫn</string>
+    <string name="composer_leave_title">Chưa lưu được thay đổi</string>
+    <string name="composer_leave_without_saving">Rời đi không lưu</string>
+    <string name="composer_leave_warning">Nếu rời đi lúc này, các thay đổi từ lần lưu gần nhất sẽ bị mất.</string>
+    <string name="timeline_empty_page">Trang trống</string>
+</resources>

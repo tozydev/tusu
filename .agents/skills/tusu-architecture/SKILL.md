@@ -49,6 +49,7 @@ Everything is bound into `AppScope`; constructor injection only.
 | Platform actual | `@ContributesBinding(AppScope::class) @Inject` (+ `@SingleIn` if stateful) |
 | Binding container | `@BindingContainer @ContributesTo(AppScope::class)` (`core/di/`) |
 | ViewModel | `@ContributesIntoMap(AppScope::class) @ViewModelKey @Inject`, obtained via `metroViewModel<XxxViewModel>()` |
+| ViewModel with a route argument | `@AssistedInject` class + nested `@AssistedFactory @ManualViewModelAssistedFactoryKey @ContributesIntoMap` factory, obtained via `assistedMetroViewModel<Xxx, Xxx.Factory> { create(id) }` |
 | Use case / helper | `@Inject` on the class |
 | App-wide singleton | `@SingleIn(AppScope::class) @Inject` |
 
@@ -58,7 +59,7 @@ Everything is bound into `AppScope`; constructor injection only.
 
 ## Navigation
 
-Navigation 3 with `lifecycle-viewmodel-navigation3`. Destinations are `@Serializable` members of a sealed `AppRoute : NavKey` hierarchy in `ui/navigation/`. Wire each route by passing navigation callbacks (`onBack`, `onOpenXxx`…) into `XxxRoute`. Route arguments are ids and small values, never whole models.
+Navigation 3 with `lifecycle-viewmodel-navigation3`. Destinations are `@Serializable` members of a sealed `AppRoute : NavKey` hierarchy in `ui/navigation/`. Wire each route by passing navigation callbacks (`onBack`, `onOpenXxx`…) into `XxxRoute`. Route arguments are ids and small values, never whole models. `AppNavigation` replaces the default 700 ms screen fade with a 150 ms one, so screens do not feel slow to open.
 
 ## Platform capabilities
 

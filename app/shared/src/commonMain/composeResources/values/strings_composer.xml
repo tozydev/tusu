@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="format_task_list">Checklist</string>
+    <string name="format_quote">Quote</string>
+    <string name="composer_leave_title">Your changes aren’t saved</string>
+    <string name="composer_leave_without_saving">Leave without saving</string>
+    <string name="composer_leave_warning">If you leave now, changes made since the last save will be lost.</string>
+    <string name="timeline_empty_page">Empty page</string>
+</resources>

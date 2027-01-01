@@ -22,7 +22,7 @@ Room 3 (`androidx.room3`) on `BundledSQLiteDriver`, `room3-paging` for paged que
 
 ## Rich text and search
 
-- `entries.body` stores Compose Rich Editor JSON from `RichTextState.toJson()` **exactly as produced**; load with `setJson()`. Never rewrite it — unknown marks must survive.
+- `entries.body` stores Compose Rich Editor JSON from `RichTextState.toJson()` **exactly as produced**; load with `RichTextState.load()` (`core/richtext/`, wraps `setJson()` and returns `RichTextError`). Never rewrite it — unknown marks must survive; a page that was only opened is not saved.
 - Derived plain/search text comes from `deriveText` (`data/db/entry/DeriveText.kt`) and folds with `foldDiacritics` (`core/text/`: lower-case, diacritics stripped, `đ` → `d`); search queries fold the same way.
 - When an FTS5 index table is present, rebuild affected rows in the **same transaction** as any write that alters searchable data (entry body, label names, entry-label links) with `database.reindex(entryIds)` (`data/db/entry/Reindex.kt`). `entries_fts` has no cascade, so permanent delete removes its rows too.
 - `@Relation` returns soft-deleted rows as well; mappers filter them (`EntryMapper.kt`).

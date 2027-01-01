@@ -5,15 +5,16 @@ description: Tusu's business domain and its rules - entries, rich text body and 
 
 # Tusu domain
 
-A private, single-user, offline journal. An **entry** (bài viết / khoảnh khắc) is a moment: rich text and/or media, at a time and date, tagged with labels and an optional emoji. Models live in `domain/model/`; detailed rules by area live in [references/rules.md](references/rules.md).
+A private, single-user, offline journal. An **entry** (trang nhật ký / khoảnh khắc) is a moment: rich text and/or media, at a time and date, tagged with labels and an optional emoji. Models live in `domain/model/`; detailed rules by area live in [references/rules.md](references/rules.md).
 
 ## Glossary
 
 | Vietnamese (UI / issues) | Code | Notes |
 |---|---|---|
-| Bài viết, khoảnh khắc | `EntryEntity`, `EntryRepository` | Rich text body + optional emoji, media, labels |
+| Trang nhật ký (UI: "trang" khi đã rõ ngữ cảnh), khoảnh khắc; issue cũ ghi "bài viết" | `EntryEntity`, `EntryRepository` | Rich text body + optional emoji, media, labels |
 | Dòng thời gian | `ui/timeline` | Paged, newest first |
 | Soạn / trình soạn thảo | `ui/composer` | Create and edit, auto-saved via `AutoSaver` |
+| Màn chi tiết | `ui/entry` | Placeholder between the list and the composer; the reading view is not built yet. Opening it never writes |
 | Lịch | `ui/calendar` | Per-day entries and emojis by `LocalDate` |
 | Ảnh (và media khác) | `MediaEntity`, `MediaType` (`Photo`…) | Album order = `sortOrder` |
 | Thư viện | `ui/media` | Non-trashed media, newest first |
@@ -30,7 +31,7 @@ A private, single-user, offline journal. An **entry** (bài viết / khoảnh kh
 
 - **Entry text:** `body` is Compose Rich Editor JSON, stored untouched. Plain/search text is derived from it; an unreadable body returns a typed `Result` error, never silently emptied.
 - **Time:** an entry stores `occurredAt: Instant`, `timezone: String` and `localDate: LocalDate` computed in that zone, so it stays on the same calendar day after travelling. "Today" uses the injected `Clock` and `TimeZoneContext`.
-- **Saving:** no Save button; edits debounce ~500 ms via `core/util/AutoSaver` and flush on leaving the app. Closing the composer on an empty entry discards it (or soft-deletes it if it already existed) with Undo.
+- **Saving:** no Save button; edits debounce ~500 ms via `core/util/AutoSaver` and flush on leaving the app. Closing the composer removes an empty page only if it was created in that editing session (permanently, without a notice); an existing page is never trashed or deleted for being empty, and its cleared content is saved like any edit.
 - **Media:** `localPath` is relative to `@MediaDir`; removing media soft-deletes it and keeps the file until permanent deletion.
 - **Labels:** a `LabelSelection.Single` group allows one label per entry (picking another replaces it). Deleting a group sets `groupId = null` ("Khác") so no entry loses a label. Names are unique ignoring case and diacritics. Hidden labels stay on old entries but are not offered in pickers.
 - **Hashtags:** typing `#name` in the composer attaches the matching label (longest match, case- and diacritic-insensitive, `_` may stand for a space), once per session.

@@ -58,12 +58,12 @@ class XxxViewModel(
 - Derive `uiState` from repository `Flow`s; never patch UI state optimistically after a write.
 - Keep all screen user intents in a sealed `XxxAction` handled by a single `onAction(action: XxxAction)` method. Navigation callbacks (`onBack`, `onOpenXxx`) stay separate lambdas passed from `ui/navigation/`.
 - Launch screen-bound work in `viewModelScope`; work that must outlive the screen (finishing a save on close) uses the injected `appScope: CoroutineScope`.
-- Surface `kotlin-result` `Err` values through `UiState` or a one-off UI message with retry where sensible (see `tusu-errors`).
+- Surface `kotlin-result` `Err` values through `UiState` or a one-off UI message with retry where sensible (see `tusu-errors`). Shared error texts are `XxxError.message()` in `core/designsystem/message/ErrorMessages.kt`.
 - If a ViewModel grows complex, delegate cohesive parts to helper classes in the same feature package.
 
 ## Saving: no Save button
 
-Editors debounce writes ~500 ms with `core/util/AutoSaver` (`SaveState`) and flush immediately when the app leaves the foreground (`LifecycleEventEffect(ON_STOP)`) and when the screen closes. Display progress/failure with a save indicator and offer `retry()`.
+Editors debounce writes ~500 ms (at most 5 s while typing never pauses) with `core/util/AutoSaver` (`SaveState`) and flush immediately when the app leaves the foreground (`LifecycleEventEffect(ON_STOP)`) and when the screen closes. Saving is silent: show nothing while it works, and a snackbar with retry only after a failure.
 
 ## Composables
 
