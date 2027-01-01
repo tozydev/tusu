@@ -4,33 +4,33 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.zacsweers.metrox.viewmodel.LocalMetroViewModelFactory
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
 import vn.id.tozydev.tusu.core.designsystem.theme.AppTheme
 import vn.id.tozydev.tusu.core.designsystem.theme.TusuSeedColor
 import vn.id.tozydev.tusu.domain.model.AppSettings
 import vn.id.tozydev.tusu.domain.model.ThemeColor
 import vn.id.tozydev.tusu.domain.model.ThemeMode
+import vn.id.tozydev.tusu.ui.navigation.AppNavigation
+import vn.id.tozydev.tusu.ui.onboarding.OnboardingRoute
 
 @Composable
 fun App(appGraph: AppGraph) {
-    val settings by appGraph.settingsRepository.settings.collectAsStateWithLifecycle(AppSettings())
-    val onboardingCompleted by
-        remember(appGraph) {
-                appGraph.settingsRepository.settings
-                    .map { it.isOnboardingCompleted }
-                    .distinctUntilChanged()
-            }
-            .collectAsStateWithLifecycle(null)
+    // Null until the stored settings are read, so a returning user never sees onboarding flash.
+    val stored by appGraph.settingsRepository.settings.collectAsStateWithLifecycle(null)
+    val settings = stored ?: AppSettings()
     CompositionLocalProvider(LocalMetroViewModelFactory provides appGraph.metroViewModelFactory) {
         AppTheme(
             isDark = settings.themeMode.isDark,
             seedColor = settings.themeColor.seedColor,
-        ) {}
+        ) {
+            when (stored?.isOnboardingCompleted) {
+                null -> Unit
+                false -> OnboardingRoute()
+                true -> AppNavigation()
+            }
+        }
     }
 }
 

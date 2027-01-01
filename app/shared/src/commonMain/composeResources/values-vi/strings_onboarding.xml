@@ -1,0 +1,13 @@
+<resources>
+    <string name="onboarding_skip">Bỏ qua</string>
+    <string name="onboarding_continue">Tiếp tục</string>
+    <string name="onboarding_start">Bắt đầu</string>
+    <string name="onboarding_steps">Bước %1$d trên %2$d</string>
+    <string name="onboarding_welcome_title">Chào mừng đến với Tusu</string>
+    <string name="onboarding_welcome_body">Ghi lại những khoảnh khắc trong ngày một cách nhanh chóng và đơn giản.</string>
+    <string name="onboarding_privacy_title">Dữ liệu của bạn, trên thiết bị của bạn</string>
+    <string name="onboarding_privacy_body">Nhật ký luôn sẵn sàng, kể cả khi không có mạng.</string>
+    <string name="onboarding_privacy_no_account">Không cần tài khoản</string>
+    <string name="onboarding_privacy_no_ads">Không quảng cáo</string>
+    <string name="onboarding_privacy_free">Miễn phí</string>
+</resources>

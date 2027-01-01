@@ -15,4 +15,5 @@
     <string name="error_media_entry_not_found">Bài viết này không còn nữa.</string>
     <string name="error_media_import_failed">Không thêm được tệp. Hãy thử lại.</string>
     <string name="error_media_storage_failed">Không lưu được thay đổi. Hãy thử lại.</string>
+    <string name="error_settings_storage_failed">Không lưu được thiết lập. Hãy thử lại.</string>
 </resources>
